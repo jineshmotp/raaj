@@ -638,7 +638,7 @@
     const audio = new Audio('assets/audio/opening-music.mp3');
     audio.loop = true; audio.preload = 'none'; audio.volume = 0;
     let wantOff = false; try { wantOff = localStorage.getItem('raaj_music') === 'off'; } catch (e) { /* ignore */ }
-    let fadeT;
+    let fadeT, left = false; // left = the visitor has entered the site: no more music
     const fadeTo = (v, done) => {
       clearInterval(fadeT);
       fadeT = setInterval(() => {
@@ -648,7 +648,7 @@
       }, 60);
     };
     const setUi = (on) => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); };
-    const play = () => audio.play().then(() => { setUi(true); fadeTo(0.35); }).catch(() => setUi(false));
+    const play = () => { if (left) return; audio.play().then(() => { if (left) { audio.pause(); return; } setUi(true); fadeTo(0.35); }).catch(() => setUi(false)); };
     const pause = () => { setUi(false); fadeTo(0, () => audio.pause()); };
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -662,15 +662,17 @@
     // try to start right away (works where the browser already allows sound for this site)
     // browsers only allow sound by itself for sites the visitor already uses a lot; otherwise the first tap starts it
     const hint = $('#musicHint');
-    if (!wantOff) audio.play().then(() => { setUi(true); fadeTo(0.35); }).catch(() => { if (hint) hint.hidden = false; });
+    if (!wantOff) audio.play().then(() => { if (left) { audio.pause(); return; } setUi(true); fadeTo(0.35); }).catch(() => { if (hint && !left) hint.hidden = false; });
     const hideHint = () => { if (hint) hint.remove(); };
     document.addEventListener('pointerdown', hideHint, { once: true, capture: true });
     // when the visitor enters the site the music fades out and the button goes away
     document.addEventListener('invite:closed', () => {
       document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true);
-      hideHint(); btn.classList.add('bye'); fadeTo(0, () => { audio.pause(); btn.remove(); });
+      left = true; hideHint(); btn.classList.add('bye');
+      fadeTo(0, () => { audio.pause(); btn.remove(); });
+      setTimeout(() => { audio.pause(); audio.volume = 0; if (btn.isConnected) btn.remove(); }, 1500); // hard stop, whatever else is still pending
     }, { once: true });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && btn.isConnected && btn.classList.contains('on')) audio.play().catch(() => {}); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && !left && btn.isConnected && btn.classList.contains('on')) audio.play().catch(() => {}); });
   })();
 
   // ---------- Poster viewer: tap the poster to open it full size; pinch / wheel / double-tap zoom, drag to pan ----------
