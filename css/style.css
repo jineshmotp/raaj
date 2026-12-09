@@ -1261,3 +1261,30 @@ body { background:
 .env-rsvp { margin-top: 6px; position: relative; z-index: 2; animation: fadeUp 1s var(--ease) 1.6s both; box-shadow: 0 10px 30px rgba(212,175,55,.35); }
 .env-hint { font-size: 12px; }
 @media (max-height: 760px) { .envelope-intro .envelope { width: min(340px, 78vw, 44vh); margin-top: 27vh; } .envelope-intro { gap: 16px; } }
+
+/* ===== peacock theme, a little darker ===== */
+:root { --bg: #021b1f; --bg-2: #032328; --surface: #052c32; --card: rgba(5, 44, 50, 0.74); --elevated: #083a42; --line: #11484f; }
+body { background:
+  radial-gradient(ellipse 70% 40% at 0% 20%, rgba(13,79,122,.2), transparent 60%),
+  radial-gradient(ellipse 60% 40% at 100% 60%, rgba(31,163,160,.09), transparent 60%),
+  radial-gradient(ellipse 80% 50% at 50% 100%, rgba(13,79,122,.16), transparent 60%),
+  linear-gradient(180deg, #021b1f, #0320250 40%, #021b1f 70%, #01171a) fixed; }
+body { background-color: #021b1f; }
+.loader { background: radial-gradient(circle at 50% 45%, #083c43, #021b1f 55%, #011215); }
+.announce { background: linear-gradient(90deg, #011e22, #063a41, #011e22); }
+.navbar { background: rgba(2, 27, 31, .82); }
+.navbar.scrolled { background: rgba(2, 27, 31, .94); }
+@media (max-width: 900px) { .nav-links { background: rgba(2, 27, 31, .98); } }
+.hero-overlay { background: radial-gradient(ellipse 80% 70% at 70% 45%, rgba(2,27,31,.25), #021b1f 80%), linear-gradient(90deg, #021b1f 10%, rgba(2,27,31,.65) 55%, rgba(2,27,31,.35)); }
+.hero-vignette { background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(1,18,21,.85)), linear-gradient(to bottom, transparent 75%, #021b1f); }
+.emblem { background: radial-gradient(circle, #083a42 0%, #021b1f 75%); }
+.opening { background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(212,175,55,.12), transparent 70%),
+  radial-gradient(ellipse at 15% 80%, rgba(13,79,122,.35), transparent 55%),
+  radial-gradient(ellipse at 90% 70%, rgba(31,163,160,.15), transparent 55%), #021f24; }
+.invite-card { background: radial-gradient(ellipse at 30% 0%, rgba(31,163,160,.15), transparent 60%), radial-gradient(ellipse at 100% 100%, rgba(212,175,55,.08), transparent 55%),
+  linear-gradient(160deg, #053139, #02232a 55%, #042d35); }
+.envelope-intro { background: radial-gradient(ellipse at 50% 40%, #083f47 0%, #02232a 50%, #011215 100%); }
+.footer { background: linear-gradient(180deg, #011619, #010f11); }
+.countdown > div, .promo-cd div { background: linear-gradient(180deg, #083a42, #032328); }
+.promo-card { background: linear-gradient(160deg, #073740, #021b1f 60%); }
+.cat::before { background: linear-gradient(to top, rgba(1,18,21,.94) 10%, rgba(1,18,21,.15) 60%, transparent); }
