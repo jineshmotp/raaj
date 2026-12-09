@@ -486,4 +486,32 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
     if (!seen && Date.now() < ends) setTimeout(open, 1300);
   })();
+  // ---------- Opening section: ribbon-cutting loop (while visible) + poster tilt ----------
+  (function ribbonCut() {
+    const cut = $('#opCut'); if (!cut || reduceMotion) return;
+    const burst = $('#opBurst'), colors = ['#f6e08c', '#d4af37', '#ff6b7a', '#ffffff', '#c9981e'];
+    const play = () => {
+      cut.classList.remove('play'); void cut.offsetWidth; cut.classList.add('play');
+      burst.innerHTML = Array.from({ length: 40 }, (_, i) => {
+        const ang = (i / 40) * Math.PI * 2 + Math.random() * 0.3, d = 120 + Math.random() * 180;
+        return `<i style="--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d * 0.6 - 30}px;--c:${colors[i % colors.length]};--rot:${Math.random() * 720}deg"></i>`;
+      }).join('');
+    };
+    let timer = null;
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !timer) { play(); timer = setInterval(play, 9000); }
+      else if (!en.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }, { threshold: 0.25 });
+    io.observe($('#opening'));
+  })();
+  (function posterTilt() {
+    const box = $('.op-poster'), frame = $('#opFrame');
+    if (!box || reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    box.addEventListener('pointermove', (e) => {
+      const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      frame.style.transform = `perspective(1000px) rotateY(${x * 14}deg) rotateX(${-y * 12}deg) scale(1.03)`;
+      frame.style.setProperty('--gx', `${(x + 0.5) * 100}%`); frame.style.setProperty('--gy', `${(y + 0.5) * 100}%`);
+    });
+    box.addEventListener('pointerleave', () => { frame.style.transform = ''; });
+  })();
 })();
