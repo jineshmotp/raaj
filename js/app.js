@@ -582,14 +582,13 @@
   (function envelopeIntro() {
     const box = $('#envIntro'); if (!box) return;
     const ends = new Date(S.grandOpening).getTime() + 864e5;
-    let seen = false; try { seen = sessionStorage.getItem('raaj_invite_seen') === '1'; } catch (e) { /* private mode */ }
-    if (seen || Date.now() > ends) { box.remove(); return; }
+    // shown on every visit and every refresh until the day after the opening
+    if (Date.now() > ends) { box.remove(); return; }
     box.hidden = false; document.body.classList.add('locked');
     const petals = $('#envPetals');
     if (!reduceMotion) petals.innerHTML = Array.from({ length: 22 }, () =>
       `<i style="left:${Math.random() * 100}%;--dur:${6 + Math.random() * 6}s;--del:${-Math.random() * 10}s;--sz:${8 + Math.random() * 10}px;--c:${Math.random() < 0.6 ? '#d4af37' : '#b3263a'}"></i>`).join('');
     const close = () => {
-      try { sessionStorage.setItem('raaj_invite_seen', '1'); } catch (e) { /* ignore */ }
       box.classList.add('gone'); document.body.classList.remove('locked');
       window.scrollTo(0, 0);
       setTimeout(() => box.remove(), 900);
