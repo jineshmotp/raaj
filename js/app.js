@@ -69,14 +69,22 @@
   const calEnd = new Date(opening.getTime() + 3 * 3600e3).toISOString().replace(/[-:]|\.\d{3}/g, '');
   $('#calLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Raaj Fancy Grand Opening') +
     `&dates=${calStart}/${calEnd}&location=${encodeURIComponent(S.address)}&details=${encodeURIComponent('Grand opening of Raaj Fancy — fancy, rental jewellery, gold covering & cosmetics.')}`;
+  const RING = 2 * Math.PI * 52;
+  $$('.cd-bar').forEach((b) => { b.style.strokeDasharray = String(RING); b.style.strokeDashoffset = String(RING); });
+  $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.plusCode || S.address)}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
   function tickCountdown() {
     const ms = opening - Date.now();
-    if (ms <= 0) { $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; return false; }
+    if (ms <= 0) { $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
     const v = { cdD: Math.floor(ms / 864e5), cdH: Math.floor(ms / 36e5) % 24, cdM: Math.floor(ms / 6e4) % 60, cdS: Math.floor(ms / 1e3) % 60 };
+    const max = { cdD: 30, cdH: 24, cdM: 60, cdS: 60 };
     for (const id in v) {
       const el = document.getElementById(id), s = pad(v[id]);
       if (el.textContent !== s) { el.textContent = s; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+      const bar = document.getElementById(id + 'Bar');
+      if (bar) bar.style.strokeDashoffset = String(RING * (1 - Math.min(v[id], max[id]) / max[id]));
     }
+    const hd = $('#heroDays');
+    if (hd) hd.textContent = v.cdD > 1 ? `${v.cdD} days to go` : v.cdD === 1 ? '1 day to go' : 'Today!';
     return true;
   }
   if (tickCountdown()) { const cdTimer = setInterval(() => { if (!tickCountdown()) clearInterval(cdTimer); }, 1000); }
@@ -315,7 +323,7 @@
   }
 
   // ---------- Scroll spy + reveal ----------
-  const sections = ['hero', 'categories', 'rental', 'shop-info'].map((id) => document.getElementById(id));
+  const sections = ['hero', 'opening', 'categories', 'rental', 'shop-info'].map((id) => document.getElementById(id));
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (en.isIntersecting) $$('a', links).forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
@@ -393,4 +401,10 @@
       requestAnimationFrame(follow);
     })();
   }
+  // ---------- Falling gold petals over the opening section ----------
+  (function petals() {
+    const box = $('#opPetals'); if (!box || reduceMotion) return;
+    box.innerHTML = Array.from({ length: 22 }, (_, i) =>
+      `<i style="--x:${Math.random() * 100}%;--s:${0.6 + Math.random() * 0.9};--t:${7 + Math.random() * 8}s;--dl:${-Math.random() * 14}s;--r:${Math.random() * 360}deg;--h:${i % 3}"></i>`).join('');
+  })();
 })();

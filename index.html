@@ -63,6 +63,7 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#hero">Home</a>
+        <a href="#opening" class="nav-opening"><span class="pulse-dot"></span>Grand Opening</a>
         <a href="#categories">Collections</a>
         <a href="#rental">Rental</a>
         <a href="#shop-info">Visit Us</a>
@@ -91,6 +92,7 @@
       </div>
       <div class="container hero-grid">
         <div class="hero-content">
+          <a href="#opening" class="hero-opening reveal"><span class="pulse-dot"></span><span>Grand Opening</span><b>14 Dec · 10 AM</b><em id="heroDays"></em><svg class="ic sm"><use href="#i-arrow"/></svg></a>
           <div class="pill reveal"><svg class="ic sm"><use href="#i-spark"/></svg><span data-store="slogan"></span></div>
           <h1 class="hero-title reveal" style="--d:.08s">Your One Stop Destination for <span class="gold-text shimmer">Beauty &amp; Style</span></h1>
           <p class="hero-desc reveal" style="--d:.16s">Fancy ornaments, bridal jewellery on rent, gold covering, genuine cosmetics, lovely gifts and toys — all under one roof at Peak Vista Tower, Kothakurssi. Shop here and order on WhatsApp in one tap.</p>
@@ -120,26 +122,60 @@
       <a href="#opening" class="scroll-cue" aria-label="Scroll down"><span></span></a>
     </section>
 
-    <!-- Grand opening -->
+    <!-- Grand opening ceremony -->
     <section class="opening" id="opening">
-      <div class="container opening-grid">
-        <div class="opening-poster reveal">
-          <img src="assets/grand-opening.jpg" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" loading="lazy" />
+      <div class="op-beams" aria-hidden="true"><span></span><span></span></div>
+      <div class="op-petals" id="opPetals" aria-hidden="true"></div>
+      <div class="op-ribbon" aria-hidden="true"><span class="op-bow"></span></div>
+      <div class="container op-wrap">
+        <div class="op-head reveal">
+          <span class="op-badge"><span class="pulse-dot"></span>Inauguration Ceremony</span>
+          <span class="eyebrow op-eyebrow">You are cordially invited</span>
+          <h2 class="op-title">The Grand Opening of <span class="gold-text shimmer">Raaj Fancy</span></h2>
+          <p class="op-sub">Be our special guest as we open our doors. Celebrate with us, meet our team and be among the first to explore our new collections.</p>
         </div>
-        <div class="opening-text reveal" style="--d:.1s">
-          <span class="eyebrow">You are cordially invited</span>
-          <h2 class="section-title left">Grand Opening of <span class="gold-text">Raaj Fancy</span></h2>
-          <p class="muted">Join us on <strong class="hl">Monday, 14 December 2026 at 10:00 AM</strong> at Peak Vista Tower, Near Bus Stop, Kothakurssi. Come, celebrate and explore our new collections.</p>
-          <div class="countdown" id="countdown" aria-live="off">
-            <div><span id="cdD">00</span><small>Days</small></div>
-            <div><span id="cdH">00</span><small>Hours</small></div>
-            <div><span id="cdM">00</span><small>Minutes</small></div>
-            <div><span id="cdS">00</span><small>Seconds</small></div>
+
+        <div class="op-grid">
+          <div class="op-poster reveal">
+            <div class="op-frame"><img src="assets/grand-opening.jpg" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" loading="lazy" /></div>
           </div>
-          <p class="opened" id="opened" hidden>✨ We are open! Visit us today.</p>
-          <div class="hero-cta left">
-            <a class="btn btn-gold" id="calLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Add to Calendar</a>
-            <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Get Directions</a>
+
+          <div class="op-main reveal" style="--d:.12s">
+            <div class="op-facts">
+              <div class="op-fact"><svg class="ic"><use href="#i-cal"/></svg><div><small>Date</small><strong>Mon, 14 Dec 2026</strong></div></div>
+              <div class="op-fact"><svg class="ic"><use href="#i-clock"/></svg><div><small>Time</small><strong>10:00 AM onwards</strong></div></div>
+              <div class="op-fact"><svg class="ic"><use href="#i-pin"/></svg><div><small>Venue</small><strong>Peak Vista Tower, Kothakurssi</strong></div></div>
+            </div>
+
+            <p class="op-count-label">Counting down to the big day</p>
+            <div class="countdown" id="countdown" aria-live="off">
+            <div class="cd-unit">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdDBar" cx="60" cy="60" r="52"/></svg>
+              <div class="cd-val"><span id="cdD">00</span><small>Days</small></div>
+            </div>
+            <div class="cd-unit">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdHBar" cx="60" cy="60" r="52"/></svg>
+              <div class="cd-val"><span id="cdH">00</span><small>Hours</small></div>
+            </div>
+            <div class="cd-unit">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdMBar" cx="60" cy="60" r="52"/></svg>
+              <div class="cd-val"><span id="cdM">00</span><small>Minutes</small></div>
+            </div>
+            <div class="cd-unit">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdSBar" cx="60" cy="60" r="52"/></svg>
+              <div class="cd-val"><span id="cdS">00</span><small>Seconds</small></div>
+            </div>
+            </div>
+            <div class="op-opened" id="opened" hidden>
+              <strong class="gold-text">We are open!</strong>
+              <span>Thank you for celebrating with us. Visit us today at Peak Vista Tower.</span>
+            </div>
+
+            <div class="hero-cta left">
+              <a class="btn btn-gold" id="calLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Add to Calendar</a>
+              <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Get Directions</a>
+              <a class="btn btn-ghost" id="inviteShare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Share Invite</a>
+            </div>
           </div>
         </div>
       </div>
