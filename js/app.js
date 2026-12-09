@@ -608,6 +608,28 @@
     // shown on every visit and every refresh until the day after the opening
     if (Date.now() > ends) { box.remove(); return; }
     box.hidden = false; document.body.classList.add('locked');
+    // Until the opening (14 Dec 2026, 10:00 AM IST) the countdown screen is all visitors can see: no Skip, the
+    // envelope does not lead in. At the opening moment it unlocks by itself, even for someone already on the page.
+    // Owner preview: open the site with ?preview=raaj (remembered for that browser tab).
+    const openAt = new Date(S.grandOpening).getTime();
+    let preview = false;
+    try {
+      if (new URLSearchParams(location.search).get('preview') === 'raaj') sessionStorage.setItem('raaj_preview', '1');
+      preview = sessionStorage.getItem('raaj_preview') === '1';
+    } catch (e) { /* ignore */ }
+    let gated = !preview && Date.now() < openAt;
+    const hintEl = $('#envHint'), skipEl = $('#envSkip'), envEl = $('#envelope');
+    const setGate = (g) => {
+      gated = g;
+      box.classList.toggle('pre-open', g);
+      skipEl.hidden = g;
+      if (hintEl) hintEl.textContent = g ? 'Doors open 14 December · 10:00 AM' : 'Tap the invitation to enter';
+      envEl.setAttribute('aria-label', g ? 'Grand opening invitation' : 'Open the invitation');
+    };
+    setGate(gated);
+    if (gated) {
+      const gateT = setInterval(() => { if (Date.now() >= openAt) { clearInterval(gateT); setGate(false); } }, 1000);
+    }
     const petals = $('#envPetals');
     if (!reduceMotion) petals.innerHTML = Array.from({ length: 22 }, () =>
       `<i style="left:${Math.random() * 100}%;--dur:${6 + Math.random() * 6}s;--del:${-Math.random() * 10}s;--sz:${8 + Math.random() * 10}px;--c:${Math.random() < 0.6 ? '#d4af37' : '#b3263a'}"></i>`).join('');
@@ -622,15 +644,15 @@
     if (reduceMotion) box.classList.add('is-open');
     const stopLoop = () => clearTimeout(openT);
     // one tap on the envelope enters the site straight away (same as Skip)
-    const openIt = () => { stopLoop(); close(); };
+    const openIt = () => { if (gated) return; stopLoop(); close(); };
     const envRsvp = $('#envRsvp');
     if (envRsvp) {
       envRsvp.href = $('#rsvpLink') ? $('#rsvpLink').href : waUrl('Hi Raaj Fancy! I will be there for the Grand Opening on 14 December 2026.');
-      envRsvp.addEventListener('click', () => { stopLoop(); setTimeout(close, 300); });
+      envRsvp.addEventListener('click', () => { if (gated) return; stopLoop(); setTimeout(close, 300); });
     }
     $('#envelope').addEventListener('click', openIt);
-    $('#envSkip').addEventListener('click', () => { stopLoop(); close(); });
-    document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && document.body.contains(box)) { e.preventDefault(); openIt(); } if (e.key === 'Escape' && document.body.contains(box)) close(); });
+    $('#envSkip').addEventListener('click', () => { if (gated) return; stopLoop(); close(); });
+    document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && document.body.contains(box)) { e.preventDefault(); openIt(); } if (e.key === 'Escape' && document.body.contains(box) && !gated) close(); });
     setTimeout(() => { if (document.body.contains(box)) $('#envelope').focus({ preventScroll: true }); }, 1000);
   })();
 

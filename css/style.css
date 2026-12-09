@@ -1364,3 +1364,8 @@ body { background-color: #021b1f; }
 .music-btn .mb-clock { width: 22px; height: 22px; }
 .music-btn .mb-clock .mb-hand { transform-origin: 12px 12px; animation: mbHand 60s steps(60) infinite; }
 @keyframes mbHand { to { transform: rotate(360deg); } }
+
+/* ===== before the opening: countdown screen only ===== */
+.envelope-intro.pre-open .envelope { cursor: default; }
+.envelope-intro.pre-open .env-hint { animation: none; opacity: .85; }
+.env-skip[hidden] { display: none; }
