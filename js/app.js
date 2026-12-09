@@ -628,4 +628,34 @@
     document.addEventListener('keydown', (e) => { if (!opened && (e.key === 'Enter' || e.key === ' ') && document.body.contains(box)) { e.preventDefault(); openIt(); } if (e.key === 'Escape' && document.body.contains(box)) close(); });
     setTimeout(() => { if (document.body.contains(box)) $('#envelope').focus({ preventScroll: true }); }, 1000);
   })();
+
+  // ---------- Soft background music: starts with the first tap (browsers block sound before that) ----------
+  (function music() {
+    const btn = $('#musicBtn'); if (!btn) return;
+    const audio = new Audio('assets/audio/opening-music.mp3');
+    audio.loop = true; audio.preload = 'none'; audio.volume = 0;
+    let wantOff = false; try { wantOff = localStorage.getItem('raaj_music') === 'off'; } catch (e) { /* ignore */ }
+    let fadeT;
+    const fadeTo = (v, done) => {
+      clearInterval(fadeT);
+      fadeT = setInterval(() => {
+        const d = v - audio.volume;
+        if (Math.abs(d) < 0.02) { audio.volume = v; clearInterval(fadeT); if (done) done(); }
+        else audio.volume = Math.min(1, Math.max(0, audio.volume + Math.sign(d) * 0.02));
+      }, 60);
+    };
+    const setUi = (on) => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); };
+    const play = () => audio.play().then(() => { setUi(true); fadeTo(0.35); }).catch(() => setUi(false));
+    const pause = () => { setUi(false); fadeTo(0, () => audio.pause()); };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (audio.paused || !btn.classList.contains('on')) { wantOff = false; play(); } else { wantOff = true; pause(); }
+      try { localStorage.setItem('raaj_music', wantOff ? 'off' : 'on'); } catch (err) { /* ignore */ }
+    });
+    // first tap anywhere (including opening the invitation) starts the music unless the visitor turned it off
+    const first = () => { if (!wantOff && audio.paused) play(); };
+    document.addEventListener('pointerdown', first, { once: true, capture: true });
+    document.addEventListener('keydown', first, { once: true, capture: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && btn.classList.contains('on')) audio.play().catch(() => {}); });
+  })();
 })();
