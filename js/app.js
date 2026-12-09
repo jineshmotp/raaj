@@ -308,14 +308,16 @@
   const item = (src) => `<a class="insta-item" href="${esc(S.instagramUrl)}" target="_blank" rel="noopener" aria-label="Raaj Fancy on Instagram"><img src="${esc(src)}" alt="" loading="lazy" /></a>`;
   // real @raaj.fancy reels: silent autoplay cards, each opens the Instagram profile
   const reels = window.INSTAGRAM_REELS || [];
-  $('#reels').innerHTML = reels.map((r, i) => `
+  const reelCards = (list, dup) => list.map((r, i) => `
     <a class="rcard reveal" style="--i:${i - (reels.length - 1) / 2};--d:${i * 0.08}s" href="${esc(S.instagramUrl)}" target="_blank" rel="noopener" aria-label="Watch Raaj Fancy reels on Instagram">
       <span class="rcard-in">
         <video src="${esc(r.video)}" poster="${esc(r.poster)}" muted loop playsinline preload="metadata"></video>
         <span class="rcard-top"><span class="rc-avatar"><img src="assets/logo.png" alt="" /></span><b>raaj.fancy</b><svg class="ic sm"><use href="#i-insta"/></svg></span>
         <span class="rcard-bottom"><span class="rc-play"></span><span>Watch reel</span><svg class="ic sm"><use href="#i-arrow"/></svg></span>
       </span>
-    </a>`).join('');
+    </a>`).join('').replace(/class="rcard reveal"/g, dup ? 'class="rcard" aria-hidden="true" tabindex="-1"' : 'class="rcard"');
+  // two copies side by side make the strip loop without a gap
+  $('#reels').innerHTML = `<div class="reel-track">${reelCards(reels, false)}${reelCards(reels, true)}</div>`;
   // play only the reels that are on screen (saves data on phones)
   const vids = $$('#reels video');
   if ('IntersectionObserver' in window) {
