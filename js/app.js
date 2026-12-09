@@ -586,8 +586,8 @@
     const cycle = () => {
       if (stopped) return;
       el.classList.add('is-open');
-      t1 = setTimeout(() => { if (!stopped) el.classList.remove('is-open'); }, 4600);
-      t2 = setTimeout(cycle, 4600 + 3200);
+      t1 = setTimeout(() => { if (!stopped) el.classList.remove('is-open'); }, 10000);
+      t2 = setTimeout(cycle, 10000 + 4200);
     };
     t2 = setTimeout(cycle, firstDelay);
     return () => { stopped = true; clearTimeout(t1); clearTimeout(t2); };

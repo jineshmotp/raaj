@@ -1310,3 +1310,11 @@ body { background-color: #021b1f; }
 /* ===== real store photo ===== */
 .aslide.store-slide { object-position: 55% 50%; }
 .shop-media img.store-photo { aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(212,175,55,.25); }
+
+/* ===== slower envelope: calmer open/close so the poster can be read ===== */
+.env-card { transition: transform 1.2s cubic-bezier(.5,0,.3,1) 0s; }
+.env-flap { transition: transform 1.1s cubic-bezier(.6,0,.3,1) 1s, z-index 0s 1s; }
+.env-seal { transition: transform .6s var(--spring) 2.1s, opacity .5s 2.1s; }
+.is-open .env-seal { transition: transform .6s var(--ease) 0s, opacity .6s 0s; }
+.is-open .env-flap { transition: transform 1.3s cubic-bezier(.6,0,.3,1) .5s, z-index 0s 1.2s; }
+.is-open .env-card { transition: transform 1.7s cubic-bezier(.3,1.15,.4,1) 1.6s; }
