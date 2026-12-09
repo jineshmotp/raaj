@@ -1369,3 +1369,17 @@ body { background-color: #021b1f; }
 .envelope-intro.pre-open .envelope { cursor: default; }
 .envelope-intro.pre-open .env-hint { animation: none; opacity: .85; }
 .env-skip[hidden] { display: none; }
+
+/* ===== intro buttons: RSVP + Track Location side by side ===== */
+.env-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; position: relative; z-index: 2; }
+.env-actions .env-rsvp { margin-top: 0; }
+.env-track { animation: fadeUp 1s var(--ease) 1.8s both; background: rgba(2,27,31,.55); backdrop-filter: blur(4px); }
+@media (max-width: 900px) {
+  .envelope-intro > .env-actions { order: 2; }
+  .env-actions { gap: 8px; }
+  .env-actions .btn { padding: 12px 16px; font-size: 14px; }
+}
+@media (max-width: 900px) {
+  .env-actions { flex-wrap: nowrap; width: 100%; }
+  .env-actions .btn { padding: 11px 12px; font-size: 13px; gap: 6px; white-space: nowrap; }
+}
