@@ -38,7 +38,7 @@
   });
   $$('[data-mail]').forEach((el) => { el.textContent = S.email; el.href = 'mailto:' + S.email; });
   $$('[data-wa-link]').forEach((el) => { el.href = waUrl(`Hi ${S.storeName}! I saw your website and have a question.`); el.target = '_blank'; el.rel = 'noopener'; });
-  $$('[data-social]').forEach((el) => { el.href = S[el.dataset.social] || '#'; });
+  $$('[data-social]').forEach((el) => { const u = S[el.dataset.social]; if (u) el.href = u; else el.hidden = true; });
   const mapQuery = encodeURIComponent('Raaj Fancy, ' + S.address);
   $$('[data-directions]').forEach((el) => { el.href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery; });
   $('#mapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent('Peak Vista Tower, Kothakurssi, Kerala 679501')}&z=15&output=embed`;
@@ -92,15 +92,14 @@
   // ---------- Category tiles ----------
   const countIn = (id) => PRODUCTS.filter((p) => p.category === id).length;
   $('#catGrid').innerHTML = CATS.map((c, i) => `
-    <button class="cat reveal" style="--d:${i * 0.07}s" data-filter="${esc(c.id)}">
+    <div class="cat reveal" style="--d:${i * 0.07}s">
       <img src="${esc(c.image)}" alt="" loading="lazy" />
       <span class="cat-body">
         <h3>${esc(c.label)}</h3>
         <p>${esc(c.blurb)}</p>
-        <span class="cat-count">${countIn(c.id)} items ${icon('i-arrow')}</span>
-      </span>
-    </button>`).join('');
-  $('#footerCats').innerHTML = CATS.map((c) => `<a href="#catalog" data-filter="${esc(c.id)}">${esc(c.label)}</a>`).join('');
+        </span>
+    </div>`).join('');
+  $('#footerCats').innerHTML = CATS.map((c) => `<a href="#categories">${esc(c.label)}</a>`).join('');
 
   // ---------- Catalogue ----------
   let activeCat = 'all', query = '', sortBy = 'popular';
@@ -313,7 +312,7 @@
   }
 
   // ---------- Scroll spy + reveal ----------
-  const sections = ['hero', 'catalog', 'rental', 'shop-info', 'faq'].map((id) => document.getElementById(id));
+  const sections = ['hero', 'categories', 'rental', 'shop-info', 'faq'].map((id) => document.getElementById(id));
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (en.isIntersecting) $$('a', links).forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));

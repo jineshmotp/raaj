@@ -18,8 +18,8 @@ window.STORE = {
   sundayHours: 'Sunday: 10:00 AM – 07:00 PM',
   instagramHandle: '@raaj.fancy',
   instagramUrl: 'https://www.instagram.com/raaj.fancy/',
-  facebookUrl: 'https://facebook.com',
-  youtubeUrl: 'https://www.youtube.com/@raajfancy',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61592427685760',
+  youtubeUrl: '', // add the YouTube channel link here when there is one
   grandOpening: '2026-12-14T10:00:00+05:30'
 };
 

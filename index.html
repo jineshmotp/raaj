@@ -21,7 +21,7 @@
   {"@context":"https://schema.org","@type":"JewelryStore","name":"Raaj Fancy","image":"assets/og.jpg",
    "telephone":"+91 88481 10535","email":"raajfancy22@gmail.com",
    "address":{"@type":"PostalAddress","streetAddress":"Peak Vista Tower, Near Bus Stop","addressLocality":"Kothakurssi, Panamanna","addressRegion":"Kerala","postalCode":"679501","addressCountry":"IN"},
-   "openingHours":["Mo-Sa 09:00-21:00","Su 10:00-19:00"],"sameAs":["https://www.instagram.com/raaj.fancy/"]}
+   "openingHours":["Mo-Sa 09:00-21:00","Su 10:00-19:00"],"sameAs":["https://www.instagram.com/raaj.fancy/","https://www.facebook.com/profile.php?id=61592427685760"]}
   </script>
 </head>
 <body>
@@ -63,13 +63,13 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#hero">Home</a>
-        <a href="#catalog">Shop</a>
+        <a href="#categories">Collections</a>
         <a href="#rental">Rental</a>
         <a href="#shop-info">Visit Us</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Shopping bag">
+        <button class="icon-btn cart-btn" id="cartBtn" hidden aria-label="Shopping bag">
           <svg class="ic"><use href="#i-bag"/></svg>
           <span class="cart-count" id="cartCount" hidden>0</span>
         </button>
@@ -96,7 +96,7 @@
           <h1 class="hero-title reveal" style="--d:.08s">Your One Stop Destination for <span class="gold-text shimmer">Beauty &amp; Style</span></h1>
           <p class="hero-desc reveal" style="--d:.16s">Fancy ornaments, bridal jewellery on rent, gold covering, genuine cosmetics, lovely gifts and toys — all under one roof at Peak Vista Tower, Kothakurssi. Shop here and order on WhatsApp in one tap.</p>
           <div class="hero-cta reveal" style="--d:.24s">
-            <a href="#catalog" class="btn btn-gold"><svg class="ic"><use href="#i-bag"/></svg>Shop the Collection</a>
+            <a href="#categories" class="btn btn-gold"><svg class="ic"><use href="#i-bag"/></svg>Our Collections</a>
             <a href="#rental" class="btn btn-outline"><svg class="ic"><use href="#i-crown"/></svg>Bridal Rental</a>
           </div>
           <div class="hero-stats reveal" style="--d:.32s">
@@ -158,7 +158,7 @@
     </section>
 
     <!-- Catalog -->
-    <section class="section catalog" id="catalog">
+    <section class="section catalog" id="catalog" hidden>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Our Collections</span>
@@ -202,14 +202,13 @@
           <h2 class="section-title left reveal">Look Like a Queen,<br /><span class="gold-text">Rent for the Day</span></h2>
           <p class="muted reveal">Wedding, engagement, reception or a family function — wear grand bridal jewellery without the cost of buying. Choose a set, book your date and return it after the function.</p>
           <ol class="steps">
-            <li class="reveal" style="--d:.05s"><span class="step-n">1</span><div><h4>Choose your set</h4><p>Browse rental sets here or see the full collection in store.</p></div></li>
+            <li class="reveal" style="--d:.05s"><span class="step-n">1</span><div><h4>Choose your set</h4><p>See our bridal sets in the shop, or ask us for photos on WhatsApp.</p></div></li>
             <li class="reveal" style="--d:.12s"><span class="step-n">2</span><div><h4>Book on WhatsApp</h4><p>Send the set and your function date. We confirm availability.</p></div></li>
             <li class="reveal" style="--d:.19s"><span class="step-n">3</span><div><h4>Try &amp; collect</h4><p>Try it in store and collect before your function.</p></div></li>
             <li class="reveal" style="--d:.26s"><span class="step-n">4</span><div><h4>Return after the event</h4><p>Bring it back on the agreed day. Simple and stress-free.</p></div></li>
           </ol>
           <div class="hero-cta left reveal">
             <a class="btn btn-gold" id="rentalWa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Book a Rental on WhatsApp</a>
-            <button class="btn btn-outline" data-filter="rental jewellery"><svg class="ic"><use href="#i-crown"/></svg>See Rental Sets</button>
           </div>
         </div>
       </div>
@@ -316,7 +315,7 @@
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
-        <a href="#hero">Home</a><a href="#catalog">Shop</a><a href="#rental">Bridal Rental</a><a href="#shop-info">Visit Us</a><a href="#faq">FAQ</a>
+        <a href="#hero">Home</a><a href="#categories">Collections</a><a href="#rental">Bridal Rental</a><a href="#shop-info">Visit Us</a><a href="#faq">FAQ</a>
       </div>
       <div class="footer-col">
         <h4>Categories</h4>
