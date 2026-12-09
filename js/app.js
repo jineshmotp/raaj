@@ -617,16 +617,16 @@
     };
     // the envelope opens and closes by itself; a tap (or Enter) takes the visitor into the site
     const stopLoop = envLoop(box, 1600);
-    let opened = false;
-    const openIt = () => {
-      if (opened) return; opened = true; stopLoop();
-      const wasOpen = box.classList.contains('is-open');
-      box.classList.add('is-open', 'entering'); $('#envHint').textContent = 'Welcome!';
-      setTimeout(close, reduceMotion ? 300 : (wasOpen ? 1500 : 3800));
-    };
+    // one tap on the envelope enters the site straight away (same as Skip)
+    const openIt = () => { stopLoop(); close(); };
+    const envRsvp = $('#envRsvp');
+    if (envRsvp) {
+      envRsvp.href = $('#rsvpLink') ? $('#rsvpLink').href : waUrl('Hi Raaj Fancy! I will be there for the Grand Opening on 14 December 2026.');
+      envRsvp.addEventListener('click', () => { stopLoop(); setTimeout(close, 300); });
+    }
     $('#envelope').addEventListener('click', openIt);
-    $('#envSkip').addEventListener('click', close);
-    document.addEventListener('keydown', (e) => { if (!opened && (e.key === 'Enter' || e.key === ' ') && document.body.contains(box)) { e.preventDefault(); openIt(); } if (e.key === 'Escape' && document.body.contains(box)) close(); });
+    $('#envSkip').addEventListener('click', () => { stopLoop(); close(); });
+    document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && document.body.contains(box)) { e.preventDefault(); openIt(); } if (e.key === 'Escape' && document.body.contains(box)) close(); });
     setTimeout(() => { if (document.body.contains(box)) $('#envelope').focus({ preventScroll: true }); }, 1000);
   })();
 
