@@ -537,7 +537,8 @@
     }
     box.addEventListener('click', (e) => { if (e.target.closest('[data-promo-close]')) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
-    if (!seen && Date.now() < ends) setTimeout(open, 1300);
+    // the envelope intro now greets visitors; the popup stays available but does not open by itself
+    void seen; void ends; void open;
   })();
   // ---------- Opening section: ribbon-cutting loop (while visible) + poster tilt ----------
   (function ribbonCut() {
@@ -566,5 +567,42 @@
       frame.style.setProperty('--gx', `${(x + 0.5) * 100}%`); frame.style.setProperty('--gy', `${(y + 0.5) * 100}%`);
     });
     box.addEventListener('pointerleave', () => { frame.style.transform = ''; });
+  })();
+  // ---------- Digital invitation: RSVP, mandala, envelope intro ----------
+  const rsvp = $('#rsvpLink');
+  if (rsvp) rsvp.href = waUrl(`Hi Raaj Fancy! 🎉 Thank you for the invitation. I'll be there for the Grand Opening on Monday, 14 December 2026 at 10:00 AM.`);
+  (function mandala() {
+    const m = $('#mandala'); if (!m) return;
+    const ring = (n, rx, ry, cy) => Array.from({ length: n }, (_, i) =>
+      `<ellipse cx="200" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${(360 / n) * i} 200 200)"/>`).join('');
+    m.innerHTML = `<svg viewBox="0 0 400 400"><g fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="60"/>
+      ${ring(24, 14, 36, 50)}${ring(16, 10, 28, 105)}${ring(12, 8, 22, 150)}</g></svg>`;
+  })();
+  (function envelopeIntro() {
+    const box = $('#envIntro'); if (!box) return;
+    const ends = new Date(S.grandOpening).getTime() + 864e5;
+    let seen = false; try { seen = sessionStorage.getItem('raaj_invite_seen') === '1'; } catch (e) { /* private mode */ }
+    if (seen || Date.now() > ends) { box.remove(); return; }
+    box.hidden = false; document.body.classList.add('locked');
+    const petals = $('#envPetals');
+    if (!reduceMotion) petals.innerHTML = Array.from({ length: 22 }, () =>
+      `<i style="left:${Math.random() * 100}%;--dur:${6 + Math.random() * 6}s;--del:${-Math.random() * 10}s;--sz:${8 + Math.random() * 10}px;--c:${Math.random() < 0.6 ? '#d4af37' : '#b3263a'}"></i>`).join('');
+    const close = () => {
+      try { sessionStorage.setItem('raaj_invite_seen', '1'); } catch (e) { /* ignore */ }
+      box.classList.add('gone'); document.body.classList.remove('locked');
+      window.scrollTo(0, 0);
+      setTimeout(() => box.remove(), 900);
+    };
+    let opened = false;
+    const openIt = () => {
+      if (opened) return; opened = true;
+      box.classList.add('open'); $('#envHint').textContent = 'Welcome!';
+      setTimeout(close, reduceMotion ? 300 : 3000);
+    };
+    $('#envelope').addEventListener('click', openIt);
+    $('#envSkip').addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (!opened && (e.key === 'Enter' || e.key === ' ') && document.body.contains(box)) { e.preventDefault(); openIt(); } if (e.key === 'Escape' && document.body.contains(box)) close(); });
+    setTimeout(() => { if (document.body.contains(box)) $('#envelope').focus({ preventScroll: true }); }, 1000);
   })();
 })();

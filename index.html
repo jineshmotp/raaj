@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"JewelryStore","name":"Raaj Fancy","image":"assets/og.jpg",
@@ -141,54 +141,69 @@
         <div class="p-burst" id="opBurst"></div>
       </div>
       <div class="container op-wrap">
-        <div class="op-head reveal">
-          <span class="op-badge"><span class="pulse-dot"></span>Inauguration Ceremony</span>
-          <span class="eyebrow op-eyebrow">You are cordially invited</span>
-          <h2 class="op-title">The Grand Opening of <span class="gold-text shimmer">Raaj Fancy</span></h2>
-          <p class="op-sub">Be our special guest as we open our doors. Celebrate with us, meet our team and be among the first to explore our new collections.</p>
-        </div>
-
-        <div class="op-grid">
-          <div class="op-poster reveal">
-            <span class="spark ps1"></span><span class="spark ps2"></span><span class="spark ps3"></span><span class="spark ps4"></span>
-            <div class="op-frame" id="opFrame"><span class="poster-shine"></span><span class="poster-seal">14<small>DEC</small></span><img src="assets/grand-opening.jpg" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" loading="lazy" /></div>
-          </div>
-
-          <div class="op-main reveal" style="--d:.12s">
-            <div class="op-facts">
-              <div class="op-fact"><svg class="ic"><use href="#i-cal"/></svg><div><small>Date</small><strong>Mon, 14 Dec 2026</strong></div></div>
-              <div class="op-fact"><svg class="ic"><use href="#i-clock"/></svg><div><small>Time</small><strong>10:00 AM onwards</strong></div></div>
-              <div class="op-fact"><svg class="ic"><use href="#i-pin"/></svg><div><small>Venue</small><strong>Peak Vista Tower, Kothakurssi</strong></div></div>
+        <div class="invite-card reveal">
+          <span class="inv-corner tl"></span><span class="inv-corner tr"></span><span class="inv-corner bl"></span><span class="inv-corner br"></span>
+          <div class="mandala" id="mandala" aria-hidden="true"></div>
+          <div class="op-grid">
+            <div class="op-main">
+              <svg class="lamp" viewBox="0 0 120 150" aria-hidden="true">
+              <defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f6e08c"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+              <radialGradient id="flameG" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff7d0"/><stop offset=".45" stop-color="#ffc847"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
+              <circle class="lamp-glow" cx="60" cy="40" r="44"/>
+              <g class="flames"><path class="fl f1" d="M30 46c-5-7-2-14 0-20 2 6 5 13 0 20z"/><path class="fl f2" d="M60 40c-6-9-2-17 0-25 2 8 6 16 0 25z"/><path class="fl f3" d="M90 46c-5-7-2-14 0-20 2 6 5 13 0 20z"/></g>
+              <path fill="url(#brass)" d="M18 48h84c-4 9-20 14-42 14S22 57 18 48z"/>
+              <rect fill="url(#brass)" x="56" y="62" width="8" height="50" rx="3"/>
+              <ellipse fill="url(#brass)" cx="60" cy="82" rx="14" ry="4"/>
+              <path fill="url(#brass)" d="M34 132c4-14 16-20 26-20s22 6 26 20z"/>
+              <rect fill="url(#brass)" x="26" y="130" width="68" height="8" rx="4"/>
+            </svg>
+              <p class="inv-small">With joy and gratitude, the</p>
+              <p class="inv-host">Raaj Fancy Family</p>
+              <p class="inv-small">cordially invites you &amp; your family to the</p>
+              <h2 class="inv-title">Grand Opening</h2>
+              <p class="inv-small">of our new store</p>
+              <p class="inv-name">Raaj Fancy</p>
+              <p class="inv-tag">Fancy &middot; Cosmetics &middot; Gifts &middot; Bridal Rentals</p>
+              <div class="inv-date" aria-label="Monday, 14 December 2026 at 10:00 AM">
+                <span>Monday</span><div><b>14</b><small>December 2026</small></div><span>10:00 AM</span>
+              </div>
+              <p class="inv-venue"><svg class="ic"><use href="#i-pin"/></svg>Peak Vista Tower, Near Bus Stop, Kothakurssi</p>
+              <p class="inv-flourish" aria-hidden="true"><span></span>&#10086;<span></span></p>
+              <p class="op-count-label">Until we welcome you</p>
+              <div class="countdown" id="countdown" aria-live="off">
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdDBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdD">00</span><small>Days</small></div>
+              </div>
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdHBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdH">00</span><small>Hours</small></div>
+              </div>
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdMBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdM">00</span><small>Minutes</small></div>
+              </div>
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdSBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdS">00</span><small>Seconds</small></div>
+              </div>
+              </div>
+              <div class="op-opened" id="opened" hidden>
+                <strong class="gold-text">We are open!</strong>
+                <span>Thank you for celebrating with us. Visit us today at Peak Vista Tower.</span>
+              </div>
+              <div class="inv-cta">
+                <a class="btn btn-gold" id="rsvpLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>RSVP on WhatsApp</a>
+                <a class="btn btn-outline" id="calLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Add to Calendar</a>
+                <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
+                <a class="btn btn-ghost" id="inviteShare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Share Invite</a>
+              </div>
+              <p class="inv-sign">We look forward to celebrating with you.</p>
             </div>
 
-            <p class="op-count-label">Counting down to the big day</p>
-            <div class="countdown" id="countdown" aria-live="off">
-            <div class="cd-unit">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdDBar" cx="60" cy="60" r="52"/></svg>
-              <div class="cd-val"><span id="cdD">00</span><small>Days</small></div>
-            </div>
-            <div class="cd-unit">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdHBar" cx="60" cy="60" r="52"/></svg>
-              <div class="cd-val"><span id="cdH">00</span><small>Hours</small></div>
-            </div>
-            <div class="cd-unit">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdMBar" cx="60" cy="60" r="52"/></svg>
-              <div class="cd-val"><span id="cdM">00</span><small>Minutes</small></div>
-            </div>
-            <div class="cd-unit">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdSBar" cx="60" cy="60" r="52"/></svg>
-              <div class="cd-val"><span id="cdS">00</span><small>Seconds</small></div>
-            </div>
-            </div>
-            <div class="op-opened" id="opened" hidden>
-              <strong class="gold-text">We are open!</strong>
-              <span>Thank you for celebrating with us. Visit us today at Peak Vista Tower.</span>
-            </div>
-
-            <div class="hero-cta left">
-              <a class="btn btn-gold" id="calLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Add to Calendar</a>
-              <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Get Directions</a>
-              <a class="btn btn-ghost" id="inviteShare" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Share Invite</a>
+            <div class="op-poster">
+              <span class="spark ps1"></span><span class="spark ps2"></span><span class="spark ps3"></span><span class="spark ps4"></span>
+              <div class="op-frame" id="opFrame"><span class="poster-shine"></span><span class="poster-seal">14<small>DEC</small></span><img src="assets/grand-opening.jpg" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" loading="lazy" /></div>
             </div>
           </div>
         </div>
@@ -359,6 +374,24 @@
 
   <a class="wa-float" data-wa-link href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-wa"/></svg><span class="wa-tip">Chat with us</span></a>
   <!-- Grand opening popup (shown once per visit) -->
+  <div class="envelope-intro" id="envIntro" hidden role="dialog" aria-modal="true" aria-label="Your invitation to the Raaj Fancy grand opening">
+    <div class="env-petals" id="envPetals" aria-hidden="true"></div>
+    <p class="env-kicker">A special invitation for you</p>
+    <button class="envelope" id="envelope" aria-label="Open the invitation">
+      <span class="env-back"></span>
+      <span class="env-card">
+        <span class="ec-small">You're invited to the</span>
+        <span class="ec-title">Grand Opening</span>
+        <span class="ec-name">Raaj Fancy</span>
+        <span class="ec-date">14 &middot; 12 &middot; 2026 &nbsp;|&nbsp; 10:00 AM</span>
+      </span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal"><img src="assets/logo.png" alt="" /></span>
+    </button>
+    <p class="env-hint" id="envHint">Tap the seal to open</p>
+    <button class="env-skip" id="envSkip">Skip</button>
+  </div>
   <div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <div class="promo-backdrop" data-promo-close></div>
     <div class="promo-card">
