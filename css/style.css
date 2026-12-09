@@ -1200,3 +1200,12 @@ body { background:
 .op-wrap { position: relative; }
 .invite-card::before { content: ''; position: absolute; width: 340px; height: 340px; right: -110px; bottom: -110px; border-radius: 50%; pointer-events: none; z-index: 0;
   background: radial-gradient(circle, rgba(13,79,122,.55) 0 18%, rgba(31,163,160,.35) 19% 32%, rgba(212,175,55,.18) 33% 40%, transparent 41%); filter: blur(1px); opacity: .7; }
+
+/* envelope card: brand name in the logo's serif capitals (not script), text kept in the part that rises out */
+.ec-name { font-family: var(--serif); font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: 4px; text-transform: uppercase;
+  background: linear-gradient(135deg, #b8862a, #8a5f12 50%, #c99a3a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #a77b1c; margin: 2px 0; }
+.ec-title { font-size: 20px; }
+.env-card { justify-content: flex-start; padding-top: 7%; gap: 4px; }
+.env-mini .ec-name { font-size: 16px; letter-spacing: 2.5px; }
+.env-mini .ec-title { font-size: 11px; }
+@media (max-width: 600px) { .ec-name { font-size: 22px; letter-spacing: 3px; } .ec-title { font-size: 15px; } }
