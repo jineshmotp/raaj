@@ -668,20 +668,21 @@
       try { localStorage.setItem('raaj_music', wantOff ? 'off' : 'on'); } catch (err) { /* ignore */ }
     });
     // first tap anywhere (including the envelope) starts the ticking unless the visitor muted it
-    const first = () => { if (!wantOff && !on) start(); };
-    document.addEventListener('pointerdown', first, { once: true, capture: true });
-    document.addEventListener('keydown', first, { once: true, capture: true });
+    const UNLOCK = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown', 'wheel', 'scroll'];
+    const unbind = () => UNLOCK.forEach((ev) => document.removeEventListener(ev, first, true));
+    const first = () => { if (wantOff || on || left) { unbind(); return; } start().then((ok) => { if (ok) { unbind(); hideHint(); } }); };
+    UNLOCK.forEach((ev) => document.addEventListener(ev, first, { capture: true, passive: true }));
     // try right away (works where the browser already allows sound for this site); otherwise show the hint
     const hint = $('#musicHint');
     if (hint) hint.textContent = 'Tap anywhere for sound';
-    if (!wantOff) start().then((ok) => { if (!ok && hint && !left) hint.hidden = false; });
-    const hideHint = () => { if (hint) hint.remove(); };
-    document.addEventListener('pointerdown', hideHint, { once: true, capture: true });
+    function hideHint() { if (hint) hint.remove(); }
+    // try at once, and again shortly after (Chrome allows sound by itself on sites the visitor has used before)
+    if (!wantOff) start().then((ok) => { if (ok) unbind(); else { if (hint && !left) hint.hidden = false; setTimeout(() => { if (!on && !wantOff && !left) start().then((o) => { if (o) { unbind(); hideHint(); } }); }, 800); } });
     // entering the site ends the sound for good
     document.addEventListener('invite:closed', () => {
       left = true; setUi(false);
       document.removeEventListener('cd:second', tick);
-      document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true);
+      unbind();
       hideHint(); btn.classList.add('bye');
       setTimeout(() => { if (btn.isConnected) btn.remove(); if (ctx) ctx.close().catch(() => {}); }, 700);
     }, { once: true });
