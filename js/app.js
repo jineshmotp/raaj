@@ -579,6 +579,27 @@
       <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="60"/>
       ${ring(24, 14, 36, 50)}${ring(16, 10, 28, 105)}${ring(12, 8, 22, 150)}</g></svg>`;
   })();
+  // open/close an envelope on a loop: closed -> open (card shown) -> closed ...
+  function envLoop(el, firstDelay) {
+    if (reduceMotion) return () => {};
+    let t1, t2, stopped = false;
+    const cycle = () => {
+      if (stopped) return;
+      el.classList.add('is-open');
+      t1 = setTimeout(() => { if (!stopped) el.classList.remove('is-open'); }, 4600);
+      t2 = setTimeout(cycle, 4600 + 3200);
+    };
+    t2 = setTimeout(cycle, firstDelay);
+    return () => { stopped = true; clearTimeout(t1); clearTimeout(t2); };
+  }
+  (function miniEnvelope() {
+    const mini = $('#envMini'); if (!mini || reduceMotion) return;
+    let stop = null;
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !stop) stop = envLoop(mini, 600);
+      else if (!en.isIntersecting && stop) { stop(); stop = null; mini.classList.remove('is-open'); }
+    }, { threshold: 0.3 }).observe(mini);
+  })();
   (function envelopeIntro() {
     const box = $('#envIntro'); if (!box) return;
     const ends = new Date(S.grandOpening).getTime() + 864e5;
@@ -593,11 +614,14 @@
       window.scrollTo(0, 0);
       setTimeout(() => box.remove(), 900);
     };
+    // the envelope opens and closes by itself; a tap (or Enter) takes the visitor into the site
+    const stopLoop = envLoop(box, 1600);
     let opened = false;
     const openIt = () => {
-      if (opened) return; opened = true;
-      box.classList.add('open'); $('#envHint').textContent = 'Welcome!';
-      setTimeout(close, reduceMotion ? 300 : 3000);
+      if (opened) return; opened = true; stopLoop();
+      const wasOpen = box.classList.contains('is-open');
+      box.classList.add('is-open', 'entering'); $('#envHint').textContent = 'Welcome!';
+      setTimeout(close, reduceMotion ? 300 : (wasOpen ? 1200 : 2800));
     };
     $('#envelope').addEventListener('click', openIt);
     $('#envSkip').addEventListener('click', close);

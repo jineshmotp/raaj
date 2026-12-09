@@ -141,17 +141,20 @@
           <div class="mandala" id="mandala" aria-hidden="true"></div>
           <div class="op-grid">
             <div class="op-main">
-              <svg class="lamp" viewBox="0 0 120 150" aria-hidden="true">
-              <defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f6e08c"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
-              <radialGradient id="flameG" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff7d0"/><stop offset=".45" stop-color="#ffc847"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
-              <circle class="lamp-glow" cx="60" cy="40" r="44"/>
-              <g class="flames"><path class="fl f1" d="M30 46c-5-7-2-14 0-20 2 6 5 13 0 20z"/><path class="fl f2" d="M60 40c-6-9-2-17 0-25 2 8 6 16 0 25z"/><path class="fl f3" d="M90 46c-5-7-2-14 0-20 2 6 5 13 0 20z"/></g>
-              <path fill="url(#brass)" d="M18 48h84c-4 9-20 14-42 14S22 57 18 48z"/>
-              <rect fill="url(#brass)" x="56" y="62" width="8" height="50" rx="3"/>
-              <ellipse fill="url(#brass)" cx="60" cy="82" rx="14" ry="4"/>
-              <path fill="url(#brass)" d="M34 132c4-14 16-20 26-20s22 6 26 20z"/>
-              <rect fill="url(#brass)" x="26" y="130" width="68" height="8" rx="4"/>
-            </svg>
+              <div class="env-mini" id="envMini" aria-hidden="true">
+                <div class="envelope">
+                  <span class="env-back"></span>
+                  <span class="env-card">
+                    <span class="ec-small">You're invited to the</span>
+                    <span class="ec-title">Grand Opening</span>
+                    <span class="ec-name">Raaj Fancy</span>
+                    <span class="ec-date">14 &middot; 12 &middot; 2026 &nbsp;|&nbsp; 10:00 AM</span>
+                  </span>
+                  <span class="env-front"></span>
+                  <span class="env-flap"></span>
+                  <span class="env-seal"><img src="assets/logo.png" alt="" /></span>
+                </div>
+              </div>
               <p class="inv-kicker">You're cordially invited</p>
             <div class="op-cut" id="opCut" aria-hidden="true">
               <div class="p-ribbon"><span class="half l"></span><span class="half r"></span><span class="p-bow"></span></div>
@@ -378,7 +381,7 @@
       <span class="env-flap"></span>
       <span class="env-seal"><img src="assets/logo.png" alt="" /></span>
     </button>
-    <p class="env-hint" id="envHint">Tap the seal to open</p>
+    <p class="env-hint" id="envHint">Tap the invitation to enter</p>
     <button class="env-skip" id="envSkip">Skip</button>
   </div>
   <div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoTitle">
