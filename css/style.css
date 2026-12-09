@@ -1352,3 +1352,10 @@ body { background-color: #021b1f; }
   .env-bigtime .bt-s { opacity: .6; }
   .env-bigtime b { font-size: clamp(32px, 10vw, 60px); }
 }
+
+/* ===== Malayalam captions in the invitation section ===== */
+.inv-kicker.ml, .inv-sign.ml { font-family: 'Noto Serif Malayalam', 'Playfair Display', serif; font-style: normal; letter-spacing: 0; line-height: 1.5; }
+.inv-kicker.ml { font-weight: 700; font-size: clamp(24px, 3vw, 40px); }
+.inv-sign.ml { font-weight: 500; font-size: clamp(16px, 1.6vw, 21px); }
+.inv-kicker.ml { color: #f0d27a; text-shadow: 0 2px 18px rgba(212,175,55,.25); }
+.inv-sign.ml { color: #e6cf86; }
