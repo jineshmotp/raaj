@@ -1213,3 +1213,7 @@ body { background:
 .ec-name { font-family: 'Cinzel Decorative', var(--serif); font-weight: 700; letter-spacing: 2px; font-size: 28px; }
 .env-mini .ec-name { font-size: 15px; letter-spacing: 1px; }
 @media (max-width: 600px) { .ec-name { font-size: 21px; letter-spacing: 1.5px; } }
+/* envelope card name: Bodoni Moda italic (luxury / fashion style) */
+.ec-name { font-family: 'Bodoni Moda', var(--serif); font-style: italic; font-weight: 700; text-transform: none; letter-spacing: .5px; font-size: 34px; }
+.env-mini .ec-name { font-size: 18px; letter-spacing: 0; }
+@media (max-width: 600px) { .ec-name { font-size: 26px; letter-spacing: 0; } }
