@@ -317,7 +317,35 @@
       </span>
     </a>`).join('').replace(/class="rcard reveal"/g, dup ? 'class="rcard" aria-hidden="true" tabindex="-1"' : 'class="rcard"');
   // two copies side by side make the strip loop without a gap
-  $('#reels').innerHTML = `<div class="reel-track">${reelCards(reels, false)}${reelCards(reels, true)}</div>`;
+  $('#reels').innerHTML = reelCards(reels, false);
+  // fan carousel: the five slots stay put, the cards step one slot to the right every few seconds
+  // (2nd -> centre ... last -> first); the card leaving the right end fades and reappears on the left
+  (function reelFan() {
+    const stage = $('#reels'), cards = $$('#reels .rcard'), n = cards.length;
+    if (!n) return;
+    let slot = cards.map((_, i) => i), timer = null;
+    const place = (c, k) => {
+      const o = k - (n - 1) / 2, a = Math.abs(o);
+      c.style.setProperty('--o', o); c.style.setProperty('--a', a);
+      c.style.zIndex = String(10 - Math.round(a * 2));
+      c.classList.toggle('is-center', a === 0);
+    };
+    cards.forEach((c, i) => place(c, slot[i]));
+    const step = () => {
+      cards.forEach((c, i) => {
+        const next = (slot[i] + 1) % n;
+        if (next === 0) {           // wraps from last slot to first: fade out, jump, fade in
+          c.classList.add('fade');
+          setTimeout(() => { c.classList.add('jump'); place(c, 0); void c.offsetWidth; c.classList.remove('jump', 'fade'); }, 450);
+        } else place(c, next);
+        slot[i] = next;
+      });
+    };
+    const start = () => { if (!timer && !reduceMotion) timer = setInterval(step, 3200); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    stage.addEventListener('mouseenter', stop); stage.addEventListener('mouseleave', start);
+    new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.2 }).observe(stage);
+  })();
   // play only the reels that are on screen (saves data on phones)
   const vids = $$('#reels video');
   if ('IntersectionObserver' in window) {
