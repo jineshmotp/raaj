@@ -1,0 +1,361 @@
+// Raaj Fancy static site: catalogue, rental, bag, WhatsApp ordering and animations. No server needed.
+(function () {
+  'use strict';
+  const S = window.STORE, PRODUCTS = window.PRODUCTS, CATS = window.CATEGORIES, GALLERY = window.GALLERY || [];
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rupee = (n) => '₹' + Number(n).toLocaleString('en-IN');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = (id, cls = '') => `<svg class="ic ${cls}"><use href="#${id}"/></svg>`;
+  const waUrl = (text) => `https://wa.me/${S.whatsappNumber}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+  const isRental = (p) => p.category === 'rental jewellery';
+  const unitPrice = (p) => (isRental(p) ? p.perDay : p.price);
+  const catLabel = (id) => (CATS.find((c) => c.id === id) || { label: id }).label;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Loader ----------
+  const hideLoader = () => {
+    const l = $('#loader'); if (!l) return;
+    l.classList.add('done'); setTimeout(() => l.remove(), 700);
+  };
+  setTimeout(hideLoader, 900); // short brand intro; never waits for slow images or the map
+
+  // ---------- Missing photos fall back to the logo ----------
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img.tagName !== 'IMG' || img.dataset.fallback) return;
+    if (img.closest('.card-img, .line-item, .modal-img, .cat, .insta-item, .orbit, .rental-collage')) {
+      img.dataset.fallback = '1'; img.src = 'assets/logo.png'; img.classList.add('ph');
+    } else if (img.classList.contains('slide')) img.remove();
+  }, true);
+
+  // ---------- Shop details into the page ----------
+  $$('[data-store]').forEach((el) => { el.textContent = S[el.dataset.store] || ''; });
+  $$('[data-tel]').forEach((el) => {
+    const v = S[el.dataset.tel];
+    if (!v) { el.remove(); return; }
+    el.textContent = v; el.href = 'tel:' + v.replace(/\s+/g, '');
+  });
+  $$('[data-mail]').forEach((el) => { el.textContent = S.email; el.href = 'mailto:' + S.email; });
+  $$('[data-wa-link]').forEach((el) => { el.href = waUrl(`Hi ${S.storeName}! I saw your website and have a question.`); el.target = '_blank'; el.rel = 'noopener'; });
+  $$('[data-social]').forEach((el) => { el.href = S[el.dataset.social] || '#'; });
+  const mapQuery = encodeURIComponent('Raaj Fancy, ' + S.address);
+  $$('[data-directions]').forEach((el) => { el.href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery; });
+  $('#mapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent('Peak Vista Tower, Kothakurssi, Kerala 679501')}&z=15&output=embed`;
+  $('#rentalWa').href = waUrl(`Hi ${S.storeName}! I would like to rent bridal jewellery.\nFunction date: \nType of function: \nPlease share the available sets.`);
+  $('#year').textContent = new Date().getFullYear();
+
+  // ---------- Open / closed status (Mon–Sat 9–9, Sun 10–7) ----------
+  function updateStatus() {
+    const now = new Date(), day = now.getDay(), t = now.getHours() * 100 + now.getMinutes();
+    let open, text;
+    if (day === 0) { open = t >= 1000 && t < 1900; text = open ? 'OPEN NOW · Closes 7 PM' : (t < 1000 ? 'CLOSED · Opens 10 AM' : 'CLOSED · Opens Mon 9 AM'); }
+    else {
+      open = t >= 900 && t < 2100;
+      if (open) text = 'OPEN NOW · Closes 9 PM';
+      else if (t < 900) text = 'CLOSED · Opens 9 AM';
+      else text = day === 6 ? 'CLOSED · Opens Sun 10 AM' : 'CLOSED · Opens 9 AM';
+    }
+    $('#status').className = 'status ' + (open ? 'open' : 'closed');
+    $('#statusText').textContent = text;
+  }
+  updateStatus(); setInterval(updateStatus, 60000);
+
+  // ---------- Grand opening countdown ----------
+  const opening = new Date(S.grandOpening);
+  const pad = (n) => String(n).padStart(2, '0');
+  const calStart = opening.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const calEnd = new Date(opening.getTime() + 3 * 3600e3).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  $('#calLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Raaj Fancy Grand Opening') +
+    `&dates=${calStart}/${calEnd}&location=${encodeURIComponent(S.address)}&details=${encodeURIComponent('Grand opening of Raaj Fancy — fancy, rental jewellery, gold covering & cosmetics.')}`;
+  function tickCountdown() {
+    const ms = opening - Date.now();
+    if (ms <= 0) { $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; return false; }
+    const v = { cdD: Math.floor(ms / 864e5), cdH: Math.floor(ms / 36e5) % 24, cdM: Math.floor(ms / 6e4) % 60, cdS: Math.floor(ms / 1e3) % 60 };
+    for (const id in v) {
+      const el = document.getElementById(id), s = pad(v[id]);
+      if (el.textContent !== s) { el.textContent = s; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+    }
+    return true;
+  }
+  if (tickCountdown()) { const cdTimer = setInterval(() => { if (!tickCountdown()) clearInterval(cdTimer); }, 1000); }
+
+  // ---------- Hero slideshow ----------
+  const slides = () => $$('.hero-slides .slide');
+  let si = 0;
+  if (!reduceMotion) setInterval(() => {
+    const s = slides(); if (s.length < 2) return;
+    s[si % s.length].classList.remove('active'); si = (si + 1) % s.length;
+    const next = s[si]; next.style.animation = 'none'; void next.offsetWidth; next.style.animation = ''; next.classList.add('active');
+  }, 6000);
+
+  // ---------- Category tiles ----------
+  const countIn = (id) => PRODUCTS.filter((p) => p.category === id).length;
+  $('#catGrid').innerHTML = CATS.map((c, i) => `
+    <button class="cat reveal" style="--d:${i * 0.07}s" data-filter="${esc(c.id)}">
+      <img src="${esc(c.image)}" alt="" loading="lazy" />
+      <span class="cat-body">
+        <h3>${esc(c.label)}</h3>
+        <p>${esc(c.blurb)}</p>
+        <span class="cat-count">${countIn(c.id)} items ${icon('i-arrow')}</span>
+      </span>
+    </button>`).join('');
+  $('#footerCats').innerHTML = CATS.map((c) => `<a href="#catalog" data-filter="${esc(c.id)}">${esc(c.label)}</a>`).join('');
+
+  // ---------- Catalogue ----------
+  let activeCat = 'all', query = '', sortBy = 'popular';
+  const filters = $('#filters');
+  filters.innerHTML = [{ id: 'all', label: 'All' }, ...CATS].map((c) =>
+    `<button class="chip${c.id === 'all' ? ' active' : ''}" role="tab" data-cat="${esc(c.id)}">${esc(c.label)} <small>${c.id === 'all' ? PRODUCTS.length : countIn(c.id)}</small></button>`).join('');
+
+  function setCat(c, scroll) {
+    activeCat = c;
+    $$('.chip', filters).forEach((b) => b.classList.toggle('active', b.dataset.cat === c));
+    renderGrid();
+    if (scroll) document.getElementById('catalog').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  filters.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) setCat(b.dataset.cat); });
+  document.addEventListener('click', (e) => {
+    const f = e.target.closest('[data-filter]'); if (!f) return;
+    e.preventDefault(); setCat(f.dataset.filter, true);
+  });
+  $('#search').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+  $('#sort').addEventListener('change', (e) => { sortBy = e.target.value; renderGrid(); });
+
+  const stars = (p) => `${icon('i-star')}<span>${p.rating} · ${p.reviews} reviews</span>`;
+  const priceHtml = (p) => isRental(p) ? `${rupee(p.perDay)}<small> /day</small>` : rupee(p.price);
+  const badgeHtml = (p) => p.badge ? `<span class="badge b-${p.badge.toLowerCase()}">${esc(p.badge)}</span>` : '';
+
+  function renderGrid() {
+    let list = PRODUCTS.filter((p) =>
+      (activeCat === 'all' || p.category === activeCat) &&
+      (!query || (p.name + ' ' + p.description + ' ' + p.category).toLowerCase().includes(query)));
+    const order = PRODUCTS.map((p) => p.id);
+    if (sortBy === 'low') list.sort((a, b) => unitPrice(a) - unitPrice(b));
+    else if (sortBy === 'high') list.sort((a, b) => unitPrice(b) - unitPrice(a));
+    else if (sortBy === 'new') list.sort((a, b) => (b.badge === 'New') - (a.badge === 'New') || order.indexOf(a.id) - order.indexOf(b.id));
+    else list.sort((a, b) => b.reviews - a.reviews);
+    $('#empty').hidden = list.length > 0;
+    $('#grid').innerHTML = list.map((p, i) => `
+      <article class="card" data-id="${esc(p.id)}" style="--i:${Math.min(i, 12)}">
+        <div class="card-img" data-open>
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+          <span class="card-tag">${esc(catLabel(p.category))}</span>
+          ${badgeHtml(p)}
+          <span class="quick">${icon('i-eye', 'sm')}Quick view</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-open>${esc(p.name)}</h3>
+          <div class="rating">${stars(p)}</div>
+          <div class="card-foot">
+            <span class="price">${priceHtml(p)}</span>
+            <button class="add-btn" data-add ${p.inStock === false ? 'disabled' : ''}>${icon(isRental(p) ? 'i-crown' : 'i-plus', 'sm')}${p.inStock === false ? 'Out of stock' : (isRental(p) ? 'Rent' : 'Add')}</button>
+          </div>
+        </div>
+      </article>`).join('');
+  }
+  $('#grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.card'); if (!card) return;
+    const p = PRODUCTS.find((x) => x.id === card.dataset.id);
+    const add = e.target.closest('[data-add]');
+    if (add) { addToCart(p); add.classList.add('added'); setTimeout(() => add.classList.remove('added'), 900); }
+    else if (e.target.closest('[data-open]')) openModal(p);
+  });
+  renderGrid();
+
+  // 3D tilt on product cards (mouse only)
+  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    $('#grid').addEventListener('pointermove', (e) => {
+      const c = e.target.closest('.card'); if (!c) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+    });
+    $('#grid').addEventListener('pointerout', (e) => {
+      const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = '';
+    });
+  }
+
+  // ---------- Product modal ----------
+  const modal = $('#modal'); let modalProduct = null, lastFocus = null;
+  function openModal(p) {
+    modalProduct = p; lastFocus = document.activeElement;
+    const mi = $('#mImg'); delete mi.dataset.fallback; mi.classList.remove('ph');
+    mi.src = p.image; mi.alt = p.name;
+    $('#mCat').textContent = catLabel(p.category); $('#mTitle').textContent = p.name;
+    $('#mRating').innerHTML = stars(p); $('#mPrice').innerHTML = priceHtml(p);
+    $('#mDesc').textContent = p.description;
+    const rent = $('#mRent');
+    rent.hidden = !isRental(p);
+    if (isRental(p)) rent.textContent = `Rental: ${rupee(p.perDay)} per day · Refundable deposit about ${rupee(p.deposit)} · Rates are indicative, confirmed on WhatsApp.`;
+    $('#mAdd span').textContent = isRental(p) ? 'Add Rental to Bag' : 'Add to Bag';
+    $('#mAdd').disabled = p.inStock === false;
+    $('#mAsk').href = waUrl(`Hi ${S.storeName}! I'm interested in "${p.name}" (${isRental(p) ? rupee(p.perDay) + '/day rental' : rupee(p.price)}). Is it available?`);
+    modal.hidden = false; document.body.classList.add('locked');
+    $('.modal-close', modal).focus();
+  }
+  function closeModal() { modal.hidden = true; unlockIfIdle(); lastFocus && lastFocus.focus(); }
+  modal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeModal(); });
+  $('#mAdd').addEventListener('click', () => { addToCart(modalProduct); closeModal(); });
+
+  // ---------- Bag (kept in this browser only) ----------
+  const KEY = 'raaj_static_bag_v2';
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
+  cart = cart.filter((i) => PRODUCTS.some((p) => p.id === i.id));
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* private mode */ } };
+  const rowsOf = () => cart.map((i) => ({ ...PRODUCTS.find((p) => p.id === i.id), qty: i.qty }));
+
+  function addToCart(p) {
+    const item = cart.find((i) => i.id === p.id);
+    if (item) item.qty += 1; else cart.push({ id: p.id, qty: 1 });
+    save(); renderCart(); toast(`${icon('i-bag', 'sm')} “${esc(p.name)}” added to your bag`);
+    const c = $('#cartCount'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+  }
+  function renderCart() {
+    const rows = rowsOf();
+    const count = rows.reduce((a, r) => a + r.qty, 0);
+    const total = rows.reduce((a, r) => a + r.qty * unitPrice(r), 0);
+    const c = $('#cartCount'); c.textContent = count; c.hidden = count === 0;
+    $('#cartTotal').textContent = rupee(total);
+    $('#cartFoot').hidden = count === 0;
+    $('#rentDate').hidden = !rows.some(isRental);
+    $('#cartItems').innerHTML = count === 0
+      ? `<div class="drawer-empty">${icon('i-bag')}<p>Your bag is empty.</p><p>Add something you love from our store.</p></div>`
+      : rows.map((r) => `
+        <div class="line-item" data-id="${esc(r.id)}">
+          <img src="${esc(r.image)}" alt="" />
+          <div>
+            <h4>${esc(r.name)}</h4>
+            ${isRental(r) ? `<span class="unit rent">Rental · ${rupee(r.perDay)} per day</span>` : `<span class="unit">${rupee(r.price)} each</span>`}
+            <div class="qty"><button data-dec aria-label="Less">${icon('i-minus')}</button><span>${r.qty}</span><button data-inc aria-label="More">${icon('i-plus')}</button></div>
+          </div>
+          <div class="line-right"><strong>${rupee(unitPrice(r) * r.qty)}</strong><button class="remove" data-rm aria-label="Remove">${icon('i-trash')}</button></div>
+        </div>`).join('');
+  }
+  $('#cartItems').addEventListener('click', (e) => {
+    const row = e.target.closest('.line-item'); if (!row) return;
+    const item = cart.find((i) => i.id === row.dataset.id);
+    if (e.target.closest('[data-inc]')) item.qty += 1;
+    else if (e.target.closest('[data-dec]')) item.qty = Math.max(1, item.qty - 1);
+    else if (e.target.closest('[data-rm]')) cart = cart.filter((i) => i !== item);
+    else return;
+    save(); renderCart();
+  });
+  renderCart();
+
+  const drawer = $('#drawer');
+  function openCart() { drawer.hidden = false; document.body.classList.add('locked'); }
+  function closeCart() { drawer.hidden = true; unlockIfIdle(); }
+  function unlockIfIdle() { if (modal.hidden && drawer.hidden) document.body.classList.remove('locked'); }
+  $('#cartBtn').addEventListener('click', openCart);
+  drawer.addEventListener('click', (e) => { if (e.target.closest('[data-close-cart]')) closeCart(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!modal.hidden) closeModal(); else if (!drawer.hidden) closeCart(); } });
+
+  // ---------- WhatsApp checkout ----------
+  $('#checkout').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target, d = Object.fromEntries(new FormData(f));
+    let ok = true;
+    ['name', 'phone', 'address'].forEach((k) => {
+      const el = f.elements[k], bad = !String(d[k] || '').trim();
+      el.classList.remove('invalid'); if (bad) { void el.offsetWidth; el.classList.add('invalid'); ok = false; }
+    });
+    $('#formError').hidden = ok;
+    if (!ok) return;
+    const rows = rowsOf(), buy = rows.filter((r) => !isRental(r)), rent = rows.filter(isRental);
+    const total = rows.reduce((a, r) => a + r.qty * unitPrice(r), 0);
+    const ref = 'RF' + Date.now().toString().slice(-6);
+    let m = `*${S.storeName} — New Order Inquiry*\n━━━━━━━━━━━━━━━━━━━━━\n*Order Ref:* #${ref}\n\n`;
+    m += `*📋 Customer Details*\n*Name:* ${d.name.trim()}\n*Phone:* ${d.phone.trim()}\n*Address:* ${d.address.trim()}\n`;
+    if (rent.length && String(d.date || '').trim()) m += `*Function date:* ${d.date.trim()}\n`;
+    if (String(d.note || '').trim()) m += `*Note:* ${d.note.trim()}\n`;
+    if (buy.length) {
+      m += `\n*🛒 Order Items*\n`;
+      buy.forEach((r, i) => { m += `${i + 1}. *${r.name}* × ${r.qty} — ₹${r.price * r.qty}\n`; });
+    }
+    if (rent.length) {
+      m += `\n*👑 Rental Jewellery*\n`;
+      rent.forEach((r, i) => { m += `${i + 1}. *${r.name}* × ${r.qty} — ₹${r.perDay * r.qty}/day\n`; });
+    }
+    m += `\n*💰 Estimated Total: ₹${total}*${rent.length ? ' (rental per day)' : ''}\n━━━━━━━━━━━━━━━━━━━━━\nPlease confirm availability and let me know the next steps. Thank you! 🙏`;
+    window.open(waUrl(m), '_blank', 'noopener');
+  });
+
+  // ---------- Instagram strip (duplicated for a seamless loop) ----------
+  const item = (src) => `<a class="insta-item" href="${esc(S.instagramUrl)}" target="_blank" rel="noopener" aria-label="Raaj Fancy on Instagram"><img src="${esc(src)}" alt="" loading="lazy" /></a>`;
+  $('#instaTrack').innerHTML = GALLERY.map(item).join('') + GALLERY.map(item).join('');
+
+  // ---------- Toast ----------
+  let toastTimer;
+  function toast(html) {
+    const t = $('#toast'); t.innerHTML = html; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // ---------- Navbar, progress bar, back-to-top, mobile menu ----------
+  const nav = $('#navbar'), links = $('#navLinks'), menuBtn = $('#menuBtn'), bar = $('#progress'), toTop = $('#toTop');
+  function onScroll() {
+    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 10);
+    bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    toTop.classList.toggle('show', y > 900);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  menuBtn.addEventListener('click', () => { const open = links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open); });
+  links.addEventListener('click', (e) => { if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+  // ---------- Count-up numbers ----------
+  function countUp(el) {
+    const to = +el.dataset.count, t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    reduceMotion ? (el.textContent = to) : requestAnimationFrame(step);
+  }
+
+  // ---------- Scroll spy + reveal ----------
+  const sections = ['hero', 'catalog', 'rental', 'shop-info', 'faq'].map((id) => document.getElementById(id));
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (en.isIntersecting) $$('a', links).forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => spy.observe(s));
+    const rev = new IntersectionObserver((ents) => ents.forEach((en) => {
+      // reveal when seen, or when already scrolled past (e.g. after jumping to a section)
+      if (!en.isIntersecting && en.boundingClientRect.top > 0) return;
+      en.target.classList.add('in'); rev.unobserve(en.target);
+      $$('[data-count]', en.target).forEach(countUp);
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $$('.reveal').forEach((el) => rev.observe(el));
+  } else {
+    $$('.reveal').forEach((el) => el.classList.add('in'));
+    $$('[data-count]').forEach((el) => { el.textContent = el.dataset.count; });
+  }
+
+  // ---------- Floating golden embers ----------
+  const cv = $('#embers'), ctx = cv.getContext('2d');
+  let W, H, embers = [], running = true;
+  const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
+  function newEmber(anywhere) {
+    const k = dpr();
+    return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 10, r: (Math.random() * 1.8 + 0.6) * k,
+      vy: (Math.random() * 0.35 + 0.15) * k, vx: (Math.random() - 0.5) * 0.25 * k, a: Math.random() * 0.5 + 0.2, p: Math.random() * Math.PI * 2 };
+  }
+  function size() {
+    W = cv.width = innerWidth * dpr(); H = cv.height = innerHeight * dpr();
+    embers = Array.from({ length: Math.round(Math.min(55, innerWidth / 26)) }, () => newEmber(true));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const e of embers) {
+      e.y -= e.vy; e.x += e.vx + Math.sin(e.p += 0.01) * 0.2;
+      if (e.y < -10) Object.assign(e, newEmber(false));
+      const tw = e.a * (0.7 + 0.3 * Math.sin(e.p * 3));
+      const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4);
+      g.addColorStop(0, `rgba(244,220,133,${tw})`); g.addColorStop(1, 'rgba(212,175,55,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(e.x, e.y, e.r * 4, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduceMotion && running) requestAnimationFrame(draw);
+  }
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running && !reduceMotion) requestAnimationFrame(draw); });
+  size(); draw(); window.addEventListener('resize', size);
+})();
