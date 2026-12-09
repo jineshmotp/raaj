@@ -611,6 +611,7 @@
       `<i style="left:${Math.random() * 100}%;--dur:${6 + Math.random() * 6}s;--del:${-Math.random() * 10}s;--sz:${8 + Math.random() * 10}px;--c:${Math.random() < 0.6 ? '#d4af37' : '#b3263a'}"></i>`).join('');
     const close = () => {
       box.classList.add('gone'); document.body.classList.remove('locked');
+      document.dispatchEvent(new Event('invite:closed'));
       window.scrollTo(0, 0);
       setTimeout(() => box.remove(), 900);
     };
@@ -632,6 +633,8 @@
   // ---------- Soft background music: starts with the first tap (browsers block sound before that) ----------
   (function music() {
     const btn = $('#musicBtn'); if (!btn) return;
+    // music belongs to the envelope invitation only; no intro (after the opening) means no music
+    if (!$('#envIntro') || $('#envIntro').hidden) { btn.remove(); return; }
     const audio = new Audio('assets/audio/opening-music.mp3');
     audio.loop = true; audio.preload = 'none'; audio.volume = 0;
     let wantOff = false; try { wantOff = localStorage.getItem('raaj_music') === 'off'; } catch (e) { /* ignore */ }
@@ -656,6 +659,13 @@
     const first = () => { if (!wantOff && audio.paused) play(); };
     document.addEventListener('pointerdown', first, { once: true, capture: true });
     document.addEventListener('keydown', first, { once: true, capture: true });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && btn.classList.contains('on')) audio.play().catch(() => {}); });
+    // try to start right away (works where the browser already allows sound for this site)
+    if (!wantOff) audio.play().then(() => { setUi(true); fadeTo(0.35); }).catch(() => {});
+    // when the visitor enters the site the music fades out and the button goes away
+    document.addEventListener('invite:closed', () => {
+      document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true);
+      btn.classList.add('bye'); fadeTo(0, () => { audio.pause(); btn.remove(); });
+    }, { once: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && btn.isConnected && btn.classList.contains('on')) audio.play().catch(() => {}); });
   })();
 })();

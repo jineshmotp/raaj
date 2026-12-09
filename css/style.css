@@ -1251,3 +1251,5 @@ body { background:
 .music-btn.on { box-shadow: 0 10px 26px rgba(1,20,24,.6), 0 0 0 0 rgba(212,175,55,.5); animation: mbPulse 2.4s ease-out infinite; }
 @keyframes mbPulse { 0% { box-shadow: 0 10px 26px rgba(1,20,24,.6), 0 0 0 0 rgba(212,175,55,.45); } 100% { box-shadow: 0 10px 26px rgba(1,20,24,.6), 0 0 0 16px rgba(212,175,55,0); } }
 @media (max-width: 768px) { .music-btn { left: 14px; bottom: 96px; width: 44px; height: 44px; } }
+.music-btn.bye { opacity: 0; transform: scale(.6); transition: opacity .6s, transform .6s; }
+@media (max-width: 768px) { .music-btn { bottom: 22px; } }
