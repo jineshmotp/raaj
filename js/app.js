@@ -306,22 +306,25 @@
 
   // ---------- Instagram strip (duplicated for a seamless loop) ----------
   const item = (src) => `<a class="insta-item" href="${esc(S.instagramUrl)}" target="_blank" rel="noopener" aria-label="Raaj Fancy on Instagram"><img src="${esc(src)}" alt="" loading="lazy" /></a>`;
-  // real posts through Instagram's official embed; plain link cards if the embed can't load
-  const posts = window.INSTAGRAM_POSTS || [];
-  $('#reels').innerHTML = posts.map((u, i) => `
-    <div class="reel reveal" style="--d:${i * 0.08}s">
-      <blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14">
-        <a class="reel-fallback" href="${esc(u)}" target="_blank" rel="noopener">
-          <span class="story-ring sm"><img src="assets/logo.png" alt="" /></span>
-          <b>@raaj.fancy</b><span>View this post on Instagram</span>
-        </a>
-      </blockquote>
-    </div>`).join('');
-  if (posts.length) {
-    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
-    sc.onload = () => window.instgrm && window.instgrm.Embeds.process();
-    document.body.appendChild(sc);
-  }
+  // real @raaj.fancy reels: silent autoplay cards, each opens the Instagram profile
+  const reels = window.INSTAGRAM_REELS || [];
+  $('#reels').innerHTML = reels.map((r, i) => `
+    <a class="rcard reveal" style="--i:${i - (reels.length - 1) / 2};--d:${i * 0.08}s" href="${esc(S.instagramUrl)}" target="_blank" rel="noopener" aria-label="Watch Raaj Fancy reels on Instagram">
+      <span class="rcard-in">
+        <video src="${esc(r.video)}" poster="${esc(r.poster)}" muted loop playsinline preload="metadata"></video>
+        <span class="rcard-top"><span class="rc-avatar"><img src="assets/logo.png" alt="" /></span><b>raaj.fancy</b><svg class="ic sm"><use href="#i-insta"/></svg></span>
+        <span class="rcard-bottom"><span class="rc-play"></span><span>Watch reel</span><svg class="ic sm"><use href="#i-arrow"/></svg></span>
+      </span>
+    </a>`).join('');
+  // play only the reels that are on screen (saves data on phones)
+  const vids = $$('#reels video');
+  if ('IntersectionObserver' in window) {
+    const vio = new IntersectionObserver((ents) => ents.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting) { v.play().catch(() => {}); } else v.pause();
+    }), { threshold: 0.35 });
+    vids.forEach((v) => vio.observe(v));
+  } else vids.forEach((v) => { v.autoplay = true; });
 
   // opening-day gallery: only after the opening and only when photos are listed
   const moments = window.OPENING_GALLERY || [];

@@ -896,3 +896,40 @@ a:link, a:visited { color: inherit; text-decoration: none; }
 .moment img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .moment:hover img { transform: scale(1.07); }
 @media (max-width: 600px) { .reels { grid-auto-columns: 84%; } }
+
+/* ===== Instagram reels: autoplay cards in a fan ===== */
+.reels, .reel { display: none; }
+.reel-stage { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 30px 0 10px; perspective: 1400px; }
+.rcard { position: relative; flex: 0 0 210px; aspect-ratio: 9 / 16; border-radius: 26px; padding: 3px;
+  background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #d4af37, #f9ce34);
+  transform: rotateY(calc(var(--i) * -8deg)) translateY(calc(var(--i) * var(--i) * 10px)) scale(calc(1 - var(--i) * var(--i) * .03));
+  transition: transform .5s var(--spring), box-shadow .4s, filter .4s; box-shadow: 0 30px 60px rgba(0,0,0,.7); }
+.rcard.reveal { opacity: 0; }
+.rcard.reveal.in { opacity: 1; }
+.rcard:hover { transform: translateY(-14px) scale(1.06); z-index: 3; box-shadow: 0 40px 80px rgba(0,0,0,.8), 0 0 50px rgba(238,42,123,.35); }
+.reel-stage:hover .rcard:not(:hover) { filter: brightness(.6) saturate(.8); }
+.rcard-in { position: relative; display: block; width: 100%; height: 100%; border-radius: 23px; overflow: hidden; background: #000; }
+.rcard video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rcard-top, .rcard-bottom { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 8px; padding: 12px 14px; color: #fff; font-size: 12.5px; }
+.rcard-top { top: 0; background: linear-gradient(to bottom, rgba(0,0,0,.65), transparent); }
+.rcard-top b { flex: 1; font-weight: 600; }
+.rcard-bottom { bottom: 0; padding-bottom: 16px; background: linear-gradient(to top, rgba(0,0,0,.8), transparent); font-weight: 600; }
+.rcard-bottom span:nth-child(2) { flex: 1; }
+.rc-avatar { width: 28px; height: 28px; border-radius: 50%; padding: 2px; background: conic-gradient(#f9ce34, #ee2a7b, #6228d7, #f9ce34); flex: none; }
+.rc-avatar img { width: 100%; height: 100%; border-radius: 50%; background: #000; object-fit: contain; padding: 2px; box-sizing: border-box; }
+.rc-play { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #ff3b5c; flex: none; }
+.rc-play::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #ff3b5c; animation: ripple 1.8s ease-out infinite; }
+.rcard .ic { transition: transform .3s var(--ease); }
+.rcard:hover .rcard-bottom .ic { transform: translateX(4px); }
+.reels-note { margin-top: 26px; font-size: 14px; }
+@media (max-width: 1100px) { .rcard { flex-basis: 180px; } }
+@media (max-width: 900px) {
+  .reel-stage { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px 16px 16px; margin: 0 -16px; perspective: none; scrollbar-width: none; }
+  .reel-stage::-webkit-scrollbar { display: none; }
+  .rcard { flex-basis: 62%; max-width: 260px; transform: none; scroll-snap-align: center; }
+  .reel-stage:hover .rcard:not(:hover) { filter: none; }
+}
+/* keep the fan shape even after the reveal animation */
+.reel-stage .rcard.reveal, .reel-stage .rcard.reveal.in { transform: rotateY(calc(var(--i) * -8deg)) translateY(calc(var(--i) * var(--i) * 10px)) scale(calc(1 - var(--i) * var(--i) * .03)); }
+.reel-stage .rcard.reveal.in:hover { transform: translateY(-14px) scale(1.06); }
+@media (max-width: 900px) { .reel-stage .rcard.reveal, .reel-stage .rcard.reveal.in, .reel-stage .rcard.reveal.in:hover { transform: none; } }

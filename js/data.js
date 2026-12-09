@@ -24,13 +24,14 @@ window.STORE = {
   grandOpening: '2026-12-14T10:00:00+05:30'
 };
 
-// Real posts from instagram.com/raaj.fancy shown in the Instagram section (newest first).
-window.INSTAGRAM_POSTS = [
-  'https://www.instagram.com/p/DfAFBbGzxeA/',
-  'https://www.instagram.com/p/De110PST_9l/',
-  'https://www.instagram.com/p/DelSJ3OThO6/',
-  'https://www.instagram.com/p/DeQc4hfzL5h/',
-  'https://www.instagram.com/p/DeBjY-HT8B9/'
+// Short silent clips of real @raaj.fancy reels (assets/reels/). They autoplay on the site;
+// clicking any card opens the Instagram profile. Add more as { video, poster }.
+window.INSTAGRAM_REELS = [
+  { video: 'assets/reels/reel1.mp4', poster: 'assets/reels/reel1.jpg' },
+  { video: 'assets/reels/reel2.mp4', poster: 'assets/reels/reel2.jpg' },
+  { video: 'assets/reels/reel3.mp4', poster: 'assets/reels/reel3.jpg' },
+  { video: 'assets/reels/reel4.mp4', poster: 'assets/reels/reel4.jpg' },
+  { video: 'assets/reels/reel5.mp4', poster: 'assets/reels/reel5.jpg' }
 ];
 
 // Opening-day photos: put files in assets/opening/ and list them here, e.g. 'assets/opening/1.jpg'.
