@@ -1253,3 +1253,8 @@ body { background:
 @media (max-width: 768px) { .music-btn { left: 14px; bottom: 96px; width: 44px; height: 44px; } }
 .music-btn.bye { opacity: 0; transform: scale(.6); transition: opacity .6s, transform .6s; }
 @media (max-width: 768px) { .music-btn { bottom: 22px; } }
+.music-hint { position: fixed; left: 84px; bottom: 32px; z-index: 460; padding: 7px 14px; border-radius: 30px; font-size: 13px; letter-spacing: 1px; color: #0b0800;
+  background: var(--gold-grad); box-shadow: 0 8px 22px rgba(1,20,24,.5); pointer-events: none; animation: hintNudge 1.6s ease-in-out infinite; }
+.music-hint::before { content: ''; position: absolute; left: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 0; border-right-color: #e7c766; }
+@keyframes hintNudge { 50% { transform: translateX(6px); } }
+@media (max-width: 768px) { .music-hint { left: 70px; bottom: 30px; font-size: 12px; } }

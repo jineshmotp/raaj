@@ -660,11 +660,15 @@
     document.addEventListener('pointerdown', first, { once: true, capture: true });
     document.addEventListener('keydown', first, { once: true, capture: true });
     // try to start right away (works where the browser already allows sound for this site)
-    if (!wantOff) audio.play().then(() => { setUi(true); fadeTo(0.35); }).catch(() => {});
+    // browsers only allow sound by itself for sites the visitor already uses a lot; otherwise the first tap starts it
+    const hint = $('#musicHint');
+    if (!wantOff) audio.play().then(() => { setUi(true); fadeTo(0.35); }).catch(() => { if (hint) hint.hidden = false; });
+    const hideHint = () => { if (hint) hint.remove(); };
+    document.addEventListener('pointerdown', hideHint, { once: true, capture: true });
     // when the visitor enters the site the music fades out and the button goes away
     document.addEventListener('invite:closed', () => {
       document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true);
-      btn.classList.add('bye'); fadeTo(0, () => { audio.pause(); btn.remove(); });
+      hideHint(); btn.classList.add('bye'); fadeTo(0, () => { audio.pause(); btn.remove(); });
     }, { once: true });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && btn.isConnected && btn.classList.contains('on')) audio.play().catch(() => {}); });
   })();
