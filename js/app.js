@@ -94,6 +94,7 @@
     for (const id in v) {
       const el = document.getElementById(id), s = pad(v[id]);
       if (el.textContent !== s) { el.textContent = s; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+      if (id === 'cdS' && el.dataset.last !== s) { el.dataset.last = s; document.dispatchEvent(new CustomEvent('cd:second', { detail: v.cdS })); }
       const pe = document.getElementById('p' + id.slice(2)); if (pe) pe.textContent = s;
       const be = document.getElementById('bt' + id.slice(2)); if (be && be.textContent !== s) be.textContent = s;
       const bar = document.getElementById(id + 'Bar');
@@ -634,48 +635,57 @@
   })();
 
   // ---------- Soft background music: starts with the first tap (browsers block sound before that) ----------
-  (function music() {
+  (function clockSound() {
+    // the intro screen has no music: only a soft clock tick, one per second, in step with the countdown seconds
     const btn = $('#musicBtn'); if (!btn) return;
-    // music belongs to the envelope invitation only; no intro (after the opening) means no music
     if (!$('#envIntro') || $('#envIntro').hidden) { btn.remove(); return; }
-    const audio = new Audio('assets/audio/opening-music.mp3');
-    audio.loop = true; audio.preload = 'none'; audio.volume = 0;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { btn.remove(); return; }
+    let ctx = null, on = false, left = false, tock = false;
     let wantOff = false; try { wantOff = localStorage.getItem('raaj_music') === 'off'; } catch (e) { /* ignore */ }
-    let fadeT, left = false; // left = the visitor has entered the site: no more music
-    const fadeTo = (v, done) => {
-      clearInterval(fadeT);
-      fadeT = setInterval(() => {
-        const d = v - audio.volume;
-        if (Math.abs(d) < 0.02) { audio.volume = v; clearInterval(fadeT); if (done) done(); }
-        else audio.volume = Math.min(1, Math.max(0, audio.volume + Math.sign(d) * 0.02));
-      }, 60);
+    const getCtx = () => { if (!ctx) { ctx = new AC(); } return ctx; };
+    // one mechanical tick: a short filtered click plus a tiny wooden "knock"; tick and tock alternate in pitch
+    const tick = () => {
+      if (!on || left || !ctx || ctx.state !== 'running') return;
+      const t = ctx.currentTime, hi = tock ? 2600 : 3200; tock = !tock;
+      const len = Math.floor(ctx.sampleRate * 0.03), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+      const noise = ctx.createBufferSource(); noise.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = hi; bp.Q.value = 6;
+      const g1 = ctx.createGain(); g1.gain.value = 0.9;
+      noise.connect(bp).connect(g1).connect(ctx.destination); noise.start(t);
+      const o = ctx.createOscillator(), g2 = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(tock ? 1150 : 1400, t);
+      g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.22, t + 0.002); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      o.connect(g2).connect(ctx.destination); o.start(t); o.stop(t + 0.08);
     };
-    const setUi = (on) => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); };
-    const play = () => { if (left) return; audio.play().then(() => { if (left) { audio.pause(); return; } setUi(true); fadeTo(0.35); }).catch(() => setUi(false)); };
-    const pause = () => { setUi(false); fadeTo(0, () => audio.pause()); };
+    document.addEventListener('cd:second', tick);
+    const setUi = (v) => { on = v; btn.classList.toggle('on', v); btn.setAttribute('aria-pressed', String(v)); btn.setAttribute('aria-label', v ? 'Mute clock sound' : 'Play clock sound'); };
+    const start = () => { if (left) return Promise.resolve(false); const c = getCtx(); return c.resume().then(() => { if (c.state === 'running' && !left) { setUi(true); return true; } return false; }).catch(() => false); };
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (audio.paused || !btn.classList.contains('on')) { wantOff = false; play(); } else { wantOff = true; pause(); }
+      if (on) { wantOff = true; setUi(false); } else { wantOff = false; start(); }
       try { localStorage.setItem('raaj_music', wantOff ? 'off' : 'on'); } catch (err) { /* ignore */ }
     });
-    // first tap anywhere (including opening the invitation) starts the music unless the visitor turned it off
-    const first = () => { if (!wantOff && audio.paused) play(); };
+    // first tap anywhere (including the envelope) starts the ticking unless the visitor muted it
+    const first = () => { if (!wantOff && !on) start(); };
     document.addEventListener('pointerdown', first, { once: true, capture: true });
     document.addEventListener('keydown', first, { once: true, capture: true });
-    // try to start right away (works where the browser already allows sound for this site)
-    // browsers only allow sound by itself for sites the visitor already uses a lot; otherwise the first tap starts it
+    // try right away (works where the browser already allows sound for this site); otherwise show the hint
     const hint = $('#musicHint');
-    if (!wantOff) audio.play().then(() => { if (left) { audio.pause(); return; } setUi(true); fadeTo(0.35); }).catch(() => { if (hint && !left) hint.hidden = false; });
+    if (hint) hint.textContent = 'Tap anywhere for sound';
+    if (!wantOff) start().then((ok) => { if (!ok && hint && !left) hint.hidden = false; });
     const hideHint = () => { if (hint) hint.remove(); };
     document.addEventListener('pointerdown', hideHint, { once: true, capture: true });
-    // when the visitor enters the site the music fades out and the button goes away
+    // entering the site ends the sound for good
     document.addEventListener('invite:closed', () => {
+      left = true; setUi(false);
+      document.removeEventListener('cd:second', tick);
       document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true);
-      left = true; hideHint(); btn.classList.add('bye');
-      fadeTo(0, () => { audio.pause(); btn.remove(); });
-      setTimeout(() => { audio.pause(); audio.volume = 0; if (btn.isConnected) btn.remove(); }, 1500); // hard stop, whatever else is still pending
+      hideHint(); btn.classList.add('bye');
+      setTimeout(() => { if (btn.isConnected) btn.remove(); if (ctx) ctx.close().catch(() => {}); }, 700);
     }, { once: true });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && !left && btn.isConnected && btn.classList.contains('on')) audio.play().catch(() => {}); });
+    document.addEventListener('visibilitychange', () => { if (!ctx || left) return; if (document.hidden) ctx.suspend().catch(() => {}); else if (on) ctx.resume().catch(() => {}); });
   })();
 
   // ---------- Poster viewer: tap the poster to open it full size; pinch / wheel / double-tap zoom, drag to pan ----------

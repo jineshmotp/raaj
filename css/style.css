@@ -1359,3 +1359,8 @@ body { background-color: #021b1f; }
 .inv-sign.ml { font-weight: 500; font-size: clamp(16px, 1.6vw, 21px); }
 .inv-kicker.ml { color: #f0d27a; text-shadow: 0 2px 18px rgba(212,175,55,.25); }
 .inv-sign.ml { color: #e6cf86; }
+
+/* ===== clock-sound button: the hand jumps once a second while the tick is on ===== */
+.music-btn .mb-clock { width: 22px; height: 22px; }
+.music-btn .mb-clock .mb-hand { transform-origin: 12px 12px; animation: mbHand 60s steps(60) infinite; }
+@keyframes mbHand { to { transform: rotate(360deg); } }
