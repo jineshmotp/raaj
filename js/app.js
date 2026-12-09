@@ -621,7 +621,7 @@
       if (opened) return; opened = true; stopLoop();
       const wasOpen = box.classList.contains('is-open');
       box.classList.add('is-open', 'entering'); $('#envHint').textContent = 'Welcome!';
-      setTimeout(close, reduceMotion ? 300 : (wasOpen ? 1200 : 2800));
+      setTimeout(close, reduceMotion ? 300 : (wasOpen ? 1500 : 3800));
     };
     $('#envelope').addEventListener('click', openIt);
     $('#envSkip').addEventListener('click', close);
