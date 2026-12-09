@@ -827,3 +827,4 @@ a:link, a:visited { color: inherit; text-decoration: none; }
 .loader-logo .shine { clip-path: circle(50% at 50% 50%); }
 .loader-logo img { padding: 22% 18% 20%; }
 .loader-logo img { padding: 16%; }
+.hero { padding-bottom: 100px; }
