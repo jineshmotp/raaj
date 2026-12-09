@@ -33,15 +33,16 @@
   $$('[data-store]').forEach((el) => { el.textContent = S[el.dataset.store] || ''; });
   $$('[data-tel]').forEach((el) => {
     const v = S[el.dataset.tel];
-    if (!v) { el.remove(); return; }
-    el.textContent = v; el.href = 'tel:' + v.replace(/\s+/g, '');
+    if (!v) { el.hidden = true; return; }
+    if (!el.classList.contains('mbar-tel')) el.textContent = v;
+    el.href = 'tel:' + v.replace(/\s+/g, '');
   });
   $$('[data-mail]').forEach((el) => { el.textContent = S.email; el.href = 'mailto:' + S.email; });
   $$('[data-wa-link]').forEach((el) => { el.href = waUrl(`Hi ${S.storeName}! I saw your website and have a question.`); el.target = '_blank'; el.rel = 'noopener'; });
   $$('[data-social]').forEach((el) => { const u = S[el.dataset.social]; if (u) el.href = u; else el.hidden = true; });
-  const mapQuery = encodeURIComponent('Raaj Fancy, ' + S.address);
+  const mapQuery = encodeURIComponent(S.plusCode || S.address);
   $$('[data-directions]').forEach((el) => { el.href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery; });
-  $('#mapFrame').src = `https://maps.google.com/maps?q=${encodeURIComponent('Peak Vista Tower, Kothakurssi, Kerala 679501')}&z=15&output=embed`;
+  $('#mapFrame').src = `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`;
   $('#rentalWa').href = waUrl(`Hi ${S.storeName}! I would like to rent bridal jewellery.\nFunction date: \nType of function: \nPlease share the available sets.`);
   $('#year').textContent = new Date().getFullYear();
 
@@ -359,4 +360,37 @@
   }
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running && !reduceMotion) requestAnimationFrame(draw); });
   size(); draw(); window.addEventListener('resize', size);
+  // ---------- Hero headline: words rise in one by one ----------
+  (function splitTitle() {
+    const h = $('.hero-title'); if (!h || reduceMotion) return;
+    let i = 0;
+    const wrap = (text, gold) => text.split(/(\s+)/).map((w) => /^\s+$/.test(w) || !w ? w
+      : `<span class="w${gold ? ' gold-text shimmer' : ''}" style="--wi:${i++}">${esc(w)}</span>`).join('');
+    h.innerHTML = [...h.childNodes].map((n) => n.nodeType === 3 ? wrap(n.textContent, false)
+      : wrap(n.textContent, true)).join('');
+    h.classList.add('split');
+  })();
+
+  // ---------- Hero parallax + magnetic gold buttons + cursor glow (mouse only) ----------
+  const slidesBox = $('.hero-slides');
+  if (!reduceMotion) window.addEventListener('scroll', () => {
+    const y = window.scrollY; if (y < innerHeight * 1.2) slidesBox.style.transform = `translate3d(0, ${y * 0.3}px, 0)`;
+  }, { passive: true });
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.btn-gold, .btn-outline').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.25}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+    const glow = $('#glow'); let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
+    window.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; glow.classList.add('on'); }, { passive: true });
+    document.addEventListener('pointerleave', () => glow.classList.remove('on'));
+    (function follow() {
+      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+      glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      requestAnimationFrame(follow);
+    })();
+  }
 })();

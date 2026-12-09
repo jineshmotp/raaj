@@ -10,6 +10,7 @@ window.STORE = {
   slogan: 'Style Your Life…',
   address: 'Peak Vista Tower, Near Bus Stop, Kothakurssi, Panamanna, Kerala - 679501',
   shortAddress: 'Peak Vista Tower, Near Bus Stop, Kothakurssi',
+  plusCode: 'R8GX+88Q Kothakurussi, Kerala 679501', // exact Google Maps location of the shop
   primaryPhone: '+91 88481 10535',
   secondaryPhone: '+91 90481 10535',
   whatsappNumber: '918848110535',
