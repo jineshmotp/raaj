@@ -1460,3 +1460,4 @@ body { background-color: #021b1f; }
   .ops-slide.on, .ops-slide.out, .ops-slide.on .ops-img, .ops-slide.on::after, .ops-dots button::after, .ops-cap.in { animation: none !important; }
   .ops-slide.out { visibility: hidden; }
 }
+.op-slider[hidden], .invite-card[hidden] { display: none; }

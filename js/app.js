@@ -362,8 +362,12 @@
   (function openingSlider() {
     const track = $('#opsTrack'); if (!track) return;
     const norm = (x) => (typeof x === 'string' ? { src: x } : x);
-    const slides = [...(window.OPENING_GALLERY || []), ...(window.OPENING_SLIDES || [])].map(norm).filter((x) => x && x.src);
-    if (!slides.length) { $('#opSlider').hidden = true; return; }
+    // the slider only takes over from the invitation card once inauguration photos are listed in js/data.js
+    const photos = (window.OPENING_GALLERY || []).map(norm).filter((x) => x && x.src);
+    if (!photos.length) return;
+    const slides = [...photos, ...(window.OPENING_SLIDES || []).map(norm).filter((x) => x && x.src)];
+    $('#opSlider').hidden = false;
+    const card = $('.invite-card'); if (card) card.hidden = true;
     // each slide: a blurred copy fills the frame, the photo itself is shown whole on top (fits any shape)
     track.innerHTML = slides.map((x, i) => `<figure class="ops-slide${i ? '' : ' on'}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
       <img class="ops-bg" src="${esc(x.src)}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ''} />

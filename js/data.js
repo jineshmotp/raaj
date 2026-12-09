@@ -34,7 +34,8 @@ window.INSTAGRAM_REELS = [
   { video: 'assets/reels/reel5.mp4', poster: 'assets/reels/reel5.jpg' }
 ];
 
-// Grand-opening slider (the section right after the countdown screen).
+// Grand-opening slider (the section right after the countdown screen). While OPENING_GALLERY is empty the
+// section shows the invitation card; as soon as it has photos the slider replaces the card.
 // Inauguration photos go in assets/opening/ and are listed here, newest/best first; they show before the
 // standard slides. Each item is a path or { src, caption }. Any shape of photo works (portrait or landscape).
 window.OPENING_GALLERY = [];
