@@ -1209,3 +1209,7 @@ body { background:
 .env-mini .ec-name { font-size: 16px; letter-spacing: 2.5px; }
 .env-mini .ec-title { font-size: 11px; }
 @media (max-width: 600px) { .ec-name { font-size: 22px; letter-spacing: 3px; } .ec-title { font-size: 15px; } }
+/* envelope card name: Cinzel Decorative, the engraved capitals used on wedding/inauguration cards */
+.ec-name { font-family: 'Cinzel Decorative', var(--serif); font-weight: 700; letter-spacing: 2px; font-size: 28px; }
+.env-mini .ec-name { font-size: 15px; letter-spacing: 1px; }
+@media (max-width: 600px) { .ec-name { font-size: 21px; letter-spacing: 1.5px; } }
