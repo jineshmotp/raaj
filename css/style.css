@@ -1306,3 +1306,7 @@ body { background-color: #021b1f; }
 .viewer-x:hover { background: var(--gold); color: #000; }
 .viewer-tip { position: absolute; left: 0; right: 0; bottom: 74px; text-align: center; font-size: 12px; color: var(--muted); pointer-events: none; transition: opacity .3s; }
 .viewer.zoomed .viewer-tip { opacity: 0; }
+
+/* ===== real store photo ===== */
+.aslide.store-slide { object-position: 55% 50%; }
+.shop-media img.store-photo { aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(212,175,55,.25); }
