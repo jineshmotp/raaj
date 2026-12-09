@@ -828,3 +828,7 @@ a:link, a:visited { color: inherit; text-decoration: none; }
 .loader-logo img { padding: 22% 18% 20%; }
 .loader-logo img { padding: 16%; }
 .hero { padding-bottom: 100px; }
+/* opening section shown first (until the day after the opening) */
+.opening.lead { border-top: 0; padding-top: 80px; min-height: calc(100vh - 112px); display: flex; align-items: center; }
+.opening.lead .op-wrap { width: 100%; }
+.opening.lead .op-head { margin-top: 10px; }

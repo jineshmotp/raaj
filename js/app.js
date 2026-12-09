@@ -20,6 +20,20 @@
   };
   setTimeout(hideLoader, 900); // short brand intro; never waits for slow images or the map
 
+  // ---------- Until the day after the grand opening, the opening section leads the page ----------
+  (function orderSections() {
+    const after = new Date(S.grandOpening).getTime() + 864e5, op = $('#opening'), hero = $('#hero');
+    if (!op || !hero) return;
+    if (Date.now() < after) {
+      hero.parentNode.insertBefore(op, hero);
+      op.classList.add('lead');
+      const cue = $('.scroll-cue'); if (cue) cue.setAttribute('href', '#categories');
+    } else {
+      op.hidden = true;
+      $$('.nav-opening, .hero-opening').forEach((el) => { el.hidden = true; });
+    }
+  })();
+
   // ---------- Missing photos fall back to the logo ----------
   document.addEventListener('error', (e) => {
     const img = e.target;
