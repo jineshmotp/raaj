@@ -1383,3 +1383,80 @@ body { background-color: #021b1f; }
   .env-actions { flex-wrap: nowrap; width: 100%; }
   .env-actions .btn { padding: 11px 12px; font-size: 13px; gap: 6px; white-space: nowrap; }
 }
+
+/* ===== grand-opening photo slider (replaces the invitation card) ===== */
+.op-slider { position: relative; max-width: 1100px; margin: 0 auto; }
+.ops-head { text-align: center; margin-bottom: 22px; }
+.ops-title { font-family: 'Noto Serif Malayalam', 'Playfair Display', serif; font-weight: 700; font-size: clamp(28px, 4vw, 48px);
+  color: #f0d27a; text-shadow: 0 2px 18px rgba(212,175,55,.25); margin: 8px 0 0; line-height: 1.4; }
+.ops-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #011a1e;
+  border: 1px solid rgba(212,175,55,.45); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 6px rgba(212,175,55,.06); touch-action: pan-y; }
+.ops-track { position: absolute; inset: 0; }
+.ops-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s var(--ease); }
+.ops-slide.on { opacity: 1; }
+.ops-bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(26px) brightness(.55) saturate(1.2); }
+.ops-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: scale(1.03); transition: transform 6s linear; }
+.ops-slide.on .ops-img { transform: scale(1); }
+.ops-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(212,175,55,.6);
+  background: rgba(2,27,31,.55); color: #f0d27a; font-size: 30px; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); z-index: 2; }
+.ops-nav:hover { background: rgba(212,175,55,.25); }
+.ops-nav.prev { left: 14px; } .ops-nav.next { right: 14px; }
+.ops-nav[hidden] { display: none; }
+.ops-cap { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; padding: 8px 18px; border-radius: 999px; z-index: 2;
+  background: rgba(2,27,31,.7); border: 1px solid rgba(212,175,55,.35); color: #f3e6b8; font-size: 14px; letter-spacing: .04em; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
+.ops-cap[hidden] { display: none; }
+.ops-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.ops-dots[hidden] { display: none; }
+.ops-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(212,175,55,.35); cursor: pointer; transition: width .3s, background .3s; }
+.ops-dots button[aria-selected="true"] { width: 26px; border-radius: 6px; background: #d4af37; }
+@media (max-width: 700px) {
+  .ops-stage { aspect-ratio: 4 / 5; border-radius: 16px; }
+  .ops-nav { width: 38px; height: 38px; font-size: 24px; }
+  .ops-nav.prev { left: 8px; } .ops-nav.next { right: 8px; }
+  .ops-cap { font-size: 12px; bottom: 12px; }
+}
+
+/* ===== slider motion: gold-edged curtain wipe, slow Ken Burns, progress dots ===== */
+.ops-slide { opacity: 0; visibility: hidden; transition: none; }
+.ops-slide.on { opacity: 1; visibility: visible; z-index: 2; animation: opsWipeNext 1.2s cubic-bezier(.77,0,.18,1) both; }
+.ops-track[data-dir="prev"] .ops-slide.on { animation-name: opsWipePrev; }
+.ops-track.first .ops-slide.on { animation: none; }
+.ops-slide.out { opacity: 1; visibility: visible; z-index: 1; animation: opsLeave 1.2s cubic-bezier(.77,0,.18,1) both; }
+@keyframes opsWipeNext { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes opsWipePrev { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes opsLeave { to { transform: scale(.9); filter: brightness(.35) blur(2px); } }
+/* the gold light that rides the edge of the wipe */
+.ops-slide.on::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, transparent, #f6e3a1 20%, #d4af37 50%, #f6e3a1 80%, transparent);
+  box-shadow: 0 0 22px 6px rgba(212,175,55,.55); animation: opsEdgeNext 1.2s cubic-bezier(.77,0,.18,1) both; }
+.ops-track[data-dir="prev"] .ops-slide.on::after { animation-name: opsEdgePrev; }
+.ops-track.first .ops-slide.on::after { display: none; }
+@keyframes opsEdgeNext { 0% { left: 100%; opacity: 1; } 85% { opacity: 1; } 100% { left: 0; opacity: 0; } }
+@keyframes opsEdgePrev { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 3px); opacity: 0; } }
+/* slow Ken Burns drift on the photo that is showing */
+.ops-img { transform: none; transition: none; }
+.ops-slide.on .ops-img { animation: opsKen 7s ease-out both; }
+.ops-slide:nth-child(even).on .ops-img { animation-name: opsKen2; }
+@keyframes opsKen { from { transform: scale(1.1) translate(1.5%, 1%); } to { transform: scale(1) translate(0, 0); } }
+@keyframes opsKen2 { from { transform: scale(1.1) translate(-1.5%, -1%); } to { transform: scale(1) translate(0, 0); } }
+.op-slider.paused .ops-slide.on .ops-img { animation-play-state: paused; }
+/* caption rises in with each slide */
+.ops-cap.in { animation: opsCap .8s .5s var(--ease) both; }
+@keyframes opsCap { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* gold corner ornaments, like the invitation card */
+.ops-corner { position: absolute; width: 34px; height: 34px; z-index: 4; pointer-events: none; border-color: #d4af37; border-style: solid; opacity: .9; }
+.ops-corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; border-top-left-radius: 10px; }
+.ops-corner.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; border-top-right-radius: 10px; }
+.ops-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
+.ops-corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
+/* dots fill up like a timer while a slide is showing */
+.ops-dots button { position: relative; overflow: hidden; }
+.ops-dots button[aria-selected="true"] { width: 40px; background: rgba(212,175,55,.3); }
+.ops-dots button[aria-selected="true"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #f6e3a1, #d4af37);
+  transform-origin: left; animation: opsFill 5s linear both; }
+.op-slider.paused .ops-dots button[aria-selected="true"]::after { animation-play-state: paused; }
+@keyframes opsFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .ops-slide.on, .ops-slide.out, .ops-slide.on .ops-img, .ops-slide.on::after, .ops-dots button::after, .ops-cap.in { animation: none !important; }
+  .ops-slide.out { visibility: hidden; }
+}

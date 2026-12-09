@@ -34,9 +34,15 @@ window.INSTAGRAM_REELS = [
   { video: 'assets/reels/reel5.mp4', poster: 'assets/reels/reel5.jpg' }
 ];
 
-// Opening-day photos: put files in assets/opening/ and list them here, e.g. 'assets/opening/1.jpg'.
-// The "Opening Day Moments" section appears by itself after the opening once this list has photos.
+// Grand-opening slider (the section right after the countdown screen).
+// Inauguration photos go in assets/opening/ and are listed here, newest/best first; they show before the
+// standard slides. Each item is a path or { src, caption }. Any shape of photo works (portrait or landscape).
 window.OPENING_GALLERY = [];
+// Always-on slides that follow the inauguration photos.
+window.OPENING_SLIDES = [
+  { src: 'assets/store.jpg', caption: 'Our store · Peak Vista Tower, Kothakurssi' },
+  { src: 'assets/grand-opening-poster-full.jpg', caption: 'Grand Opening · 14 December 2026 · 10:00 AM' }
+];
 
 window.CATEGORIES = [
   { id: 'fancy ornaments', label: 'Fancy Ornaments', image: U('1762686130435-897de4b26aac', 600), blurb: 'Jhumkas, bangles & hair jewels' },

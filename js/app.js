@@ -358,12 +358,47 @@
     vids.forEach((v) => vio.observe(v));
   } else vids.forEach((v) => { v.autoplay = true; });
 
-  // opening-day gallery: only after the opening and only when photos are listed
-  const moments = window.OPENING_GALLERY || [];
-  if (moments.length && Date.now() > new Date(S.grandOpening).getTime()) {
-    $('#momentsGrid').innerHTML = moments.map((src, i) => `<figure class="moment reveal" style="--d:${(i % 6) * 0.06}s"><img src="${esc(src)}" alt="Raaj Fancy grand opening" loading="lazy" /></figure>`).join('');
-    $('#moments').hidden = false;
-  }
+  // ---------- Grand-opening photo slider: inauguration photos first, then the standard slides ----------
+  (function openingSlider() {
+    const track = $('#opsTrack'); if (!track) return;
+    const norm = (x) => (typeof x === 'string' ? { src: x } : x);
+    const slides = [...(window.OPENING_GALLERY || []), ...(window.OPENING_SLIDES || [])].map(norm).filter((x) => x && x.src);
+    if (!slides.length) { $('#opSlider').hidden = true; return; }
+    // each slide: a blurred copy fills the frame, the photo itself is shown whole on top (fits any shape)
+    track.innerHTML = slides.map((x, i) => `<figure class="ops-slide${i ? '' : ' on'}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
+      <img class="ops-bg" src="${esc(x.src)}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ''} />
+      <img class="ops-img" src="${esc(x.src)}" alt="${esc(x.caption || 'Raaj Fancy grand opening')}" ${i ? 'loading="lazy"' : ''} /></figure>`).join('');
+    const dots = $('#opsDots');
+    dots.innerHTML = slides.map((_, i) => `<button role="tab" aria-label="Photo ${i + 1}"${i ? '' : ' aria-selected="true"'}></button>`).join('');
+    const figs = $$('.ops-slide', track), dotEls = $$('button', dots), cap = $('#opsCap');
+    let cur = 0, timer = null;
+    const slider = $('#opSlider');
+    const show = (n, dir) => {
+      const next = (n + slides.length) % slides.length;
+      if (next !== cur || !figs[cur].classList.contains('on')) {
+        track.dataset.dir = dir || (n < cur ? 'prev' : 'next');
+        figs.forEach((f, i) => { f.classList.remove('out'); if (i === cur && i !== next && f.classList.contains('on')) f.classList.add('out'); f.classList.toggle('on', i === next); });
+        cur = next;
+      }
+      dotEls.forEach((d, i) => d.setAttribute('aria-selected', String(i === cur)));
+      cap.textContent = slides[cur].caption || ''; cap.hidden = !slides[cur].caption;
+      cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+    };
+    const play = () => { clearInterval(timer); slider.classList.remove('paused'); if (!reduceMotion && slides.length > 1) timer = setInterval(() => show(cur + 1, 'next'), 5000); };
+    track.classList.add('first'); show(0); play(); setTimeout(() => track.classList.remove('first'), 50);
+    if (slides.length < 2) { $('#opsPrev').hidden = $('#opsNext').hidden = true; dots.hidden = true; }
+    $('#opsPrev').addEventListener('click', () => { show(cur - 1, 'prev'); play(); });
+    $('#opsNext').addEventListener('click', () => { show(cur + 1, 'next'); play(); });
+    dotEls.forEach((d, i) => d.addEventListener('click', () => { show(i); play(); }));
+    const stage = $('#opsStage');
+    stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { show(cur - 1, 'prev'); play(); } if (e.key === 'ArrowRight') { show(cur + 1, 'next'); play(); } });
+    stage.addEventListener('mouseenter', () => { clearInterval(timer); slider.classList.add('paused'); });
+    stage.addEventListener('mouseleave', play);
+    let x0 = null;
+    stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    stage.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); play(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else play(); });
+  })();
 
   // ---------- Toast ----------
   let toastTimer;

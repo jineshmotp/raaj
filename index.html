@@ -128,7 +128,21 @@
       <div class="op-beams" aria-hidden="true"><span></span><span></span></div>
       <div class="op-petals" id="opPetals" aria-hidden="true"></div>
       <div class="container op-wrap">
-        <div class="invite-card reveal">
+        <div class="op-slider reveal" id="opSlider" aria-roledescription="carousel" aria-label="Raaj Fancy grand opening photos">
+          <div class="ops-head">
+            <span class="eyebrow">Grand Opening · 14 December 2026</span>
+            <h2 class="ops-title" lang="ml">ഉദ്ഘാടന നിമിഷങ്ങൾ</h2>
+          </div>
+          <div class="ops-stage" id="opsStage" tabindex="0">
+            <span class="ops-corner tl"></span><span class="ops-corner tr"></span><span class="ops-corner bl"></span><span class="ops-corner br"></span>
+            <div class="ops-track" id="opsTrack"></div>
+            <button class="ops-nav prev" id="opsPrev" aria-label="Previous photo">&#8249;</button>
+            <button class="ops-nav next" id="opsNext" aria-label="Next photo">&#8250;</button>
+            <p class="ops-cap" id="opsCap" aria-live="polite"></p>
+          </div>
+          <div class="ops-dots" id="opsDots" role="tablist" aria-label="Choose a photo"></div>
+        </div>
+        <div class="invite-card reveal" hidden>
           <span class="inv-corner tl"></span><span class="inv-corner tr"></span><span class="inv-corner bl"></span><span class="inv-corner br"></span>
           <div class="mandala" id="mandala" aria-hidden="true"></div>
           <div class="op-grid">
@@ -257,17 +271,6 @@
     </section>
 
 
-    <!-- Opening day moments (appears after the opening when photos are added in js/data.js) -->
-    <section class="section moments" id="moments" hidden>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Thank you for coming</span>
-          <h2 class="section-title">Opening Day Moments</h2>
-          <p class="section-sub">A few memories from our grand opening at Peak Vista Tower, Kothakurssi.</p>
-        </div>
-        <div class="moments-grid" id="momentsGrid"></div>
-      </div>
-    </section>
 
     <!-- Visit shop -->
     <section class="section shop" id="shop-info">
