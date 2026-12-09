@@ -615,8 +615,10 @@
       window.scrollTo(0, 0);
       setTimeout(() => box.remove(), 900);
     };
-    // the envelope opens and closes by itself; a tap (or Enter) takes the visitor into the site
-    const stopLoop = envLoop(box, 1600);
+    // the envelope opens once and stays open with the poster up until the visitor taps it or skips
+    const openT = reduceMotion ? null : setTimeout(() => box.classList.add('is-open'), 1600);
+    if (reduceMotion) box.classList.add('is-open');
+    const stopLoop = () => clearTimeout(openT);
     // one tap on the envelope enters the site straight away (same as Skip)
     const openIt = () => { stopLoop(); close(); };
     const envRsvp = $('#envRsvp');
