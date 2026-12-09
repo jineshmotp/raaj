@@ -1092,3 +1092,25 @@ a:link, a:visited { color: inherit; text-decoration: none; }
   .inv-cta .btn:not(#rsvpLink) { flex: 1 1 30%; flex-direction: column; gap: 4px; padding: 10px 4px; font-size: 12px; border-radius: 14px; }
   .inv-sign { font-size: 26px; }
 }
+
+/* ---- invitation fixes: ribbon across the card, countdown size, seal, buttons ---- */
+.invite-card .op-cut { top: 34px; left: 0; right: 0; height: 40px; z-index: 6; }
+.invite-card { padding-top: 92px; }
+.invite-card .countdown { width: 100%; max-width: 480px; margin: 0 auto; gap: 14px; }
+.invite-card .cd-unit { width: 100%; }
+.invite-card .cd-val span { font-size: clamp(26px, 3vw, 34px); line-height: 1; }
+.invite-card .cd-val small { display: block; margin-top: 4px; font-size: 10px; letter-spacing: 1.5px; }
+.invite-card .op-grid { align-items: center; }
+.invite-card .poster-seal { right: 12px; top: 12px; }
+.invite-card .op-poster { max-width: 460px; justify-self: center; }
+.inv-cta { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 480px; }
+.inv-cta .btn { justify-content: center; width: 100%; }
+@media (max-width: 600px) {
+  .invite-card { padding-top: 76px; }
+  .invite-card .op-cut { top: 26px; }
+  .invite-card .countdown { gap: 8px; }
+  .invite-card .cd-val span { font-size: 24px; }
+  .invite-card .cd-val small { font-size: 8.5px; letter-spacing: 1px; }
+  .inv-cta { grid-template-columns: repeat(3, 1fr); }
+  .inv-cta #rsvpLink { grid-column: 1 / -1; }
+}
