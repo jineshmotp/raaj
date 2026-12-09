@@ -672,4 +672,85 @@
     }, { once: true });
     document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) audio.pause(); else if (!document.hidden && btn.isConnected && btn.classList.contains('on')) audio.play().catch(() => {}); });
   })();
+
+  // ---------- Poster viewer: tap the poster to open it full size; pinch / wheel / double-tap zoom, drag to pan ----------
+  (function posterViewer() {
+    const frame = $('#opFrame'), box = $('#viewer'), stage = $('#viewerStage'), img = $('#viewerImg');
+    if (!frame || !box) return;
+    let scale = 1, x = 0, y = 0;
+    const MAX = 5;
+    const apply = (anim) => { img.style.transition = anim ? 'transform .25s ease' : 'none'; img.style.transform = `translate(${x}px, ${y}px) scale(${scale})`; box.classList.toggle('zoomed', scale > 1.01); };
+    const clampPan = () => {
+      const r = stage.getBoundingClientRect(), w = img.offsetWidth * scale, h = img.offsetHeight * scale;
+      const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2);
+      x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
+    };
+    // zoom keeping the point under (cx, cy) in place
+    const zoomAt = (ns, cx, cy, anim) => {
+      ns = Math.min(MAX, Math.max(1, ns));
+      const r = stage.getBoundingClientRect(), px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2);
+      x = px - (px - x) * (ns / scale); y = py - (py - y) * (ns / scale); scale = ns;
+      if (scale === 1) { x = 0; y = 0; }
+      clampPan(); apply(anim);
+    };
+    const center = () => { const r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const open = () => {
+      img.src = frame.dataset.full; scale = 1; x = 0; y = 0; apply(false);
+      box.hidden = false; document.body.classList.add('locked'); requestAnimationFrame(() => box.classList.add('show'));
+      $('#viewerX').focus({ preventScroll: true });
+    };
+    const close = () => { box.classList.remove('show'); setTimeout(() => { box.hidden = true; document.body.classList.remove('locked'); }, 250); frame.focus({ preventScroll: true }); };
+    frame.addEventListener('click', open);
+    frame.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    $('#viewerX').addEventListener('click', close);
+    $('#vzIn').addEventListener('click', () => zoomAt(scale * 1.6, ...center(), true));
+    $('#vzOut').addEventListener('click', () => zoomAt(scale / 1.6, ...center(), true));
+    $('#vzReset').addEventListener('click', () => zoomAt(1, ...center(), true));
+    document.addEventListener('keydown', (e) => {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') zoomAt(scale * 1.4, ...center(), true);
+      else if (e.key === '-') zoomAt(scale / 1.4, ...center(), true);
+    });
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(scale * Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY, false); }, { passive: false });
+    stage.addEventListener('dblclick', (e) => zoomAt(scale > 1.01 ? 1 : 2.5, e.clientX, e.clientY, true));
+    // pointers: one finger/mouse pans, two fingers pinch; quick double tap zooms; tap outside the poster closes
+    const pts = new Map(); let last = null, pinch = null, lastTap = 0, moved = false;
+    stage.addEventListener('pointerdown', (e) => {
+      stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = false;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: scale }; }
+      last = [e.clientX, e.clientY];
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2 && pinch) {
+        const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        zoomAt(pinch.s * (d / pinch.d), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, false); moved = true;
+      } else if (pts.size === 1 && last) {
+        const dx = e.clientX - last[0], dy = e.clientY - last[1];
+        if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+        if (scale > 1) { x += dx; y += dy; clampPan(); apply(false); }
+        last = [e.clientX, e.clientY];
+      }
+    });
+    const up = (e) => {
+      const wasTap = !moved && pts.size === 1;
+      pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+      if (pts.size === 1) last = [...pts.values()][0];
+      if (!wasTap || e.pointerType === 'mouse') return;
+      const now = Date.now();
+      if (now - lastTap < 300) { zoomAt(scale > 1.01 ? 1 : 2.5, e.clientX, e.clientY, true); lastTap = 0; }
+      else lastTap = now;
+    };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    // tap on the dark area outside the poster closes (pointer capture sends clicks to the stage, so check the spot)
+    stage.addEventListener('click', (e) => {
+      if (moved || scale > 1.01) return;
+      const r = img.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+    });
+    window.addEventListener('resize', () => { if (!box.hidden) { clampPan(); apply(false); } });
+  })();
 })();
+

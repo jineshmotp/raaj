@@ -1288,3 +1288,21 @@ body { background-color: #021b1f; }
 .countdown > div, .promo-cd div { background: linear-gradient(180deg, #083a42, #032328); }
 .promo-card { background: linear-gradient(160deg, #073740, #021b1f 60%); }
 .cat::before { background: linear-gradient(to top, rgba(1,18,21,.94) 10%, rgba(1,18,21,.15) 60%, transparent); }
+
+/* ===== poster viewer ===== */
+.op-frame[role="button"] { cursor: zoom-in; }
+.op-frame[role="button"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.op-poster::after { content: '🔍 Tap to view full poster'; position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; letter-spacing: 1px; color: var(--gold-hi); opacity: .85; }
+.viewer { position: fixed; inset: 0; z-index: 480; background: rgba(1, 14, 17, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity .25s; }
+.viewer.show { opacity: 1; }
+.viewer-stage { position: absolute; inset: 0 0 70px; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; }
+.viewer.zoomed .viewer-stage { cursor: grab; }
+.viewer.zoomed .viewer-stage:active { cursor: grabbing; }
+.viewer-stage img { max-width: min(92vw, 760px); max-height: calc(100vh - 110px); width: auto; height: auto; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(212,175,55,.4); user-select: none; -webkit-user-drag: none; will-change: transform; transform-origin: 50% 50%; }
+.viewer-bar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 10px; padding: 6px; border-radius: 40px; background: rgba(3,37,42,.9); border: 1px solid var(--gold-line); }
+.viewer-bar .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--gold-hi); background: transparent; border: 1px solid transparent; font: 600 13px var(--sans); cursor: pointer; }
+.viewer-bar .icon-btn:hover { border-color: var(--gold-line); background: rgba(212,175,55,.1); }
+.viewer-x { position: absolute; right: 16px; top: 16px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(3,37,42,.9); border: 1px solid var(--gold-line); cursor: pointer; z-index: 2; }
+.viewer-x:hover { background: var(--gold); color: #000; }
+.viewer-tip { position: absolute; left: 0; right: 0; bottom: 74px; text-align: center; font-size: 12px; color: var(--muted); pointer-events: none; transition: opacity .3s; }
+.viewer.zoomed .viewer-tip { opacity: 0; }

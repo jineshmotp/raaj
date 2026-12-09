@@ -181,7 +181,7 @@
 
             <div class="op-poster">
               <span class="spark ps1"></span><span class="spark ps2"></span><span class="spark ps3"></span><span class="spark ps4"></span>
-              <div class="op-frame" id="opFrame"><span class="poster-shine"></span><span class="poster-seal">14<small>DEC</small></span><img src="assets/grand-opening.jpg" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" loading="lazy" /></div>
+              <div class="op-frame" id="opFrame" role="button" tabindex="0" aria-label="Open the poster full size" data-full="assets/grand-opening-poster-full.jpg"><span class="poster-shine"></span><span class="poster-seal">14<small>DEC</small></span><img src="assets/grand-opening.jpg" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" loading="lazy" /></div>
             </div>
           </div>
         </div>
@@ -404,6 +404,16 @@
     <a data-directions href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg><span>Directions</span></a>
     <a data-social="instagramUrl" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg><span>Instagram</span></a>
   </nav>
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Grand opening poster">
+    <div class="viewer-stage" id="viewerStage"><img id="viewerImg" src="" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" draggable="false" /></div>
+    <div class="viewer-bar">
+      <button class="icon-btn" id="vzOut" aria-label="Zoom out"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <button class="icon-btn" id="vzReset" aria-label="Fit to screen">Fit</button>
+      <button class="icon-btn" id="vzIn" aria-label="Zoom in"><svg class="ic"><use href="#i-plus"/></svg></button>
+    </div>
+    <button class="icon-btn viewer-x" id="viewerX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <p class="viewer-tip">Pinch, scroll or double-tap to zoom &middot; drag to move</p>
+  </div>
   <span class="music-hint" id="musicHint" hidden>Tap anywhere for music</span>
   <button class="music-btn" id="musicBtn" aria-label="Play music" aria-pressed="false" title="Music">
     <span class="mb-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
