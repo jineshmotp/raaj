@@ -56,7 +56,7 @@ button { cursor: pointer; }
 /* Loader with sweeping shine (an animated "GIF-like" logo) */
 .loader { position: fixed; inset: 0; z-index: 500; background: #000; display: flex; align-items: center; justify-content: center; transition: opacity .6s var(--ease), visibility .6s; }
 .loader.done { opacity: 0; visibility: hidden; }
-.loader-logo { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; animation: breathe 1.6s ease-in-out infinite; }
+.loader-logo { position: relative; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: #000; animation: breathe 1.6s ease-in-out infinite; }
 .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,247,214,.75) 48%, transparent 62%); transform: translateX(-120%); animation: sweep 2.4s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
 @keyframes sweep { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(120%); } }
 @keyframes breathe { 50% { transform: scale(1.06); filter: drop-shadow(0 0 24px rgba(212,175,55,.55)); } }
@@ -96,7 +96,7 @@ button { cursor: pointer; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
 .brand-logo-wrap { position: relative; width: 50px; height: 50px; border-radius: 50%; padding: 1px; background: conic-gradient(from 0deg, var(--gold), transparent 40%, var(--gold-hi) 60%, transparent 85%, var(--gold)); animation: spin 6s linear infinite; }
-.brand-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; animation: spin 6s linear infinite reverse; }
+.brand-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: contain; padding: 4px; box-sizing: border-box; background: #000; animation: spin 6s linear infinite reverse; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-title { font-family: var(--serif); font-weight: 700; font-size: 21px; letter-spacing: 2px; color: var(--gold); }
 .brand-tagline { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
@@ -136,7 +136,8 @@ button { cursor: pointer; }
 .ring-1 { inset: 6%; background: conic-gradient(from 0deg, transparent, rgba(212,175,55,.85), transparent 30%, transparent 50%, rgba(244,220,133,.7), transparent 80%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); animation: spin 9s linear infinite; }
 .ring-2 { inset: 0; border: 1px dashed rgba(212,175,55,.25); animation: spin 40s linear infinite reverse; }
 .emblem { position: absolute; inset: 22%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 80px rgba(212,175,55,.28), 0 0 0 1px var(--gold-line); animation: float 6s ease-in-out infinite; }
-.emblem img { width: 100%; height: 100%; object-fit: cover; }
+.emblem { background: radial-gradient(circle, #141008 0%, #000 75%); }
+.emblem img { width: 100%; height: 100%; object-fit: contain; padding: 13%; box-sizing: border-box; }
 .emblem .shine { animation-duration: 3.6s; }
 @keyframes float { 50% { transform: translateY(-12px); } }
 .orbit { position: absolute; inset: 0; animation: spin 36s linear infinite; }
@@ -471,3 +472,5 @@ button { cursor: pointer; }
   .reveal { opacity: 1; transform: none; }
   .slide.active { opacity: .38; transform: none; }
 }
+
+.loader-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8%; box-sizing: border-box; }
