@@ -74,12 +74,13 @@
   $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.plusCode || S.address)}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
   function tickCountdown() {
     const ms = opening - Date.now();
-    if (ms <= 0) { $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
+    if (ms <= 0) { $('#promoCd').hidden = true; $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
     const v = { cdD: Math.floor(ms / 864e5), cdH: Math.floor(ms / 36e5) % 24, cdM: Math.floor(ms / 6e4) % 60, cdS: Math.floor(ms / 1e3) % 60 };
     const max = { cdD: 30, cdH: 24, cdM: 60, cdS: 60 };
     for (const id in v) {
       const el = document.getElementById(id), s = pad(v[id]);
       if (el.textContent !== s) { el.textContent = s; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+      const pe = document.getElementById('p' + id.slice(2)); if (pe) pe.textContent = s;
       const bar = document.getElementById(id + 'Bar');
       if (bar) bar.style.strokeDashoffset = String(RING * (1 - Math.min(v[id], max[id]) / max[id]));
     }
@@ -375,12 +376,12 @@
     const wrap = (text, gold) => text.split(/(\s+)/).map((w) => /^\s+$/.test(w) || !w ? w
       : `<span class="w${gold ? ' gold-text shimmer' : ''}" style="--wi:${i++}">${esc(w)}</span>`).join('');
     h.innerHTML = [...h.childNodes].map((n) => n.nodeType === 3 ? wrap(n.textContent, false)
-      : wrap(n.textContent, true)).join('');
+      : (n.id === 'rotator' ? `<span class="w" style="--wi:${i++}">${n.outerHTML}</span>` : wrap(n.textContent, true))).join('');
     h.classList.add('split');
   })();
 
   // ---------- Hero parallax + magnetic gold buttons + cursor glow (mouse only) ----------
-  const slidesBox = $('.hero-slides');
+  const slidesBox = $('.hero-bg');
   if (!reduceMotion) window.addEventListener('scroll', () => {
     const y = window.scrollY; if (y < innerHeight * 1.2) slidesBox.style.transform = `translate3d(0, ${y * 0.3}px, 0)`;
   }, { passive: true });
@@ -406,5 +407,69 @@
     const box = $('#opPetals'); if (!box || reduceMotion) return;
     box.innerHTML = Array.from({ length: 22 }, (_, i) =>
       `<i style="--x:${Math.random() * 100}%;--s:${0.6 + Math.random() * 0.9};--t:${7 + Math.random() * 8}s;--dl:${-Math.random() * 14}s;--r:${Math.random() * 360}deg;--h:${i % 3}"></i>`).join('');
+  })();
+  // ---------- Hero: rotating headline word ----------
+  (function rotateWords() {
+    if (reduceMotion) return;
+    let k = 0;
+    setInterval(() => {
+      const ws = $$('#rotator .rw'); if (ws.length < 2) return;
+      ws[k].classList.remove('on'); ws[k].classList.add('out');
+      const prev = ws[k]; setTimeout(() => prev.classList.remove('out'), 700);
+      k = (k + 1) % ws.length; ws[k].classList.add('on');
+    }, 2600);
+  })();
+
+  // ---------- Hero: arched showcase slideshow + mouse tilt ----------
+  (function showcase() {
+    const imgs = $$('.arch .aslide'), cap = $('#archCap'), dots = $('#archDots'); if (!imgs.length) return;
+    dots.innerHTML = imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+    let a = 0;
+    const go = (n) => {
+      imgs[a].classList.remove('on'); dots.children[a].classList.remove('on');
+      a = n; imgs[a].classList.add('on'); dots.children[a].classList.add('on');
+      cap.classList.remove('swap'); void cap.offsetWidth; cap.textContent = imgs[a].dataset.cap; cap.classList.add('swap');
+    };
+    if (!reduceMotion) setInterval(() => go((a + 1) % imgs.length), 3800);
+    const show = $('#heroShow');
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $('#hero').addEventListener('pointermove', (e) => {
+        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+        show.style.setProperty('--rx', `${-y * 8}deg`); show.style.setProperty('--ry', `${x * 10}deg`);
+        show.style.setProperty('--px', `${x * 24}px`); show.style.setProperty('--py', `${y * 24}px`);
+      });
+    }
+  })();
+
+  // ---------- Grand opening popup: animated invite, once per visit ----------
+  (function promo() {
+    const box = $('#promo'); if (!box) return;
+    const ends = new Date(S.grandOpening).getTime() + 864e5; // stop showing a day after the opening
+    let seen = false; try { seen = sessionStorage.getItem('raaj_promo_seen') === '1'; } catch (e) { /* private mode */ }
+    $('#promoCal').href = $('#calLink').href;
+    const burst = $('#pBurst');
+    const colors = ['#f6e08c', '#d4af37', '#ff6b7a', '#ffffff', '#c9981e'];
+    function play() {
+      const st = $('#promoStage'); st.classList.remove('play'); void st.offsetWidth; st.classList.add('play');
+      burst.innerHTML = Array.from({ length: 36 }, (_, i) => {
+        const ang = (i / 36) * Math.PI * 2 + Math.random() * 0.3, d = 90 + Math.random() * 120;
+        return `<i style="--dx:${Math.cos(ang) * d}px;--dy:${Math.sin(ang) * d - 40}px;--c:${colors[i % colors.length]};--rot:${Math.random() * 720}deg"></i>`;
+      }).join('');
+    }
+    let loop;
+    function open() {
+      box.hidden = false; document.body.classList.add('locked');
+      requestAnimationFrame(() => box.classList.add('show'));
+      play(); if (!reduceMotion) loop = setInterval(play, 7000);
+      $('.promo-x', box).focus();
+      try { sessionStorage.setItem('raaj_promo_seen', '1'); } catch (e) { /* ignore */ }
+    }
+    function close() {
+      box.classList.remove('show'); clearInterval(loop);
+      setTimeout(() => { box.hidden = true; if (modal.hidden && drawer.hidden) document.body.classList.remove('locked'); }, 350);
+    }
+    box.addEventListener('click', (e) => { if (e.target.closest('[data-promo-close]')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+    if (!seen && Date.now() < ends) setTimeout(open, 1300);
   })();
 })();

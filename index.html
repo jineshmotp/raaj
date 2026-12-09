@@ -83,18 +83,16 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="hero">
-      <div class="hero-slides" aria-hidden="true">
-        <img class="slide active" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?w=1600&auto=format&fit=crop&q=75" alt="" />
-        <img class="slide" src="https://images.unsplash.com/photo-1762686130435-897de4b26aac?w=1600&auto=format&fit=crop&q=75" alt="" />
-        <img class="slide" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1600&auto=format&fit=crop&q=75" alt="" />
-        <img class="slide" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=1600&auto=format&fit=crop&q=75" alt="" />
-        <div class="hero-overlay"></div>
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="hero-lines"></div>
+        <div class="hero-vignette"></div>
       </div>
       <div class="container hero-grid">
         <div class="hero-content">
           <a href="#opening" class="hero-opening reveal"><span class="pulse-dot"></span><span>Grand Opening</span><b>14 Dec · 10 AM</b><em id="heroDays"></em><svg class="ic sm"><use href="#i-arrow"/></svg></a>
           <div class="pill reveal"><svg class="ic sm"><use href="#i-spark"/></svg><span data-store="slogan"></span></div>
-          <h1 class="hero-title reveal" style="--d:.08s">Your One Stop Destination for <span class="gold-text shimmer">Beauty &amp; Style</span></h1>
+          <h1 class="hero-title reveal" style="--d:.08s">Your One Stop Destination for <span class="rotator" id="rotator" aria-label="Beauty and Style"><span class="rw on">Beauty &amp; Style</span><span class="rw">Fancy Jewellery</span><span class="rw">Bridal Rentals</span><span class="rw">Cosmetics</span><span class="rw">Gifts &amp; Toys</span></span></h1>
           <p class="hero-desc reveal" style="--d:.16s">Fancy ornaments, bridal jewellery on rent, gold covering, genuine cosmetics, lovely gifts and toys — all under one roof at Peak Vista Tower, Kothakurssi. Shop here and order on WhatsApp in one tap.</p>
           <div class="hero-cta reveal" style="--d:.24s">
             <a href="#categories" class="btn btn-gold"><svg class="ic"><use href="#i-bag"/></svg>Our Collections</a>
@@ -106,19 +104,31 @@
             <div><span class="stat-num"><span data-count="7">0</span>/7</span><span class="stat-label">Days Open</span></div>
           </div>
         </div>
-        <div class="hero-art reveal" style="--d:.2s" aria-hidden="true">
-          <div class="ring ring-1"></div>
-          <div class="ring ring-2"></div>
-          <div class="emblem"><img src="assets/logo-full.png" alt="" /><span class="shine"></span></div>
-          <div class="orbit">
-            <img style="--a:0deg" src="https://images.unsplash.com/photo-1762686130435-897de4b26aac?w=200&auto=format&fit=crop&q=70" alt="" />
-            <img style="--a:72deg" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=200&auto=format&fit=crop&q=70" alt="" />
-            <img style="--a:144deg" src="https://images.unsplash.com/photo-1602734846297-9299fc2d4703?w=200&auto=format&fit=crop&q=70" alt="" />
-            <img style="--a:216deg" src="https://images.unsplash.com/photo-1748332505463-b2fd1ce28e07?w=200&auto=format&fit=crop&q=70" alt="" />
-            <img style="--a:288deg" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=200&auto=format&fit=crop&q=70" alt="" />
+        <div class="hero-show reveal" style="--d:.2s" id="heroShow" aria-hidden="true">
+          <div class="show-glow"></div>
+          <div class="arch">
+            <img class="aslide on" src="https://images.unsplash.com/photo-1762686130435-897de4b26aac?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Bridal Jewellery" />
+            <img class="aslide" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Fancy Ornaments" />
+            <img class="aslide" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Genuine Cosmetics" />
+            <img class="aslide" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Gifts &amp; Wrapping" />
+            <img class="aslide" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Toys for Kids" />
+            <div class="arch-shade"></div>
+            <div class="arch-cap"><small>Now in store</small><strong id="archCap">Bridal Jewellery</strong></div>
+            <div class="arch-dots" id="archDots"></div>
           </div>
+          <svg class="arch-line" viewBox="0 0 400 540" preserveAspectRatio="none"><path pathLength="1" d="M4 536 V200 A196 196 0 0 1 396 200 V536 Z"/></svg>
+          <div class="seal">
+            <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+              <text><textPath href="#sealPath">RAAJ FANCY ✦ STYLE YOUR LIFE ✦ KOTHAKURSSI ✦ </textPath></text></svg>
+            <img src="assets/logo.png" alt="" />
+          </div>
+          <div class="fchip k1"><svg class="ic"><use href="#i-crown"/></svg><span><b>Bridal sets</b>on rent</span></div>
+          <div class="fchip k2"><svg class="ic"><use href="#i-check"/></svg><span><b>100% genuine</b>cosmetics</span></div>
+          <div class="fchip k3"><svg class="ic"><use href="#i-gift"/></svg><span><b>Gifts &amp; toys</b>for every age</span></div>
+          <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
         </div>
       </div>
+      <div class="hero-ticker" aria-hidden="true"><div class="ticker-track"><span>Fancy Ornaments</span><i>✦</i><span>Bridal Rental</span><i>✦</i><span>Gold Covering</span><i>✦</i><span>Cosmetics</span><i>✦</i><span>Gifts</span><i>✦</i><span>Toys</span><i>✦</i><span>Hair Accessories</span><i>✦</i><span>Fancy Ornaments</span><i>✦</i><span>Bridal Rental</span><i>✦</i><span>Gold Covering</span><i>✦</i><span>Cosmetics</span><i>✦</i><span>Gifts</span><i>✦</i><span>Toys</span><i>✦</i><span>Hair Accessories</span><i>✦</i></div></div>
       <a href="#opening" class="scroll-cue" aria-label="Scroll down"><span></span></a>
     </section>
 
@@ -361,6 +371,39 @@
   </footer>
 
   <a class="wa-float" data-wa-link href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-wa"/></svg><span class="wa-tip">Chat with us</span></a>
+  <!-- Grand opening popup (shown once per visit) -->
+  <div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <div class="promo-backdrop" data-promo-close></div>
+    <div class="promo-card">
+      <button class="promo-x" data-promo-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="promo-stage" id="promoStage" aria-hidden="true">
+        <div class="rays"></div>
+        <div class="p-burst" id="pBurst"></div>
+        <img class="p-logo" src="assets/logo-full.png" alt="" />
+        <div class="p-ribbon"><span class="half l"></span><span class="half r"></span><span class="p-bow"></span></div>
+        <div class="p-scissors">✂</div>
+        <div class="p-word">GRAND OPENING</div>
+      </div>
+      <div class="promo-body">
+        <span class="op-badge"><span class="pulse-dot"></span>You're invited</span>
+        <h3 id="promoTitle">Grand Opening Ceremony</h3>
+        <ul class="promo-facts">
+          <li><svg class="ic"><use href="#i-cal"/></svg><span><small>Date</small>Monday, 14 December 2026</span></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><span><small>Time</small>10:00 AM onwards</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span><small>Venue</small>Peak Vista Tower, Near Bus Stop, Kothakurssi</span></li>
+        </ul>
+        <div class="promo-cd" id="promoCd">
+          <div><b id="pD">00</b><small>Days</small></div><div><b id="pH">00</b><small>Hrs</small></div>
+          <div><b id="pM">00</b><small>Min</small></div><div><b id="pS">00</b><small>Sec</small></div>
+        </div>
+        <div class="promo-cta">
+          <a class="btn btn-gold" id="promoCal" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Add to Calendar</a>
+          <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
+        </div>
+        <button class="promo-skip" data-promo-close>Explore the website →</button>
+      </div>
+    </div>
+  </div>
   <nav class="mbar" aria-label="Quick actions">
     <a data-tel="primaryPhone" class="mbar-tel" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
     <a data-wa-link href="#"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
