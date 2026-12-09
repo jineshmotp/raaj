@@ -306,9 +306,29 @@
 
   // ---------- Instagram strip (duplicated for a seamless loop) ----------
   const item = (src) => `<a class="insta-item" href="${esc(S.instagramUrl)}" target="_blank" rel="noopener" aria-label="Raaj Fancy on Instagram"><img src="${esc(src)}" alt="" loading="lazy" /></a>`;
-  const row = (list) => list.map(item).join('') + list.map(item).join('');
-  $('#instaTrack').innerHTML = row(GALLERY);
-  $('#instaTrack2').innerHTML = row([...GALLERY.slice(4), ...GALLERY.slice(0, 4)].reverse());
+  // real posts through Instagram's official embed; plain link cards if the embed can't load
+  const posts = window.INSTAGRAM_POSTS || [];
+  $('#reels').innerHTML = posts.map((u, i) => `
+    <div class="reel reveal" style="--d:${i * 0.08}s">
+      <blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}?utm_source=ig_embed" data-instgrm-version="14">
+        <a class="reel-fallback" href="${esc(u)}" target="_blank" rel="noopener">
+          <span class="story-ring sm"><img src="assets/logo.png" alt="" /></span>
+          <b>@raaj.fancy</b><span>View this post on Instagram</span>
+        </a>
+      </blockquote>
+    </div>`).join('');
+  if (posts.length) {
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+    sc.onload = () => window.instgrm && window.instgrm.Embeds.process();
+    document.body.appendChild(sc);
+  }
+
+  // opening-day gallery: only after the opening and only when photos are listed
+  const moments = window.OPENING_GALLERY || [];
+  if (moments.length && Date.now() > new Date(S.grandOpening).getTime()) {
+    $('#momentsGrid').innerHTML = moments.map((src, i) => `<figure class="moment reveal" style="--d:${(i % 6) * 0.06}s"><img src="${esc(src)}" alt="Raaj Fancy grand opening" loading="lazy" /></figure>`).join('');
+    $('#moments').hidden = false;
+  }
 
   // ---------- Toast ----------
   let toastTimer;

@@ -24,6 +24,19 @@ window.STORE = {
   grandOpening: '2026-12-14T10:00:00+05:30'
 };
 
+// Real posts from instagram.com/raaj.fancy shown in the Instagram section (newest first).
+window.INSTAGRAM_POSTS = [
+  'https://www.instagram.com/p/DfAFBbGzxeA/',
+  'https://www.instagram.com/p/De110PST_9l/',
+  'https://www.instagram.com/p/DelSJ3OThO6/',
+  'https://www.instagram.com/p/DeQc4hfzL5h/',
+  'https://www.instagram.com/p/DeBjY-HT8B9/'
+];
+
+// Opening-day photos: put files in assets/opening/ and list them here, e.g. 'assets/opening/1.jpg'.
+// The "Opening Day Moments" section appears by itself after the opening once this list has photos.
+window.OPENING_GALLERY = [];
+
 window.CATEGORIES = [
   { id: 'fancy ornaments', label: 'Fancy Ornaments', image: U('1762686130435-897de4b26aac', 600), blurb: 'Jhumkas, bangles & hair jewels' },
   { id: 'rental jewellery', label: 'Rental Jewellery', image: U('1748332505463-b2fd1ce28e07', 600), blurb: 'Bridal sets for your big day' },

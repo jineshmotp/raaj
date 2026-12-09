@@ -263,24 +263,6 @@
       </div>
     </section>
 
-    <!-- Services -->
-    <section class="section services" id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Why Raaj Fancy</span>
-          <h2 class="section-title">More Than a Fancy Shop</h2>
-        </div>
-        <div class="svc-grid">
-          <div class="svc reveal" style="--d:0s"><span class="svc-ic"><svg class="ic lg"><use href="#i-crown"/></svg></span><h3>Rental Jewellery</h3><p>Bridal and party sets on rent for weddings, engagements and functions.</p></div>
-          <div class="svc reveal" style="--d:.08s"><span class="svc-ic"><svg class="ic lg"><use href="#i-gem"/></svg></span><h3>Gold Covering</h3><p>Gold covering ornaments that look rich and suit every budget.</p></div>
-          <div class="svc reveal" style="--d:.16s"><span class="svc-ic"><svg class="ic lg"><use href="#i-check"/></svg></span><h3>Genuine Cosmetics</h3><p>100% genuine cosmetic products from trusted brands.</p></div>
-          <div class="svc reveal" style="--d:.24s"><span class="svc-ic"><svg class="ic lg"><use href="#i-gift"/></svg></span><h3>Gifts &amp; Wrapping</h3><p>Gifts for birthdays, weddings and every celebration, beautifully packed.</p></div>
-          <div class="svc reveal" style="--d:.32s"><span class="svc-ic"><svg class="ic lg"><use href="#i-wa"/></svg></span><h3>WhatsApp Orders</h3><p>Pick products online and order in one tap. Quick replies from our team.</p></div>
-          <div class="svc reveal" style="--d:.4s"><span class="svc-ic"><svg class="ic lg"><use href="#i-heart"/></svg></span><h3>Friendly Service</h3><p>Our staff help you choose the right look, in store and on chat.</p></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Instagram gallery -->
     <section class="insta" id="gallery">
       <div class="container insta-head reveal">
@@ -294,12 +276,24 @@
         </a>
         <a class="btn btn-gold" data-social="instagramUrl" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>Follow Us</a>
       </div>
-      <div class="insta-rows">
-        <div class="insta-track" id="instaTrack"></div>
-        <div class="insta-track reverse" id="instaTrack2"></div>
+      <div class="container">
+        <div class="reels" id="reels" aria-label="Latest posts from @raaj.fancy"></div>
+        <p class="reels-note">Tap a post to watch it on Instagram.</p>
       </div>
     </section>
 
+
+    <!-- Opening day moments (appears after the opening when photos are added in js/data.js) -->
+    <section class="section moments" id="moments" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Thank you for coming</span>
+          <h2 class="section-title">Opening Day Moments</h2>
+          <p class="section-sub">A few memories from our grand opening at Peak Vista Tower, Kothakurssi.</p>
+        </div>
+        <div class="moments-grid" id="momentsGrid"></div>
+      </div>
+    </section>
 
     <!-- Visit shop -->
     <section class="section shop" id="shop-info">
