@@ -86,9 +86,24 @@
   const RING = 2 * Math.PI * 52;
   $$('.cd-bar').forEach((b) => { b.style.strokeDasharray = String(RING); b.style.strokeDashoffset = String(RING); });
   $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.plusCode || S.address)}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
+  // after the opening the countdown makes way for the Raaj Fancy logo film (plays, rests on the logo 4 s, plays again)
+  let filmShown = false;
+  function showFilm() {
+    if (filmShown) return; filmShown = true;
+    const box = $('#opFilm'), v = $('#opFilmVid'), lbl = $('.op-count-label');
+    if (lbl) lbl.hidden = true;
+    if (!box || !v) return;
+    box.hidden = false;
+    v.src = v.dataset.src; v.preload = 'auto';
+    if (reduceMotion) return;
+    let t = null;
+    const play = () => { v.currentTime = 0; v.play().catch(() => {}); };
+    v.addEventListener('ended', () => { clearTimeout(t); t = setTimeout(play, 4000); });
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) { if (v.paused) play(); } else { v.pause(); clearTimeout(t); } }, { threshold: 0.3 }).observe(v);
+  }
   function tickCountdown() {
     const ms = opening - Date.now();
-    if (ms <= 0) { const bt = $('#envTime'); if (bt) bt.hidden = true; $('#promoCd').hidden = true; $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
+    if (ms <= 0) { const bt = $('#envTime'); if (bt) bt.hidden = true; $('#promoCd').hidden = true; $('#countdown').hidden = true; showFilm(); $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
     const v = { cdD: Math.floor(ms / 864e5), cdH: Math.floor(ms / 36e5) % 24, cdM: Math.floor(ms / 6e4) % 60, cdS: Math.floor(ms / 1e3) % 60 };
     const max = { cdD: 30, cdH: 24, cdM: 60, cdS: 60 };
     for (const id in v) {

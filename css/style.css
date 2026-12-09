@@ -1461,3 +1461,9 @@ body { background-color: #021b1f; }
   .ops-slide.out { visibility: hidden; }
 }
 .op-slider[hidden], .invite-card[hidden] { display: none; }
+
+/* ===== after the opening: logo film in place of the countdown ===== */
+.op-film { margin: 18px 0 8px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(212,175,55,.5);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 0 0 5px rgba(212,175,55,.07); background: #011a1e; aspect-ratio: 848 / 478; max-width: 560px; }
+.op-film[hidden], .op-count-label[hidden] { display: none; }
+.op-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
