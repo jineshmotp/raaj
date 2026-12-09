@@ -282,7 +282,9 @@
 
   // ---------- Instagram strip (duplicated for a seamless loop) ----------
   const item = (src) => `<a class="insta-item" href="${esc(S.instagramUrl)}" target="_blank" rel="noopener" aria-label="Raaj Fancy on Instagram"><img src="${esc(src)}" alt="" loading="lazy" /></a>`;
-  $('#instaTrack').innerHTML = GALLERY.map(item).join('') + GALLERY.map(item).join('');
+  const row = (list) => list.map(item).join('') + list.map(item).join('');
+  $('#instaTrack').innerHTML = row(GALLERY);
+  $('#instaTrack2').innerHTML = row([...GALLERY.slice(4), ...GALLERY.slice(0, 4)].reverse());
 
   // ---------- Toast ----------
   let toastTimer;
@@ -312,7 +314,7 @@
   }
 
   // ---------- Scroll spy + reveal ----------
-  const sections = ['hero', 'categories', 'rental', 'shop-info', 'faq'].map((id) => document.getElementById(id));
+  const sections = ['hero', 'categories', 'rental', 'shop-info'].map((id) => document.getElementById(id));
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (en.isIntersecting) $$('a', links).forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));

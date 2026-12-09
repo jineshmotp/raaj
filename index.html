@@ -66,7 +66,6 @@
         <a href="#categories">Collections</a>
         <a href="#rental">Rental</a>
         <a href="#shop-info">Visit Us</a>
-        <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn cart-btn" id="cartBtn" hidden aria-label="Shopping bag">
@@ -235,32 +234,22 @@
     <!-- Instagram gallery -->
     <section class="insta" id="gallery">
       <div class="container insta-head reveal">
-        <div>
-          <span class="eyebrow">Follow Our Style</span>
-          <h2 class="section-title left">On Instagram <a data-social="instagramUrl" target="_blank" rel="noopener" class="gold-text" data-store="instagramHandle"></a></h2>
-        </div>
-        <a class="btn btn-outline" data-social="instagramUrl" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>Follow Us</a>
+        <a class="insta-profile" data-social="instagramUrl" target="_blank" rel="noopener" aria-label="Raaj Fancy on Instagram">
+          <span class="story-ring"><img src="assets/logo.png" alt="" /></span>
+          <span class="insta-meta">
+            <span class="eyebrow">Follow Our Style</span>
+            <span class="section-title left insta-title">On Instagram</span>
+            <span class="insta-handle gold-text shimmer" data-store="instagramHandle"></span>
+          </span>
+        </a>
+        <a class="btn btn-gold" data-social="instagramUrl" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>Follow Us</a>
       </div>
-      <div class="insta-track" id="instaTrack"></div>
+      <div class="insta-rows">
+        <div class="insta-track" id="instaTrack"></div>
+        <div class="insta-track reverse" id="instaTrack2"></div>
+      </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section" id="faq">
-      <div class="container faq-wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Questions</span>
-          <h2 class="section-title">Frequently Asked</h2>
-        </div>
-        <div class="faq">
-          <details class="reveal"><summary>How do I order from this website?</summary><p>Add products to your bag, fill your name, phone and address, and tap “Send Order on WhatsApp”. Your order opens in WhatsApp with all the details. We reply to confirm availability, price and delivery.</p></details>
-          <details class="reveal"><summary>How does jewellery rental work?</summary><p>Choose a rental set, send us your function date on WhatsApp and we confirm availability. You try and collect the set from our shop and return it on the agreed day. Rental charges and deposit depend on the set — we tell you before booking.</p></details>
-          <details class="reveal"><summary>Can I see the products before buying?</summary><p>Yes! Visit our shop at Peak Vista Tower, Near Bus Stop, Kothakurssi. Many more designs are available in store than shown here.</p></details>
-          <details class="reveal"><summary>Do you deliver?</summary><p>Send your address with the order on WhatsApp and we will let you know delivery options and charges for your area.</p></details>
-          <details class="reveal"><summary>Do you gift wrap?</summary><p>Yes — tell us it is a gift in the order note and we will pack it beautifully.</p></details>
-          <details class="reveal"><summary>What are your opening hours?</summary><p><span data-store="weekdayHours"></span><br /><span data-store="sundayHours"></span></p></details>
-        </div>
-      </div>
-    </section>
 
     <!-- Visit shop -->
     <section class="section shop" id="shop-info">
@@ -315,7 +304,7 @@
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
-        <a href="#hero">Home</a><a href="#categories">Collections</a><a href="#rental">Bridal Rental</a><a href="#shop-info">Visit Us</a><a href="#faq">FAQ</a>
+        <a href="#hero">Home</a><a href="#categories">Collections</a><a href="#rental">Bridal Rental</a><a href="#shop-info">Visit Us</a>
       </div>
       <div class="footer-col">
         <h4>Categories</h4>

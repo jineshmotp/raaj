@@ -476,3 +476,28 @@ button { cursor: pointer; }
 .loader-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8%; box-sizing: border-box; }
 
 [hidden] { display: none !important; }
+
+/* Instagram: profile card with animated story ring + two tilted photo rows */
+.insta-head { align-items: center; }
+.insta-head a, .insta-head a:visited, .insta-head a:hover { text-decoration: none; }
+.insta-profile { display: flex; align-items: center; gap: 22px; }
+.story-ring { position: relative; flex: none; width: 96px; height: 96px; border-radius: 50%; padding: 3px; background: conic-gradient(#f9ce34, #ee2a7b, #6228d7, #d4af37, #f9ce34); animation: spin 5s linear infinite; box-shadow: 0 0 40px rgba(238,42,123,.25); }
+.story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; padding: 10px; box-sizing: border-box; background: #000; border: 3px solid #000; animation: spin 5s linear infinite reverse; }
+.insta-profile:hover .story-ring { animation-duration: 1.6s; }
+.insta-meta { display: flex; flex-direction: column; gap: 4px; }
+.insta-title { margin: 0; display: block; }
+.insta-handle { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+.insta-rows { display: grid; gap: 18px; padding: 30px 0 10px; transform: rotate(-2.5deg) scale(1.04);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.insta-track.reverse { animation-direction: reverse; animation-duration: 60s; }
+.insta-rows:hover .insta-track { animation-play-state: paused; }
+.insta-item { border: 1px solid rgba(212,175,55,.25); box-shadow: 0 18px 40px rgba(0,0,0,.55); transition: transform .45s var(--spring), border-color .3s, box-shadow .3s; }
+.insta-item:nth-child(odd) { transform: translateY(10px); }
+.insta-item:hover { transform: translateY(-6px) scale(1.05) rotate(1.5deg); border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 24px 50px rgba(212,175,55,.25); z-index: 2; }
+.insta-item::after { background-color: rgba(0,0,0,.35); }
+@media (max-width: 768px) {
+  .story-ring { width: 72px; height: 72px; }
+  .insta-handle { font-size: 18px; }
+  .insta-rows { transform: rotate(-2deg) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .story-ring, .story-ring img { animation: none; } }
