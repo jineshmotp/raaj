@@ -1114,3 +1114,24 @@ a:link, a:visited { color: inherit; text-decoration: none; }
   .inv-cta { grid-template-columns: repeat(3, 1fr); }
   .inv-cta #rsvpLink { grid-column: 1 / -1; }
 }
+
+/* ---- invitation v2: poster carries the details; ribbon + timer take the centre ---- */
+.invite-card { padding-top: 64px; }
+.invite-card .op-main { justify-content: center; gap: 14px; }
+.inv-kicker { font-family: var(--script); font-size: clamp(38px, 4.4vw, 56px); line-height: 1.1; color: #f6e08c; text-shadow: 0 0 26px rgba(244,220,133,.35); }
+.invite-card .op-main .op-cut { position: relative; top: auto; left: auto; right: auto; width: calc(100% + 40px); height: 96px; margin: 4px -20px 6px; z-index: 6; }
+.invite-card .op-main .op-cut .p-ribbon { height: 24px; margin-top: -12px; }
+.invite-card .op-main .op-cut .p-scissors { font-size: 60px; }
+.invite-card .op-count-label { font-size: 13px; letter-spacing: 4px; }
+.invite-card .countdown { max-width: 520px; gap: 18px; }
+.invite-card .cd-val span { font-size: clamp(32px, 3.6vw, 46px); }
+.invite-card .cd-val small { font-size: 11px; letter-spacing: 2px; }
+@media (max-width: 600px) {
+  .invite-card { padding-top: 48px; }
+  .inv-kicker { font-size: 38px; }
+  .invite-card .op-main .op-cut { height: 76px; width: calc(100% + 32px); margin: 0 -16px; }
+  .invite-card .op-main .op-cut .p-scissors { font-size: 44px; }
+  .invite-card .countdown { gap: 8px; }
+  .invite-card .cd-val span { font-size: 26px; }
+  .invite-card .cd-val small { font-size: 8.5px; letter-spacing: 1px; }
+}
