@@ -88,13 +88,14 @@
   $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.plusCode || S.address)}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
   function tickCountdown() {
     const ms = opening - Date.now();
-    if (ms <= 0) { $('#promoCd').hidden = true; $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
+    if (ms <= 0) { const bt = $('#envTime'); if (bt) bt.hidden = true; $('#promoCd').hidden = true; $('#countdown').hidden = true; $('#opened').hidden = false; $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
     const v = { cdD: Math.floor(ms / 864e5), cdH: Math.floor(ms / 36e5) % 24, cdM: Math.floor(ms / 6e4) % 60, cdS: Math.floor(ms / 1e3) % 60 };
     const max = { cdD: 30, cdH: 24, cdM: 60, cdS: 60 };
     for (const id in v) {
       const el = document.getElementById(id), s = pad(v[id]);
       if (el.textContent !== s) { el.textContent = s; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
       const pe = document.getElementById('p' + id.slice(2)); if (pe) pe.textContent = s;
+      const be = document.getElementById('bt' + id.slice(2)); if (be && be.textContent !== s) be.textContent = s;
       const bar = document.getElementById(id + 'Bar');
       if (bar) bar.style.strokeDashoffset = String(RING * (1 - Math.min(v[id], max[id]) / max[id]));
     }

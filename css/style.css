@@ -1318,3 +1318,37 @@ body { background-color: #021b1f; }
 .is-open .env-seal { transition: transform .6s var(--ease) 0s, opacity .6s 0s; }
 .is-open .env-flap { transition: transform 1.3s cubic-bezier(.6,0,.3,1) .5s, z-index 0s 1.2s; }
 .is-open .env-card { transition: transform 1.7s cubic-bezier(.3,1.15,.4,1) 1.6s; }
+
+/* ===== big countdown in the background of the envelope intro ===== */
+.env-bigtime { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: grid;
+  grid-template-columns: 1fr minmax(400px, 36vw) 1fr; grid-template-rows: 1fr 1fr;
+  grid-template-areas: "d . h" "m . s"; align-items: center; justify-items: center; padding: 12vh 2vw 8vh; }
+.env-bigtime[hidden] { display: none; }
+.env-bigtime .bt-d { grid-area: d; } .env-bigtime .bt-h { grid-area: h; }
+.env-bigtime .bt-m { grid-area: m; } .env-bigtime .bt-s { grid-area: s; }
+.env-bigtime .bt { display: flex; flex-direction: column; align-items: center; line-height: 1; opacity: .42; }
+.env-bigtime b { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(64px, 10.5vw, 190px);
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  background: linear-gradient(180deg, #f6e3a1 0%, #d4af37 55%, #8a6a1c 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 40px rgba(212,175,55,.18); }
+.env-bigtime i { font-style: normal; font-size: clamp(11px, 1vw, 15px); letter-spacing: .4em; text-transform: uppercase; color: #e9d48b; margin-top: .6em; }
+.env-bigtime .bt-s { opacity: .32; }
+/* phones and narrow screens: one row of four along the bottom, under the RSVP button */
+@media (max-width: 900px) {
+  .env-bigtime { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr auto; grid-template-areas: ". . . ." "d h m s";
+    padding: 0 10px calc(84px + env(safe-area-inset-bottom)); align-items: end; }
+  .env-bigtime .bt { opacity: .6; }
+  .env-bigtime .bt-s { opacity: .45; }
+  .env-bigtime b { font-size: clamp(38px, 13vw, 84px); }
+  .env-bigtime i { font-size: 10px; letter-spacing: .25em; margin-top: .4em; }
+}
+/* phones: the countdown sits in the flow under the envelope, above the hint and RSVP (no overlap) */
+@media (max-width: 900px) {
+  .envelope-intro { gap: 12px; }
+  .env-bigtime { position: static; z-index: auto; order: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto;
+    grid-template-areas: "d h m s"; width: min(420px, 100%); padding: 6px 0 0; inset: auto; }
+  .envelope-intro > .env-hint, .envelope-intro > .env-rsvp { order: 2; }
+  .env-bigtime .bt { opacity: .8; }
+  .env-bigtime .bt-s { opacity: .6; }
+  .env-bigtime b { font-size: clamp(32px, 10vw, 60px); }
+}
