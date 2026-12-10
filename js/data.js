@@ -10,7 +10,7 @@ window.STORE = {
   slogan: 'Style Your Life…',
   address: 'Peak Vista Tower, Near Bus Stop, Kothakurssi, Panamanna, Kerala - 679501',
   shortAddress: 'Peak Vista Tower, Near Bus Stop, Kothakurssi',
-  geo: '10.825526,76.347617', // exact shop pin (from the owner's Google Maps link, 2026-12-10); every map uses this
+  geo: '10.826323,76.348296', // exact shop pin (lat, long given by the owner, 2026-12-10); every map uses this
   plusCode: 'R8GX+88Q Kothakurussi, Kerala 679501', // old, not used for maps any more
   primaryPhone: '+91 88481 10535',
   secondaryPhone: '+91 90481 10535',
