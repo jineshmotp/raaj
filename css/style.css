@@ -1467,3 +1467,9 @@ body { background-color: #021b1f; }
   box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 0 0 5px rgba(212,175,55,.07); background: #011a1e; aspect-ratio: 848 / 478; max-width: 560px; }
 .op-film[hidden], .op-count-label[hidden] { display: none; }
 .op-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== poster comes closer after it rises out of the envelope (2026-12-10) ===== */
+/* size and anchor (--closer, --closer-o) are worked out in app.js from the free space on screen */
+.is-open .env-card.poster-card { transform-origin: 50% var(--closer-o, -24%); scale: var(--closer, 1.2);
+  transition: transform 1.1s cubic-bezier(.3,1.15,.4,1) 1.1s, scale 1.4s cubic-bezier(.25,.8,.3,1) 2.6s, z-index 0s 2.2s; }
+@media (prefers-reduced-motion: reduce) { .is-open .env-card.poster-card { transition: none; } }

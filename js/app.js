@@ -694,8 +694,28 @@
       setTimeout(() => box.remove(), 900);
     };
     // the envelope opens once and stays open with the poster up until the visitor taps it or skips
-    const openT = reduceMotion ? null : setTimeout(() => box.classList.add('is-open'), 1600);
-    if (reduceMotion) box.classList.add('is-open');
+    // after the poster rises out it comes a little closer (grows), as big as the free space between the top of the
+    // screen and the line under the envelope allows (max 1.35x, never wider than the screen)
+    const card = box.querySelector('.poster-card');
+    const fitCloser = () => {
+      if (!card) return;
+      const H = card.offsetHeight, W = card.offsetWidth; if (!H) return;
+      const boxTop = envEl.offsetTop + card.offsetTop; // layout positions inside the intro, so running animations don't skew them
+      const risenTop = boxTop - 0.74 * H;
+      const below = [$('#envHint'), $('#envTime')].filter((el) => el && !el.hidden && getComputedStyle(el).position === 'static')
+        .map((el) => el.offsetTop).filter((t) => t > risenTop + H * 0.5);
+      const B = (below.length ? Math.min(...below) : innerHeight) - 8, T = 12;
+      let sc = Math.min(1.35, (B - T) / H, innerWidth / W);
+      if (!(sc > 1.02)) { card.style.setProperty('--closer', '1'); return; }
+      let top = Math.max(T, risenTop - (sc - 1) * H / 2);
+      top = Math.min(top, B - sc * H);
+      const o = (risenTop - top) / (sc - 1);
+      card.style.setProperty('--closer', sc.toFixed(3));
+      card.style.setProperty('--closer-o', `${(o - 0.74 * H).toFixed(1)}px`);
+    };
+    addEventListener('resize', () => { if (document.body.contains(box)) fitCloser(); });
+    const openT = reduceMotion ? null : setTimeout(() => { fitCloser(); box.classList.add('is-open'); }, 1600);
+    if (reduceMotion) { fitCloser(); box.classList.add('is-open'); }
     const stopLoop = () => clearTimeout(openT);
     // one tap on the envelope enters the site straight away (same as Skip)
     const openIt = () => { if (gated) return; stopLoop(); close(); };
