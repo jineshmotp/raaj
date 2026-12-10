@@ -81,11 +81,12 @@
   const pad = (n) => String(n).padStart(2, '0');
   const calStart = opening.toISOString().replace(/[-:]|\.\d{3}/g, '');
   const calEnd = new Date(opening.getTime() + 3 * 3600e3).toISOString().replace(/[-:]|\.\d{3}/g, '');
-  $('#calLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Raaj Fancy Grand Opening') +
+  const calHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Raaj Fancy Grand Opening') +
     `&dates=${calStart}/${calEnd}&location=${encodeURIComponent(S.address)}&details=${encodeURIComponent('Grand opening of Raaj Fancy — fancy, rental jewellery, gold covering & cosmetics.')}`;
+  if ($('#calLink')) $('#calLink').href = calHref;
   const RING = 2 * Math.PI * 52;
   $$('.cd-bar').forEach((b) => { b.style.strokeDasharray = String(RING); b.style.strokeDashoffset = String(RING); });
-  $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${mapQuery}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
+  if ($('#inviteShare')) $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${mapQuery}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
   // the Raaj Fancy logo film (plays, rests on the logo 4 s, plays again)
   let filmShown = false;
   function showFilm() {
@@ -103,7 +104,7 @@
   }
   function tickCountdown() {
     const ms = opening - Date.now();
-    if (ms <= 0) { const bt = $('#envTime'); if (bt) bt.hidden = true; $('#promoCd').hidden = true; $('#countdown').hidden = true; showFilm(); $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
+    if (ms <= 0) { const bt = $('#envTime'); if (bt) bt.hidden = true; $('#promoCd').hidden = true; $('#countdown').hidden = true; showFilm(); if ($('#calLink')) $('#calLink').hidden = true; const hd = $('#heroDays'); if (hd) hd.textContent = 'Now open'; return false; }
     const v = { cdD: Math.floor(ms / 864e5), cdH: Math.floor(ms / 36e5) % 24, cdM: Math.floor(ms / 6e4) % 60, cdS: Math.floor(ms / 1e3) % 60 };
     const max = { cdD: 30, cdH: 24, cdM: 60, cdS: 60 };
     for (const id in v) {
@@ -572,7 +573,7 @@
     const box = $('#promo'); if (!box) return;
     const ends = new Date(S.grandOpening).getTime() + 864e5; // stop showing a day after the opening
     let seen = false; try { seen = sessionStorage.getItem('raaj_promo_seen') === '1'; } catch (e) { /* private mode */ }
-    $('#promoCal').href = $('#calLink').href;
+    $('#promoCal').href = calHref;
     const burst = $('#pBurst');
     const colors = ['#f6e08c', '#d4af37', '#ff6b7a', '#ffffff', '#c9981e'];
     function play() {
