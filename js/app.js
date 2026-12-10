@@ -54,7 +54,7 @@
   $$('[data-mail]').forEach((el) => { el.textContent = S.email; el.href = 'mailto:' + S.email; });
   $$('[data-wa-link]').forEach((el) => { el.href = waUrl(`Hi ${S.storeName}! I saw your website and have a question.`); el.target = '_blank'; el.rel = 'noopener'; });
   $$('[data-social]').forEach((el) => { const u = S[el.dataset.social]; if (u) el.href = u; else el.hidden = true; });
-  const mapQuery = encodeURIComponent(S.plusCode || S.address);
+  const mapQuery = encodeURIComponent(S.geo || S.plusCode || S.address);
   $$('[data-directions]').forEach((el) => { el.href = 'https://www.google.com/maps/search/?api=1&query=' + mapQuery; });
   $('#mapFrame').src = `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`;
   $('#rentalWa').href = waUrl(`Hi ${S.storeName}! I would like to rent bridal jewellery.\nFunction date: \nType of function: \nPlease share the available sets.`);
@@ -85,7 +85,7 @@
     `&dates=${calStart}/${calEnd}&location=${encodeURIComponent(S.address)}&details=${encodeURIComponent('Grand opening of Raaj Fancy — fancy, rental jewellery, gold covering & cosmetics.')}`;
   const RING = 2 * Math.PI * 52;
   $$('.cd-bar').forEach((b) => { b.style.strokeDasharray = String(RING); b.style.strokeDashoffset = String(RING); });
-  $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.plusCode || S.address)}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
+  $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${mapQuery}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
   // after the opening the countdown makes way for the Raaj Fancy logo film (plays, rests on the logo 4 s, plays again)
   let filmShown = false;
   function showFilm() {
