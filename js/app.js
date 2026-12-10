@@ -86,7 +86,7 @@
   const RING = 2 * Math.PI * 52;
   $$('.cd-bar').forEach((b) => { b.style.strokeDasharray = String(RING); b.style.strokeDashoffset = String(RING); });
   $('#inviteShare').href = waUrl(`You're invited! 🎉 Grand Opening of ${S.storeName} — Monday, 14 December 2026 at 10:00 AM, Peak Vista Tower, Near Bus Stop, Kothakurssi. Directions: https://www.google.com/maps/search/?api=1&query=${mapQuery}`).replace('wa.me/' + S.whatsappNumber, 'wa.me/');
-  // after the opening the countdown makes way for the Raaj Fancy logo film (plays, rests on the logo 4 s, plays again)
+  // the Raaj Fancy logo film (plays, rests on the logo 4 s, plays again)
   let filmShown = false;
   function showFilm() {
     if (filmShown) return; filmShown = true;
@@ -119,6 +119,9 @@
     if (hd) hd.textContent = v.cdD > 1 ? `${v.cdD} days to go` : v.cdD === 1 ? '1 day to go' : 'Today!';
     return true;
   }
+  // visitors only reach the Grand Opening section once the site unlocks (or in owner preview), so it shows the
+  // logo film from the start instead of a countdown (owner's choice, 2026-12-10); photos later replace the card
+  $('#countdown').hidden = true; showFilm();
   if (tickCountdown()) { const cdTimer = setInterval(() => { if (!tickCountdown()) clearInterval(cdTimer); }, 1000); }
 
   // ---------- Hero slideshow ----------
