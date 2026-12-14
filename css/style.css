@@ -1493,3 +1493,11 @@ body { background-color: #021b1f; }
 /* video slide in the inauguration slider: shown whole like the photos, no Ken Burns zoom */
 .ops-vid { background: transparent; }
 .ops-slide.on .ops-vid { animation: none; transform: none; }
+.ops-sound { position: absolute; right: 56px; bottom: 16px; z-index: 5; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: #f6e08c; background: rgba(1,26,30,.7); border: 1px solid rgba(212,175,55,.7); backdrop-filter: blur(4px); box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.ops-sound:hover { background: rgba(212,175,55,.25); }
+.ops-sound[hidden] { display: none; }
+.ops-sound svg { width: 22px; height: 22px; }
+.ops-sound .snd-on, .ops-sound.on .snd-off { display: none; }
+.ops-sound.on .snd-on { display: block; }
+@media (max-width: 600px) { .ops-sound { right: 50px; bottom: 12px; width: 40px; height: 40px; } }

@@ -417,12 +417,22 @@
     // the video on the current slide plays (from the start) while the slider is on screen; every other one pauses
     let inView = true;
     const vidOf = (i) => figs[i] && figs[i].querySelector('video');
+    // tap-to-hear speaker: only on a video slide whose file has a sound track ({ ..., sound: true } in data.js).
+    // Videos always start muted (browsers block autoplay with sound); leaving the slide mutes again.
+    const snd = $('#opsSound');
+    const setSnd = (on) => { if (!snd) return; snd.classList.toggle('on', on); snd.setAttribute('aria-pressed', String(on)); snd.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); };
+    if (snd) snd.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const v = vidOf(cur); if (!v) return;
+      v.muted = !v.muted; setSnd(!v.muted);
+      if (!v.muted && v.paused) v.play().catch(() => {});
+    });
     function syncVideo(restart) {
-      figs.forEach((f, i) => { const v = vidOf(i); if (v && i !== cur && !v.paused) v.pause(); });
+      figs.forEach((f, i) => { const v = vidOf(i); if (v && i !== cur) { v.muted = true; if (!v.paused) v.pause(); } });
+      if (snd) { snd.hidden = !(slides[cur].video && slides[cur].sound); if (restart) setSnd(false); }
       const v = vidOf(cur); if (!v || reduceMotion) return;
       if (!inView || document.hidden) { v.pause(); return; }
-      if (restart) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } }
-      v.muted = true;
+      if (restart) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } v.muted = true; }
       v.play().catch(() => { if (vidOf(cur) === v) { clearInterval(timer); timer = setInterval(() => show(cur + 1, 'next'), 5000); } });
     }
     // photos change every 5 s; a video slide stays until the video ends
