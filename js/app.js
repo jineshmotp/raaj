@@ -20,7 +20,8 @@
   };
   setTimeout(hideLoader, 900); // short brand intro; never waits for slow images or the map
 
-  // ---------- Until the day after the grand opening, the opening section leads the page ----------
+  // ---------- Until the day after the grand opening, the opening section leads the page. After that it goes
+  // away, unless inauguration photos were added: then the photo slider stays (in its normal place, after the hero)
   (function orderSections() {
     const after = new Date(S.grandOpening).getTime() + 864e5, op = $('#opening'), hero = $('#hero');
     if (!op || !hero) return;
@@ -28,7 +29,7 @@
       hero.parentNode.insertBefore(op, hero);
       op.classList.add('lead');
       const cue = $('.scroll-cue'); if (cue) cue.setAttribute('href', '#categories');
-    } else {
+    } else if (!(window.OPENING_GALLERY || []).length) {
       op.hidden = true;
       $$('.nav-opening, .hero-opening').forEach((el) => { el.hidden = true; });
     }
