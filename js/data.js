@@ -39,7 +39,12 @@ window.INSTAGRAM_REELS = [
 // section shows the invitation card; as soon as it has photos the slider replaces the card.
 // Inauguration photos go in assets/opening/ and are listed here, newest/best first; they show before the
 // standard slides. Each item is a path or { src, caption }. Any shape of photo works (portrait or landscape).
-window.OPENING_GALLERY = [];
+window.OPENING_GALLERY = [
+  { src: 'assets/opening/01.jpg' }, // shop front, Peak Vista Tower
+  { src: 'assets/opening/02.jpg' }, // first sale at the counter
+  { src: 'assets/opening/03.jpg' }, // handing over the purchase
+  { src: 'assets/opening/04.jpg' }  // family and guests inside the shop
+];
 // Always-on slides that follow the inauguration photos.
 window.OPENING_SLIDES = [
   { src: 'assets/store.jpg', caption: 'Our store · Peak Vista Tower, Kothakurssi' },

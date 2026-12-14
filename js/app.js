@@ -25,7 +25,8 @@
   (function orderSections() {
     const after = new Date(S.grandOpening).getTime() + 864e5, op = $('#opening'), hero = $('#hero');
     if (!op || !hero) return;
-    if (Date.now() < after) {
+    // with inauguration photos the photo slider always opens the page (owner's choice, 14 Dec 2026)
+    if (Date.now() < after || (window.OPENING_GALLERY || []).length) {
       hero.parentNode.insertBefore(op, hero);
       op.classList.add('lead');
       const cue = $('.scroll-cue'); if (cue) cue.setAttribute('href', '#categories');
