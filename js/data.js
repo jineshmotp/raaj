@@ -43,7 +43,8 @@ window.OPENING_GALLERY = [
   { src: 'assets/opening/01.jpg' }, // shop front, Peak Vista Tower
   { src: 'assets/opening/02.jpg' }, // first sale at the counter
   { src: 'assets/opening/03.jpg' }, // handing over the purchase
-  { src: 'assets/opening/04.jpg' }  // family and guests inside the shop
+  { src: 'assets/opening/04.jpg?v=2' }, // family and guests inside the shop (owner's new version, 14 Dec; ?v beats the old cached photo)
+  { src: 'assets/opening/05.jpg' }  // kids at the counter by the lit nilavilakku (portrait)
 ];
 // Extra slides that follow the inauguration photos. Empty since 14 Dec 2026: the owner wants only the 4
 // inauguration photos in the slider (the store photo and poster were here before; the files are still in assets/).
