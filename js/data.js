@@ -45,11 +45,9 @@ window.OPENING_GALLERY = [
   { src: 'assets/opening/03.jpg' }, // handing over the purchase
   { src: 'assets/opening/04.jpg' }  // family and guests inside the shop
 ];
-// Always-on slides that follow the inauguration photos.
-window.OPENING_SLIDES = [
-  { src: 'assets/store.jpg', caption: 'Our store · Peak Vista Tower, Kothakurssi' },
-  { src: 'assets/grand-opening-poster-full.jpg', caption: 'Grand Opening · 14 December 2026 · 10:00 AM' }
-];
+// Extra slides that follow the inauguration photos. Empty since 14 Dec 2026: the owner wants only the 4
+// inauguration photos in the slider (the store photo and poster were here before; the files are still in assets/).
+window.OPENING_SLIDES = [];
 
 window.CATEGORIES = [
   { id: 'fancy ornaments', label: 'Fancy Ornaments', image: U('1762686130435-897de4b26aac', 600), blurb: 'Jhumkas, bangles & hair jewels' },
