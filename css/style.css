@@ -1489,3 +1489,7 @@ body { background-color: #021b1f; }
   #opening .invite-card .inv-cta { gap: 8px; }
   #opening .invite-card .inv-cta .btn { font-size: 13px; padding: 13px 6px; gap: 6px; letter-spacing: 0; }
 }
+
+/* video slide in the inauguration slider: shown whole like the photos, no Ken Burns zoom */
+.ops-vid { background: transparent; }
+.ops-slide.on .ops-vid { animation: none; transform: none; }

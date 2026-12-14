@@ -389,12 +389,16 @@
     const slides = [...photos, ...(window.OPENING_SLIDES || []).map(norm).filter((x) => x && x.src)];
     $('#opSlider').hidden = false;
     const card = $('.invite-card'); if (card) card.hidden = true;
-    // each slide: a blurred copy fills the frame, the photo itself is shown whole on top (fits any shape)
+    // each slide: a blurred copy fills the frame, the photo itself is shown whole on top (fits any shape).
+    // A video slide ({ src: poster, video }) plays muted and inline, with no sound track at all.
     track.innerHTML = slides.map((x, i) => `<figure class="ops-slide${i ? '' : ' on'}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}">
       <img class="ops-bg" src="${esc(x.src)}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ''} />
-      <img class="ops-img" src="${esc(x.src)}" alt="${esc(x.caption || 'Raaj Fancy grand opening')}" ${i ? 'loading="lazy"' : ''} /></figure>`).join('');
+      ${x.video
+        ? `<video class="ops-img ops-vid" src="${esc(x.video)}" poster="${esc(x.src)}" muted playsinline disablepictureinpicture preload="${i ? 'none' : 'metadata'}"${reduceMotion ? ' controls' : ''} aria-label="${esc(x.caption || 'Raaj Fancy inauguration video')}"></video>`
+        : `<img class="ops-img" src="${esc(x.src)}" alt="${esc(x.caption || 'Raaj Fancy grand opening')}" ${i ? 'loading="lazy"' : ''} />`}</figure>`).join('');
     const dots = $('#opsDots');
-    dots.innerHTML = slides.map((_, i) => `<button role="tab" aria-label="Photo ${i + 1}"${i ? '' : ' aria-selected="true"'}></button>`).join('');
+    let photoN = 0;
+    dots.innerHTML = slides.map((x, i) => `<button role="tab" aria-label="${x.video ? 'Video' : `Photo ${++photoN}`}"${i ? '' : ' aria-selected="true"'}></button>`).join('');
     const figs = $$('.ops-slide', track), dotEls = $$('button', dots), cap = $('#opsCap');
     let cur = 0, timer = null;
     const slider = $('#opSlider');
@@ -408,8 +412,27 @@
       dotEls.forEach((d, i) => d.setAttribute('aria-selected', String(i === cur)));
       cap.textContent = slides[cur].caption || ''; cap.hidden = !slides[cur].caption;
       cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+      syncVideo(true);
     };
-    const play = () => { clearInterval(timer); slider.classList.remove('paused'); if (!reduceMotion && slides.length > 1) timer = setInterval(() => show(cur + 1, 'next'), 5000); };
+    // the video on the current slide plays (from the start) while the slider is on screen; every other one pauses
+    let inView = true;
+    const vidOf = (i) => figs[i] && figs[i].querySelector('video');
+    function syncVideo(restart) {
+      figs.forEach((f, i) => { const v = vidOf(i); if (v && i !== cur && !v.paused) v.pause(); });
+      const v = vidOf(cur); if (!v || reduceMotion) return;
+      if (!inView || document.hidden) { v.pause(); return; }
+      if (restart) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } }
+      v.muted = true;
+      v.play().catch(() => { if (vidOf(cur) === v) { clearInterval(timer); timer = setInterval(() => show(cur + 1, 'next'), 5000); } });
+    }
+    // photos change every 5 s; a video slide stays until the video ends
+    const play = () => {
+      clearInterval(timer); slider.classList.remove('paused');
+      if (reduceMotion || slides.length < 2) return;
+      if (vidOf(cur)) return;
+      timer = setInterval(() => { show(cur + 1, 'next'); if (vidOf(cur)) play(); }, 5000);
+    };
+    figs.forEach((f, i) => { const v = vidOf(i); if (v) v.addEventListener('ended', () => { if (cur === i && slides.length > 1) { show(cur + 1, 'next'); play(); } }); });
     track.classList.add('first'); show(0); play(); setTimeout(() => track.classList.remove('first'), 50);
     if (slides.length < 2) { $('#opsPrev').hidden = $('#opsNext').hidden = true; dots.hidden = true; }
     $('#opsPrev').addEventListener('click', () => { show(cur - 1, 'prev'); play(); });
@@ -422,7 +445,8 @@
     let x0 = null;
     stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
     stage.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev'); play(); } });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else play(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInterval(timer); syncVideo(false); } else { play(); syncVideo(false); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { inView = en.isIntersecting; syncVideo(false); }, { threshold: 0.25 }).observe(stage);
   })();
 
   // ---------- Toast ----------
