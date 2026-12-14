@@ -40,8 +40,9 @@ window.INSTAGRAM_REELS = [
 // Inauguration photos go in assets/opening/ and are listed here, newest/best first; they show before the
 // standard slides. Each item is a path or { src, caption }. Any shape of photo works (portrait or landscape).
 window.OPENING_GALLERY = [
-  // inauguration reel: silent web copy (sound track removed), poster = shop-front frame; leads the slider
-  { src: 'assets/opening/06.jpg', video: 'assets/opening/06.mp4' },
+  // inauguration reel with original copyright-free music (14 Dec); starts muted, the speaker button turns sound on.
+  // poster = shop-front frame; ?v=2 so browsers don't reuse the earlier silent copy. Leads the slider.
+  { src: 'assets/opening/06.jpg', video: 'assets/opening/06.mp4?v=2', sound: true },
   { src: 'assets/opening/01.jpg' }, // shop front, Peak Vista Tower
   { src: 'assets/opening/02.jpg' }, // first sale at the counter
   { src: 'assets/opening/03.jpg' }, // handing over the purchase
