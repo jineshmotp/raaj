@@ -69,8 +69,8 @@ section { position: relative; }
 .look { padding-block: clamp(50px, 6vw, 90px); background: linear-gradient(180deg, var(--pearl), #e3eeea 55%, var(--pearl)); overflow: clip; }
 .look-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: clamp(20px, 4vw, 70px); align-items: center; }
 .look { --fh: clamp(460px, min(48vw, 74vh), 720px); }
-.figures { position: relative; height: var(--fh); }
-.fig { position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 1001/1379; margin-left: calc(var(--fh) * -.3629); transition: transform .9s var(--ease), filter .7s, opacity .7s; cursor: pointer; }
+.figures { position: relative; height: var(--fh); touch-action: pan-y; }
+.fig { position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 1001/1379; margin-left: calc(var(--fh) * -.3629); transition: transform .9s var(--ease), filter .7s, opacity .55s; cursor: pointer; }
 /* she melts into the page at the bottom instead of ending in a straight cut */
 .fig { -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%); }
 .fig img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }

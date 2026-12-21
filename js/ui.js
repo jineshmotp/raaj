@@ -133,16 +133,39 @@
   $('#sets').innerHTML = LOOKS.map((l, i) => `<div class="set" data-i="${i}"><button aria-expanded="false"><span class="chip" style="--c:${l.chip};background-image:url(assets/ui/neck-${l.id}.webp)"></span>${l.p.name}</button><div class="more"><div><p>${l.p.description}</p><p class="acts">${waBtn(l.p, 'Book this set')}<a class="btn sm ghost" href="${tel}">${ic('phone')}Call</a></p></div></div></div>`).join('')
     + '<p class="note">The model and sets are examples. We will send photos of the sets that are free on your date.</p>';
   const figs = $$('.fig'), sets = $$('.set');
-  const wear = (n) => {
+  let worn = 0;
+  // The row is a loop: dir 1 moves it left, -1 right. The hidden figure first jumps, unseen, to the side it comes in from.
+  const wear = (n, dir = (n - worn + LOOKS.length) % LOOKS.length === LOOKS.length - 1 ? -1 : 1) => {
+    const place = (f, d) => { f.dataset.d = d; f.style.transform = `translateX(${[0, 74, 130][Math.abs(d)] * Math.sign(d)}%) scale(${d ? .74 : 1})`; };
+    figs.forEach((f) => { if (Math.abs(f.dataset.d) === 2) { f.style.transition = 'none'; place(f, 2 * dir); } });
+    $('#figures').offsetWidth; worn = n;
     figs.forEach((f, i) => {
-      let d = (i - n + LOOKS.length) % LOOKS.length; if (d > 2) d -= 4; const c = d === 0;
-      f.style.transform = `translateX(${[0, 74, 130][Math.abs(d)] * Math.sign(d)}%) scale(${c ? 1 : .74})`; f.style.transformOrigin = '50% 100%';
+      let d = (i - n + LOOKS.length) % LOOKS.length; if (d > 2) d -= 4; if (d === 2) d = -2 * dir; const c = d === 0;
+      f.style.transition = ''; place(f, d); f.style.transformOrigin = '50% 100%';
       f.style.filter = c ? 'none' : 'blur(2.5px) saturate(.8)'; f.style.opacity = c ? 1 : Math.abs(d) === 1 ? .55 : 0; f.style.zIndex = c ? 3 : 1;
     });
     sets.forEach((s, i) => { s.classList.toggle('on', i === n); $('button', s).setAttribute('aria-expanded', i === n); });
     if (gsap) gsap.fromTo($('.jewel', figs[n]), { opacity: 0, y: -34 }, { opacity: 1, y: 0, duration: .9, delay: .25, ease: 'back.out(1.5)' });
   };
-  $('#figures').onclick = (e) => { const f = e.target.closest('.fig'); if (f) wear(+f.dataset.i); };
+  // Scroll, swipe or drag on the model: next or previous look, without an end. An up/down scroll still moves the page.
+  const row = $('#figures'); let busy = 0, sum = 0, last = 0, from = null, dragged = false;
+  const turn = (dir) => { const t = performance.now(); if (t < busy) return false; busy = t + 600; wear((worn + dir + LOOKS.length) % LOOKS.length, dir); return true; };
+  row.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    const side = Math.abs(e.deltaX) > Math.abs(e.deltaY), t = performance.now(), px = (side ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1);
+    if (side) e.preventDefault(); // no browser "back" on a sideways swipe
+    if (t - last > 250 || sum * px < 0) sum = 0; last = t;
+    if (t < busy) return;
+    sum += px; if (Math.abs(sum) >= (side ? 50 : 90) && turn(Math.sign(sum))) sum = 0;
+  }, { passive: false });
+  row.addEventListener('pointerdown', (e) => { from = e.button ? null : e.clientX; dragged = false; });
+  row.addEventListener('pointermove', (e) => {
+    if (from === null || Math.abs(e.clientX - from) < 45) return;
+    if (!dragged) { dragged = true; row.setPointerCapture(e.pointerId); }
+    if (turn(e.clientX < from ? 1 : -1)) from = e.clientX;
+  });
+  ['pointerup', 'pointercancel'].forEach((n) => row.addEventListener(n, () => { from = null; }));
+  row.onclick = (e) => { const f = e.target.closest('.fig'); if (f && !dragged) wear(+f.dataset.i); };
   $('#sets').onclick = (e) => { const b = e.target.closest('.set > button'); if (b) wear(+b.parentNode.dataset.i); };
   wear(0);
 
@@ -210,7 +233,8 @@
   const CHIPS = [['', 'Everything'], ['rental jewellery', 'Bridal on rent'], ['fancy ornaments', 'Fancy ornaments'], ['cosmetics', 'Cosmetics'], ['gift accessories', 'Gifts'], ['toys', 'Toys']];
   const rail = $('#rail'), tag = $('#tag');
   $('#chips').innerHTML = CHIPS.map(([v, n], i) => `<button data-v="${v}" aria-pressed="${!i}">${n}</button>`).join('');
-  rail.innerHTML = RAIL.map(([id, a]) => `<button class="piece${P[id].wide ? ' wide' : ''}" data-id="${id}" data-cat="${P[id].category}"><span class="pic"><i class="${a ? 'cut' : ''}" style="background-image:url('${a ? `assets/${a}.webp` : P[id].shop || img(P[id], 500)}')${id === 'c1' ? ';background-size:380%;background-position:78% 92%' : ''}"></i></span>${P[id].name}</button>`).join('');
+  // Three copies in a row make the loop; only the middle one is read out and reached with Tab.
+  rail.innerHTML = [0, 1, 2].map((k) => RAIL.map(([id, a]) => `<button class="piece${P[id].wide ? ' wide' : ''}" data-copy="${k}" ${k === 1 ? '' : 'tabindex="-1" aria-hidden="true" '}data-id="${id}" data-cat="${P[id].category}"><span class="pic"><i class="${a ? 'cut' : ''}" style="background-image:url('${a ? `assets/${a}.webp` : P[id].shop || img(P[id], 500)}')${id === 'c1' ? ';background-size:380%;background-position:78% 92%' : ''}"></i></span>${P[id].name}</button>`).join('')).join('');
   const pieces = $$('.piece');
   const pick = (id) => {
     const on = id && !(rail.classList.contains('picked') && $('.piece.on')?.dataset.id === id); rail.classList.toggle('picked', !!on);
@@ -219,17 +243,44 @@
     tag.innerHTML = on ? `<div><h3>${p.name}</h3><p>${p.description}${p.rent ? ' To buy or on rent.' : ''}</p></div><p class="acts">${waBtn(p, p.category === 'rental jewellery' ? 'Book on WhatsApp' : 'Ask on WhatsApp')}<a class="btn sm ghost" href="${tel}">${ic('phone')}Call</a></p>`
       : `<div><h3>Tap a piece to ask about it</h3><p>Looking for something else? Send us a photo and we will check the shelves.</p></div><p class="acts"><a class="btn sm main" href="${wa('Hello Raaj Fancy, I am looking for something like this: ')}" target="_blank" rel="noopener">${ic('wa')}Send a photo</a></p>`;
   };
+  // The rail moves by itself (50 px a second) and never ends. It waits while a visitor drags, scrolls or has a piece open.
+  // loop = width of one copy; 0 when the chosen pieces do not fill the screen, then one copy stands still.
+  let loop = 0, pos = 0, hold = 0, held = false, seen = false, swing = 0;
+  const measure = () => {
+    const show = pieces.filter((b) => b.style.display !== 'none' || b.dataset.off), n = show.length / 3;
+    show.forEach((b) => { b.style.display = ''; delete b.dataset.off; });
+    loop = n ? show[n].offsetLeft - show[0].offsetLeft : 0;
+    if (loop < rail.clientWidth) { loop = 0; show.forEach((b) => { if (b.dataset.copy !== '1') { b.style.display = 'none'; b.dataset.off = 1; } }); }
+    pos = swing = rail.scrollLeft = loop;
+  };
+  const roll = (t) => {
+    const dt = Math.min(60, t - (roll.t || t)); roll.t = t;
+    if (loop && !held && t > hold) {
+      if (seen && !reduce && !document.hidden && !rail.classList.contains('picked') && !rail.querySelector(':focus-visible')) pos += dt * .05;
+      const p = loop + ((pos - loop) % loop + loop) % loop; if (Math.abs(p - pos) > 1) swing += p - pos; pos = p;
+      if (Math.abs(rail.scrollLeft - pos) > .4) rail.scrollLeft = pos;
+    }
+    if (seen) requestAnimationFrame(roll); else roll.t = 0;
+  };
+  rail.addEventListener('scroll', () => { if (Math.abs(rail.scrollLeft - pos) > 2) { pos = rail.scrollLeft; hold = performance.now() + 1200; } }, { passive: true });
+  rail.addEventListener('pointerdown', () => { held = true; });
+  ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, (e) => { if (e.pointerType !== 'touch') held = false; }));
+  ['touchend', 'touchcancel'].forEach((n) => addEventListener(n, () => { if (held) { held = false; hold = performance.now() + 600; } }, { passive: true }));
+  const watch = (on) => { if (on && !seen) { seen = true; requestAnimationFrame(roll); } else if (!on) seen = false; };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => watch(es[es.length - 1].isIntersecting)).observe(rail); else watch(true);
+  let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; measure(); } });
   function filter(v) {
-    $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); pick(''); rail.scrollLeft = 0;
+    $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); pick('');
     const show = pieces.filter((b) => { const s = !v || b.dataset.cat === v || (v === 'rental jewellery' && P[b.dataset.id].rent); b.hidden = !s; b.style.display = s ? '' : 'none'; return s; });
+    measure();
     if (gsap) gsap.fromTo(show, { x: 260, rotation: -9 }, { x: 0, rotation: 0, duration: 1.1, stagger: .05, ease: 'elastic.out(1,.62)', overwrite: true });
   }
   $('#chips').onclick = (e) => { const b = e.target.closest('button'); if (b) filter(b.dataset.v); };
-  rail.onclick = (e) => { const b = e.target.closest('.piece'); if (b) pick(b.dataset.id); }; pick('');
-  $$('[data-rail]').forEach((b) => { b.onclick = () => rail.scrollBy({ left: b.dataset.rail * innerWidth * .6, behavior: reduce ? 'auto' : 'smooth' }); });
+  rail.onclick = (e) => { const b = e.target.closest('.piece'); if (b) pick(b.dataset.id); }; pick(''); measure();
+  $$('[data-rail]').forEach((b) => { b.onclick = () => { hold = performance.now() + 1200; rail.scrollBy({ left: b.dataset.rail * innerWidth * .6, behavior: reduce ? 'auto' : 'smooth' }); }; });
   let r0 = 0; const mouse = matchMedia('(pointer: fine)').matches; if (mouse) drag(rail, { start: () => { r0 = rail.scrollLeft; }, move: (d) => { rail.scrollLeft = r0 - d; }, end: () => {} });
   if (gsap) { // pieces swing on their hooks as the rail slides
-    let last = 0, calm; rail.addEventListener('scroll', () => { const v = clamp((rail.scrollLeft - last) * .35, -9, 9); last = rail.scrollLeft; gsap.to(pieces, { rotation: v, x: 0, duration: .35, overwrite: true }); clearTimeout(calm); calm = setTimeout(() => gsap.to(pieces, { rotation: 0, duration: 1.5, ease: 'elastic.out(1,.35)', stagger: .012, overwrite: true }), 70); }, { passive: true });
+    let calm; rail.addEventListener('scroll', () => { const v = clamp((rail.scrollLeft - swing) * .35, -9, 9); swing = rail.scrollLeft; if (Math.abs(v) < .9) return; gsap.to(pieces, { rotation: v, x: 0, duration: .35, overwrite: true }); clearTimeout(calm); calm = setTimeout(() => gsap.to(pieces, { rotation: 0, duration: 1.5, ease: 'elastic.out(1,.35)', stagger: .012, overwrite: true }), 70); }, { passive: true });
   }
 
   // ---------- films ----------
