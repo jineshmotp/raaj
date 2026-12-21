@@ -4,21 +4,26 @@ Website for **Raaj Fancy**, Peak Vista Tower, Kothakurssi: fancy ornaments, brid
 
 Live at **https://raajfancy.com**
 
-A plain static site (HTML, CSS and JavaScript, no build step), hosted on GitHub Pages.
+Built with React and Vite. The build also writes the page text into `index.html`, so Google and link previews can read it.
+
+## Run it on this computer
+```bash
+npm install
+npm run dev
+```
+Then open http://localhost:5195
+
+## Build
+```bash
+npm run build
+```
+The finished site is in `dist/`. `npm run preview` shows it at http://localhost:5195
 
 ## Files
-- `index.html`: the page
-- `css/ui.css`: design
-- `js/data.js`: shop details, opening date, Instagram reels
-- `js/ui.js`: all sections and interactions
-- `css/style.css`, `css/redesign.css`, `js/app.js`: the earlier design, no longer loaded
-- `assets/`: logo, store photos, reels; `assets/shop/` holds the shop's own product photos
-
-## Preview locally
-```bash
-python3 -m http.server 8080
-```
-Then open http://localhost:8080
-
-## Publishing
-Every push to `main` goes live on raajfancy.com within about a minute.
+- `index.html`: title, description, link preview and shop details for Google
+- `src/data/shop.js`: phone, address, hours, news line, reels, inauguration photos
+- `src/data/pieces.js`: the pieces, the posters and the order on the rail
+- `src/components/`: one file for each part of the page
+- `src/lib/`: links, WhatsApp messages, opening hours, dragging
+- `src/styles/ui.css`: the design
+- `public/assets/`: logo, photos, reels; `public/assets/shop/` holds the shop's own product photos

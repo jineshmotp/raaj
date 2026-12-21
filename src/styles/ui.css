@@ -1,4 +1,4 @@
-/* Raaj Fancy, new look (preview). Pearl base; teal from the shop walls, also on the silk curtain; gold only on metal and edges. */
+/* Raaj Fancy. Pearl base; teal from the shop walls, also on the silk curtain; gold only on metal and edges. */
 :root { --pearl: #f7faf7; --teal: #00302f; --teal-2: #0a5450; --ink: #0c2b2a; --soft: #4b6462; --accent: #d9a53a; --accent-hi: #f0c766; --accent-text: #8d620c; --gold: #cf9a2e; --gold-hi: #f6d98a;
   --display: 'Rozha One', 'Playfair Display', Georgia, serif; --poster: 'Khand', 'Arial Narrow', sans-serif; --body: 'Hind', system-ui, sans-serif; --ease: cubic-bezier(.22,.8,.2,1); --gut: clamp(16px, 5vw, 80px); }
 * { box-sizing: border-box; margin: 0; }
