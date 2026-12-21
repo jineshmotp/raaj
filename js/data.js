@@ -54,11 +54,11 @@ window.OPENING_GALLERY = [
 window.OPENING_SLIDES = [];
 
 window.CATEGORIES = [
-  { id: 'fancy ornaments', label: 'Fancy Ornaments', image: U('1762686130435-897de4b26aac', 600), blurb: 'Jhumkas, bangles & hair jewels' },
-  { id: 'rental jewellery', label: 'Rental Jewellery', image: U('1748332505463-b2fd1ce28e07', 600), blurb: 'Bridal sets for your big day' },
-  { id: 'cosmetics', label: 'Cosmetics', image: U('1522335789203-aabd1fc54bc9', 600), blurb: '100% genuine beauty brands' },
-  { id: 'gift accessories', label: 'Gifts', image: U('1549465220-1a8b9238cd48', 600), blurb: 'Wrapped with love' },
-  { id: 'toys', label: 'Toys', image: U('1596461404969-9ae70f2830c1', 600), blurb: 'Play, learn & smile' }
+  { id: 'fancy ornaments', label: 'Fancy Ornaments', image: U('1762686130435-897de4b26aac', 600), blurb: 'Ornaments for every occasion' },
+  { id: 'rental jewellery', label: 'Rental Jewellery', image: U('1748332505463-b2fd1ce28e07', 600), blurb: 'Perfect rental for your big day' },
+  { id: 'cosmetics', label: 'Cosmetics', image: U('1522335789203-aabd1fc54bc9', 600), blurb: 'All for your beauty & care' },
+  { id: 'gift accessories', label: 'Gifts', image: U('1549465220-1a8b9238cd48', 600), blurb: 'Meaningful gifts for loved ones' },
+  { id: 'toys', label: 'Toys', image: U('1596461404969-9ae70f2830c1', 600), blurb: 'Fun toys for all ages' }
 ];
 
 window.PRODUCTS = [

@@ -92,7 +92,7 @@
   // the Raaj Fancy logo film (plays, rests on the logo 4 s, plays again)
   let filmShown = false;
   function showFilm() {
-    if (filmShown) return; filmShown = true;
+    if (filmShown || (window.OPENING_GALLERY || []).length) return; filmShown = true; // the photo slider has replaced this card
     const box = $('#opFilm'), v = $('#opFilmVid'), lbl = $('.op-count-label');
     if (lbl) lbl.hidden = true;
     if (!box || !v) return;
@@ -138,10 +138,12 @@
 
   // ---------- Category tiles ----------
   const countIn = (id) => PRODUCTS.filter((p) => p.category === id).length;
-  $('#catGrid').innerHTML = CATS.map((c, i) => `
-    <div class="cat reveal" style="--d:${i * 0.07}s">
+  const CAT_ICONS = { 'fancy ornaments': 'i-necklace', 'rental jewellery': 'i-crown', cosmetics: 'i-lipstick', 'gift accessories': 'i-gift', toys: 'i-train' };
+  $('#catGrid').innerHTML = CATS.map((c) => `
+    <div class="cat">
       <img src="${esc(c.image)}" alt="" loading="lazy" />
       <span class="cat-body">
+        <span class="cat-ic">${icon(CAT_ICONS[c.id] || 'i-spark')}</span>
         <h3>${esc(c.label)}</h3>
         <p>${esc(c.blurb)}</p>
         </span>
@@ -336,38 +338,50 @@
       <span class="rcard-in">
         <video src="${esc(r.video)}" poster="${esc(r.poster)}" muted loop playsinline preload="metadata"></video>
         <span class="rcard-top"><span class="rc-avatar"><img src="assets/logo.png" alt="" /></span><b>raaj.fancy</b><svg class="ic sm"><use href="#i-insta"/></svg></span>
-        <span class="rcard-bottom"><span class="rc-play"></span><span>Watch reel</span><svg class="ic sm"><use href="#i-arrow"/></svg></span>
+        <span class="rcard-bottom"><svg class="ic sm rc-heart"><use href="#i-heart"/></svg><span>Watch now</span></span>
       </span>
     </a>`).join('').replace(/class="rcard reveal"/g, dup ? 'class="rcard" aria-hidden="true" tabindex="-1"' : 'class="rcard"');
   // two copies side by side make the strip loop without a gap
   $('#reels').innerHTML = reelCards(reels, false);
-  // fan carousel: the five slots stay put, the cards step one slot to the right every few seconds
-  // (2nd -> centre ... last -> first); the card leaving the right end fades and reappears on the left
-  (function reelFan() {
-    const stage = $('#reels'), cards = $$('#reels .rcard'), n = cards.length;
+  // carousel: the slots stay put and the cards step through them (arrows, dots, swipe, or by themselves);
+  // the card leaving one end fades and comes back at the other end
+  (function reelCarousel() {
+    const stage = $('#reels'), wrap = $('.reel-wrap'), dots = $('#reelDots'), cards = $$('#reels .rcard'), n = cards.length;
     if (!n) return;
-    let slot = cards.map((_, i) => i), timer = null;
+    const mid = Math.floor(n / 2), slot = cards.map((_, i) => i);
+    let timer = null, busy = false, seen = false;
+    dots.innerHTML = cards.map((_, i) => `<button aria-label="Show reel ${i + 1}"></button>`).join('');
     const place = (c, k) => {
-      const o = k - (n - 1) / 2, a = Math.abs(o);
-      c.style.setProperty('--o', o); c.style.setProperty('--a', a);
-      c.style.zIndex = String(10 - Math.round(a * 2));
-      c.classList.toggle('is-center', a === 0);
+      c.style.setProperty('--o', k - mid); c.style.setProperty('--a', Math.abs(k - mid));
+      c.classList.toggle('is-center', k === mid);
     };
-    cards.forEach((c, i) => place(c, slot[i]));
-    const step = () => {
+    const mark = () => $$('button', dots).forEach((d, i) => d.setAttribute('aria-current', String(slot[i] === mid)));
+    cards.forEach((c, i) => place(c, slot[i])); mark();
+    const move = (by) => {
+      if (busy || !by) return; busy = true; setTimeout(() => { busy = false; }, 480);
       cards.forEach((c, i) => {
-        const next = (slot[i] + 1) % n;
-        if (next === 0) {           // wraps from last slot to first: fade out, jump, fade in
-          c.classList.add('fade');
-          setTimeout(() => { c.classList.add('jump'); place(c, 0); void c.offsetWidth; c.classList.remove('jump', 'fade'); }, 450);
-        } else place(c, next);
+        const to = slot[i] + by, next = ((to % n) + n) % n;
         slot[i] = next;
+        if (to === next) { place(c, next); return; }
+        c.classList.add('fade');
+        setTimeout(() => { c.classList.add('jump'); place(c, next); void c.offsetWidth; c.classList.remove('jump', 'fade'); }, 420);
       });
+      mark();
     };
-    const start = () => { if (!timer && !reduceMotion) timer = setInterval(step, 3200); };
     const stop = () => { clearInterval(timer); timer = null; };
-    stage.addEventListener('mouseenter', stop); stage.addEventListener('mouseleave', start);
-    new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.2 }).observe(stage);
+    const start = () => { stop(); if (seen && !reduceMotion) timer = setInterval(() => move(-1), 4500); };
+    $('#reelPrev').addEventListener('click', () => { move(1); start(); });
+    $('#reelNext').addEventListener('click', () => { move(-1); start(); });
+    $$('button', dots).forEach((d, i) => d.addEventListener('click', () => { move(mid - slot[i]); start(); }));
+    let x0 = null, swiped = false;
+    stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; swiped = false; });
+    stage.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 36) { swiped = true; move(dx < 0 ? -1 : 1); start(); } });
+    stage.addEventListener('pointercancel', () => { x0 = null; });
+    stage.addEventListener('dragstart', (e) => e.preventDefault());
+    stage.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+    wrap.addEventListener('mouseenter', stop); wrap.addEventListener('mouseleave', start);
+    wrap.addEventListener('focusin', stop); wrap.addEventListener('focusout', start);
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) start(); else stop(); }, { threshold: 0.2 }).observe(stage);
   })();
   // play only the reels that are on screen (saves data on phones)
   const vids = $$('#reels video');
@@ -505,33 +519,6 @@
     $$('[data-count]').forEach((el) => { el.textContent = el.dataset.count; });
   }
 
-  // ---------- Floating golden embers ----------
-  const cv = $('#embers'), ctx = cv.getContext('2d');
-  let W, H, embers = [], running = true;
-  const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
-  function newEmber(anywhere) {
-    const k = dpr();
-    return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 10, r: (Math.random() * 1.8 + 0.6) * k,
-      vy: (Math.random() * 0.35 + 0.15) * k, vx: (Math.random() - 0.5) * 0.25 * k, a: Math.random() * 0.5 + 0.2, p: Math.random() * Math.PI * 2 };
-  }
-  function size() {
-    W = cv.width = innerWidth * dpr(); H = cv.height = innerHeight * dpr();
-    embers = Array.from({ length: Math.round(Math.min(55, innerWidth / 26)) }, () => newEmber(true));
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (const e of embers) {
-      e.y -= e.vy; e.x += e.vx + Math.sin(e.p += 0.01) * 0.2;
-      if (e.y < -10) Object.assign(e, newEmber(false));
-      const tw = e.a * (0.7 + 0.3 * Math.sin(e.p * 3));
-      const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4);
-      g.addColorStop(0, `rgba(244,220,133,${tw})`); g.addColorStop(1, 'rgba(212,175,55,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(e.x, e.y, e.r * 4, 0, Math.PI * 2); ctx.fill();
-    }
-    if (!reduceMotion && running) requestAnimationFrame(draw);
-  }
-  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running && !reduceMotion) requestAnimationFrame(draw); });
-  size(); draw(); window.addEventListener('resize', size);
   // ---------- Hero headline: words rise in one by one ----------
   (function splitTitle() {
     const h = $('.hero-title'); if (!h || reduceMotion) return;
@@ -543,34 +530,6 @@
     h.classList.add('split');
   })();
 
-  // ---------- Hero parallax + magnetic gold buttons + cursor glow (mouse only) ----------
-  const slidesBox = $('.hero-bg');
-  if (!reduceMotion) window.addEventListener('scroll', () => {
-    const y = window.scrollY; if (y < innerHeight * 1.2) slidesBox.style.transform = `translate3d(0, ${y * 0.3}px, 0)`;
-  }, { passive: true });
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    $$('.btn-gold, .btn-outline').forEach((b) => {
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.25}px)`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
-    const glow = $('#glow'); let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
-    window.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; glow.classList.add('on'); }, { passive: true });
-    document.addEventListener('pointerleave', () => glow.classList.remove('on'));
-    (function follow() {
-      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
-      glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      requestAnimationFrame(follow);
-    })();
-  }
-  // ---------- Falling gold petals over the opening section ----------
-  (function petals() {
-    const box = $('#opPetals'); if (!box || reduceMotion) return;
-    box.innerHTML = Array.from({ length: 22 }, (_, i) =>
-      `<i style="--x:${Math.random() * 100}%;--s:${0.6 + Math.random() * 0.9};--t:${7 + Math.random() * 8}s;--dl:${-Math.random() * 14}s;--r:${Math.random() * 360}deg;--h:${i % 3}"></i>`).join('');
-  })();
   // ---------- Hero: rotating headline word ----------
   (function rotateWords() {
     if (reduceMotion) return;

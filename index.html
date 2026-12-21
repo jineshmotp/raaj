@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://images.unsplash.com" />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261214-5" />
+  <link rel="stylesheet" href="css/style.css?v=20261221-1" />
+  <link rel="stylesheet" href="css/redesign.css?v=20261221-1" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"JewelryStore","name":"Raaj Fancy","image":"assets/og.jpg",
    "telephone":"+91 88481 10535","email":"raajfancy22@gmail.com",
@@ -26,7 +27,6 @@
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
-  <canvas id="embers" aria-hidden="true"></canvas>
 
   <!-- Page loader: logo shine -->
   <div class="loader" id="loader" aria-hidden="true">
@@ -63,7 +63,7 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#hero">Home</a>
-        <a href="#opening" class="nav-opening"><span class="pulse-dot"></span>Grand Opening</a>
+        <a href="#opening" class="nav-opening">Grand Opening</a>
         <a href="#categories">Collections</a>
         <a href="#rental">Rental</a>
         <a href="#shop-info">Visit Us</a>
@@ -83,24 +83,20 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-        <div class="hero-lines"></div>
-        <div class="hero-vignette"></div>
-      </div>
+      <div class="wave" data-wave="hero" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="pill reveal"><svg class="ic sm"><use href="#i-spark"/></svg><span data-store="slogan"></span></div>
           <h1 class="hero-title reveal" style="--d:.08s">Your One Stop Destination for <span class="rotator" id="rotator" aria-label="Beauty and Style"><span class="rw on">Beauty &amp; Style</span><span class="rw">Fancy Jewellery</span><span class="rw">Bridal Rentals</span><span class="rw">Cosmetics</span><span class="rw">Gifts &amp; Toys</span></span></h1>
-          <p class="hero-desc reveal" style="--d:.16s">Fancy ornaments, bridal jewellery on rent, gold covering, genuine cosmetics, lovely gifts and toys — all under one roof at Peak Vista Tower, Kothakurssi. Shop here and order on WhatsApp in one tap.</p>
+          <p class="hero-desc reveal" style="--d:.16s">Fancy ornaments, bridal jewellery on rent, gold covering, genuine cosmetics, lovely gifts and toys — all under one roof at Peak Vista Tower, Kothakurssi. Step in and find everything you need.</p>
           <div class="hero-cta reveal" style="--d:.24s">
             <a href="#categories" class="btn btn-gold"><svg class="ic"><use href="#i-bag"/></svg>Our Collections</a>
             <a href="#rental" class="btn btn-outline"><svg class="ic"><use href="#i-crown"/></svg>Bridal Rental</a>
           </div>
           <div class="hero-stats reveal" style="--d:.32s">
-            <div><span class="stat-num" data-count="5">0</span><span class="stat-label">Collections</span></div>
-            <div><span class="stat-num"><span data-count="100">0</span>%</span><span class="stat-label">Genuine Cosmetics</span></div>
-            <div><span class="stat-num"><span data-count="7">0</span>/7</span><span class="stat-label">Days Open</span></div>
+            <div><svg class="ic stat-ic"><use href="#i-gem"/></svg><p><span class="stat-num" data-roll="5">5</span><span class="stat-label">Collections</span></p></div>
+            <div><svg class="ic stat-ic"><use href="#i-shield"/></svg><p><span class="stat-num" data-roll="100%">100%</span><span class="stat-label">Genuine Cosmetics</span></p></div>
+            <div><svg class="ic stat-ic"><use href="#i-cal"/></svg><p><span class="stat-num" data-roll="7/7">7/7</span><span class="stat-label">Days Open</span></p></div>
           </div>
         </div>
         <div class="hero-show reveal" style="--d:.2s" id="heroShow" aria-hidden="true">
@@ -113,37 +109,35 @@
             <img class="aslide" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Gifts &amp; Wrapping" />
             <img class="aslide" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Toys for Kids" />
             <div class="arch-shade"></div>
-            <div class="arch-cap"><small>Now in store</small><strong id="archCap">Bridal Jewellery</strong></div>
+            <div class="arch-cap"><strong id="archCap">Bridal Jewellery</strong></div>
             <div class="arch-dots" id="archDots"></div>
           </div>
-          <svg class="arch-line" viewBox="0 0 400 540" preserveAspectRatio="none"><path pathLength="1" d="M4 536 V200 A196 196 0 0 1 396 200 V536 Z"/></svg>
-          <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
         </div>
       </div>
-      <a href="#opening" class="scroll-cue" aria-label="Scroll down"><span></span></a>
     </section>
 
     <!-- Grand opening ceremony -->
     <section class="opening" id="opening">
-      <div class="op-beams" aria-hidden="true"><span></span><span></span></div>
-      <div class="op-petals" id="opPetals" aria-hidden="true"></div>
+      <div class="wave wave-top" data-wave="top" aria-hidden="true"></div>
+      <div class="wave" data-wave="opening" aria-hidden="true"></div>
       <div class="container op-wrap">
         <div class="op-slider reveal" id="opSlider" hidden aria-roledescription="carousel" aria-label="Raaj Fancy grand opening photos">
           <div class="ops-head">
-            <span class="eyebrow">Grand Opening · 14 December 2026</span>
-            <h2 class="ops-title">Inauguration Moments</h2>
+            <span class="eyebrow">Grand Opening <i>•</i> <b>14 December 2026</b></span>
+            <h2 class="ops-title shine-text">Inauguration Moments</h2>
+            <svg class="flourish" viewBox="0 0 400 28" aria-hidden="true"><path d="M8 14H148M392 14H252" /><path d="M150 14c10-9 22-9 30 0s18 9 20-2c2 11 12 11 20 2s20-9 30 0c-10 9-22 9-30 0s-18-9-20 2c-2-11-12-11-20-2s-20 9-30 0Z"/><path class="f" d="m200 3 4 5-4 5-4-5Z"/></svg>
           </div>
-          <div class="ops-stage" id="opsStage" tabindex="0">
+          <div class="ops-frame"><div class="ops-stage" id="opsStage" tabindex="0">
             <span class="ops-corner tl"></span><span class="ops-corner tr"></span><span class="ops-corner bl"></span><span class="ops-corner br"></span>
             <div class="ops-track" id="opsTrack"></div>
-            <button class="ops-nav prev" id="opsPrev" aria-label="Previous photo">&#8249;</button>
-            <button class="ops-nav next" id="opsNext" aria-label="Next photo">&#8250;</button>
+            <button class="ops-nav prev" id="opsPrev" aria-label="Previous photo"><svg class="ic"><use href="#i-prev"/></svg></button>
+            <button class="ops-nav next" id="opsNext" aria-label="Next photo"><svg class="ic"><use href="#i-next"/></svg></button>
             <button class="ops-sound" id="opsSound" hidden aria-label="Turn sound on" aria-pressed="false">
               <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
               <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
             </button>
             <p class="ops-cap" id="opsCap" aria-live="polite"></p>
-          </div>
+          </div></div>
           <div class="ops-dots" id="opsDots" role="tablist" aria-label="Choose a photo"></div>
         </div>
         <div class="invite-card reveal">
@@ -190,6 +184,7 @@
 
     <!-- Categories -->
     <section class="section" id="categories">
+      <div class="wave" data-wave="cats" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Shop by Category</span>
@@ -241,13 +236,13 @@
         </div>
         <div class="rental-text">
           <span class="eyebrow reveal">Rental Jewellery</span>
-          <h2 class="section-title left reveal">Look Like a Queen,<br /><span class="gold-text">Rent for the Day</span></h2>
+          <h2 class="section-title left reveal">Look Like a Queen,<br /><span class="shine-text">Rent for the Day</span></h2>
           <p class="muted reveal">Wedding, engagement, reception or a family function — wear grand bridal jewellery without the cost of buying. Choose a set, book your date and return it after the function.</p>
           <ol class="steps">
-            <li class="reveal" style="--d:.05s"><span class="step-n">1</span><div><h4>Choose your set</h4><p>See our bridal sets in the shop, or ask us for photos on WhatsApp.</p></div></li>
-            <li class="reveal" style="--d:.12s"><span class="step-n">2</span><div><h4>Book on WhatsApp</h4><p>Send the set and your function date. We confirm availability.</p></div></li>
-            <li class="reveal" style="--d:.19s"><span class="step-n">3</span><div><h4>Try &amp; collect</h4><p>Try it in store and collect before your function.</p></div></li>
-            <li class="reveal" style="--d:.26s"><span class="step-n">4</span><div><h4>Return after the event</h4><p>Bring it back on the agreed day. Simple and stress-free.</p></div></li>
+            <li><span class="step-n"><svg class="ic"><use href="#i-hanger"/></svg></span><div><h4>Choose your set</h4><p>See our bridal sets in the shop, or ask us for photos on WhatsApp.</p></div></li>
+            <li><span class="step-n"><svg class="ic"><use href="#i-cal"/></svg></span><div><h4>Book on WhatsApp</h4><p>Send the set and your function date. We confirm availability.</p></div></li>
+            <li><span class="step-n"><svg class="ic"><use href="#i-gem"/></svg></span><div><h4>Try &amp; collect</h4><p>Try it in store and collect before your function.</p></div></li>
+            <li><span class="step-n"><svg class="ic"><use href="#i-return"/></svg></span><div><h4>Return after the event</h4><p>Bring it back on the agreed day. Simple and stress-free.</p></div></li>
           </ol>
           <div class="hero-cta left reveal">
             <a class="btn btn-gold" id="rentalWa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Book a Rental on WhatsApp</a>
@@ -258,9 +253,15 @@
 
     <!-- Instagram gallery -->
     <section class="insta" id="gallery">
+      <div class="wave" data-wave="reels" aria-hidden="true"></div>
       <div class="container">
-        <div class="reel-stage" id="reels" aria-label="Latest reels from @raaj.fancy"></div>
-        <p class="reels-note">Tap any reel to open <b class="gold-text">@raaj.fancy</b> on Instagram</p>
+        <div class="reel-wrap" role="group" aria-label="Latest reels from @raaj.fancy">
+          <button class="round-nav" id="reelPrev" aria-label="Previous reel"><svg class="ic"><use href="#i-prev"/></svg></button>
+          <div class="reel-stage" id="reels"></div>
+          <button class="round-nav" id="reelNext" aria-label="Next reel"><svg class="ic"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="reel-dots" id="reelDots"></div>
+        <p class="reels-note">See more of our latest <a data-social="instagramUrl" target="_blank" rel="noopener">collections</a> on Instagram</p>
       </div>
     </section>
 
@@ -276,7 +277,7 @@
         <div class="shop-grid">
           <div class="shop-media reveal">
             <img class="store-photo" src="assets/store.jpg" alt="Inside Raaj Fancy, Kothakurssi: bridal and fancy jewellery, cosmetics, perfumes, gifts and toys" loading="lazy" />
-            <iframe title="Raaj Fancy on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="mapFrame"></iframe>
+            <div class="map-box"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><iframe title="Raaj Fancy on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="mapFrame"></iframe></div>
           </div>
           <div class="shop-card reveal" id="contact" style="--d:.1s">
             <div class="shop-card-head">
@@ -309,7 +310,7 @@
           <span class="brand-logo-wrap"><img src="assets/logo.png" alt="" class="brand-logo" width="48" height="48" /></span>
           <span class="brand-text"><span class="brand-title" data-store="storeName"></span><span class="brand-tagline" data-store="tagline"></span></span>
         </a>
-        <p class="muted">Fancy ornaments, rental jewellery, gold covering, cosmetics, gifts and toys. <em class="gold-script">Style Your Life…</em></p>
+        <p class="muted">Fancy ornaments, rental jewellery, gold covering, cosmetics, gifts and toys. <br />Visit us at Kothakurssi.</p>
         <div class="socials">
           <a data-wa-link href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
           <a data-social="instagramUrl" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a>
@@ -335,7 +336,7 @@
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> <span data-store="storeName"></span>. All rights reserved.</span>
-      <span>Kothakurssi · Panamanna · Kerala</span>
+      <span>A Premium Fancy &amp; Cosmetic Store</span>
     </div>
   </footer>
 
@@ -389,7 +390,6 @@
     <button class="icon-btn viewer-x" id="viewerX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     <p class="viewer-tip">Pinch, scroll or double-tap to zoom &middot; drag to move</p>
   </div>
-  <div class="cursor-glow" id="glow" aria-hidden="true"></div>
   <button class="to-top" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
 
   <!-- Product modal -->
@@ -467,11 +467,23 @@
       <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 5v6.5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V5Z"/><path d="m8.5 11.8 2.5 2.5 4.5-4.6"/></symbol>
+      <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M9.6 6.4A2.4 2.4 0 1 1 12 8.8v2.4"/><path d="m12 11.2 9 5.4c1 .6.6 2.4-.7 2.4H3.7c-1.3 0-1.7-1.8-.7-2.4Z"/></symbol>
+      <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-necklace" viewBox="0 0 24 24"><path d="M4 3c0 7 3 12 8 12s8-5 8-12"/><path d="m12 15 2.4 3L12 22l-2.4-4Z"/><path d="M6.3 10.5 4.8 12M8.6 13.6l-1 1.8M17.7 10.5l1.5 1.5M15.4 13.6l1 1.8"/></symbol>
+      <symbol id="i-lipstick" viewBox="0 0 24 24"><path d="M9 11V6l5-3.5V11"/><path d="M7.5 11h8v4h-8zM6 15h11v6.5H6z"/></symbol>
+      <symbol id="i-train" viewBox="0 0 24 24"><path d="M3 17V8h7v9M10 11h6V7h3v4a2 2 0 0 1 2 2v4H3"/><path d="M2 5h9"/><circle cx="7" cy="19" r="2"/><circle cx="16.5" cy="19" r="2"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     </defs>
   </svg>
 
-  <script src="js/data.js?v=20261214-5"></script>
-  <script src="js/app.js?v=20261214-5"></script>
+  <script src="js/data.js?v=20261221-1"></script>
+  <script src="js/app.js?v=20261221-1"></script>
+  <!-- GSAP adds the scroll motion; if the CDN is blocked the page still works and everything stays visible -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
+  <script src="js/redesign.js?v=20261221-1"></script>
 </body>
 </html>
