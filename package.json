@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --port 5195",
     "build": "vite build && vite build --ssr src/server.jsx --outDir .ssr && node scripts/prerender.js",
-    "preview": "vite preview --port 5195"
+    "preview": "vite preview --port 5195",
+    "publish-site": "scripts/publish.sh"
   },
   "dependencies": {
     "gsap": "^3.15.1",

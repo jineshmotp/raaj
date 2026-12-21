@@ -19,6 +19,13 @@ npm run build
 ```
 The finished site is in `dist/`. `npm run preview` shows it at http://localhost:5195
 
+## Publish
+`main` holds only the built site, and GitHub Pages shows it on raajfancy.com. Work on the `react` branch, commit, then:
+```bash
+npm run publish-site -- --push
+```
+Without `--push` it only shows what would change.
+
 ## Files
 - `index.html`: title, description, link preview and shop details for Google
 - `src/data/shop.js`: phone, address, hours, news line, reels, inauguration photos
