@@ -12,7 +12,7 @@
     ? `Hello Raaj Fancy, I would like to book "${p.name}" on rent. My function date is: `
     : `Hello Raaj Fancy, is "${p.name}" available in the shop?`);
   const ic = (n) => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-  const waBtn = (p, label, c = 'ruby') => `<a class="btn sm ${c}" href="${wa(ask(p))}" target="_blank" rel="noopener">${ic('wa')}${label}</a>`;
+  const waBtn = (p, label, c = 'main') => `<a class="btn sm ${c}" href="${wa(ask(p))}" target="_blank" rel="noopener">${ic('wa')}${label}</a>`;
 
   // ---------- links ----------
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.geo)}`;
@@ -217,7 +217,7 @@
     pieces.forEach((b) => { b.classList.toggle('on', on && b.dataset.id === id); b.setAttribute('aria-pressed', on && b.dataset.id === id); });
     const p = P[id];
     tag.innerHTML = on ? `<div><h3>${p.name}</h3><p>${p.description}${p.rent ? ' To buy or on rent.' : ''}</p></div><p class="acts">${waBtn(p, p.category === 'rental jewellery' ? 'Book on WhatsApp' : 'Ask on WhatsApp')}<a class="btn sm ghost" href="${tel}">${ic('phone')}Call</a></p>`
-      : `<div><h3>Tap a piece to ask about it</h3><p>Looking for something else? Send us a photo and we will check the shelves.</p></div><p class="acts"><a class="btn sm ruby" href="${wa('Hello Raaj Fancy, I am looking for something like this: ')}" target="_blank" rel="noopener">${ic('wa')}Send a photo</a></p>`;
+      : `<div><h3>Tap a piece to ask about it</h3><p>Looking for something else? Send us a photo and we will check the shelves.</p></div><p class="acts"><a class="btn sm main" href="${wa('Hello Raaj Fancy, I am looking for something like this: ')}" target="_blank" rel="noopener">${ic('wa')}Send a photo</a></p>`;
   };
   function filter(v) {
     $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); pick(''); rail.scrollLeft = 0;
