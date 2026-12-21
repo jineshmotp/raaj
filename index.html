@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://images.unsplash.com" />
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@700&family=Rozha+One&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/ui/store-2x.webp" />
-  <link rel="stylesheet" href="css/ui.css?v=3" />
+  <link rel="stylesheet" href="css/ui.css?v=4" />
   <script>/* silk colour from the first paint, until the curtain is ready (4 s at most) */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) { document.documentElement.classList.add('veil'); setTimeout(function () { document.documentElement.classList.remove('veil'); }, 4000); }</script>
 </head>
@@ -87,11 +87,11 @@
     </section>
 
     <section class="moments wrap" id="moments">
-      <div class="head"><h2>We opened our doors. <span>14 December 2026.</span></h2><p>The inauguration at Peak Vista Tower.</p></div>
+      <div class="head"><h2>We opened our doors. <span>14 December 2026.</span></h2><p>The inauguration at Peak Vista Tower. Tap a photo to see it large.</p></div>
       <div class="film">
-        <img src="assets/opening/01.jpg" alt="The Raaj Fancy shop front at Peak Vista Tower" loading="lazy" /><img src="assets/opening/02.jpg" alt="The first sale at the counter" loading="lazy" />
-        <div class="film-main"><video id="film" src="assets/opening/06.mp4?v=2" poster="assets/opening/06.jpg" muted loop playsinline preload="none"></video><button class="btn pearl sm" id="sound" aria-pressed="false">Turn sound on</button></div>
-        <img src="assets/opening/03.jpg" alt="Handing over the first purchase" loading="lazy" /><img src="assets/opening/04.jpg?v=2" alt="Family and guests inside the shop" loading="lazy" /><img src="assets/opening/05.jpg" alt="Children at the counter beside the lit lamp" loading="lazy" />
+        <button class="tile" data-full="assets/opening/01.jpg"><img src="assets/opening/01.jpg" alt="The Raaj Fancy shop front at Peak Vista Tower" loading="lazy" /></button><button class="tile" data-full="assets/opening/02.jpg"><img src="assets/opening/02.jpg" alt="The first sale at the counter" loading="lazy" /></button>
+        <div class="film-main"><video id="film" src="assets/opening/06.mp4?v=2" poster="assets/opening/06.jpg" muted loop playsinline preload="none"></video><button class="tile film-open" data-video="assets/opening/06.mp4?v=2" data-full="assets/opening/06.jpg" aria-label="Open the inauguration film" data-cap="The inauguration film"></button><button class="btn pearl sm" id="sound" aria-pressed="false">Turn sound on</button></div>
+        <button class="tile" data-full="assets/opening/03.jpg"><img src="assets/opening/03.jpg" alt="Handing over the first purchase" loading="lazy" /></button><button class="tile" data-full="assets/opening/04.jpg?v=2"><img src="assets/opening/04.jpg?v=2" alt="Family and guests inside the shop" loading="lazy" /></button><button class="tile" data-full="assets/opening/05.jpg"><img src="assets/opening/05.jpg" alt="Children at the counter beside the lit lamp" loading="lazy" /></button>
       </div>
     </section>
 
@@ -103,7 +103,7 @@
     <section class="visit" id="visit">
       <div class="visit-grid">
         <figure class="front">
-          <span class="frame"><span class="pane"><img src="assets/opening/06.jpg" alt="Raaj Fancy on the ground floor of Peak Vista Tower, under the lit gold sign" width="720" height="1280" loading="lazy" /></span></span>
+          <span class="frame"><span class="pane"><img src="assets/opening/01.jpg" alt="Raaj Fancy on the ground floor of Peak Vista Tower, seen from the road" width="1600" height="1200" loading="lazy" /></span></span>
           <figcaption>Look for the gold sign, near the bus stop.</figcaption>
         </figure>
         <div class="visit-main">
@@ -120,12 +120,20 @@
     </section>
   </main>
 
+  <dialog class="gal" id="gal" aria-label="Inauguration photos">
+    <div class="gal-stage" id="galStage"></div>
+    <button class="round gal-x" id="galX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <button class="round gal-p" data-gal="-1" aria-label="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+    <button class="round gal-n" data-gal="1" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+    <div class="gal-foot"><p id="galCap" aria-live="polite"></p><div class="gal-thumbs" id="galThumbs"></div></div>
+  </dialog>
+
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
   <div class="bar"><a data-tel><svg class="ic"><use href="#i-phone"/></svg>Call</a><a class="hot" data-wa=""><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a><a data-map target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a></div>
 
   <script src="js/data.js?v=ui"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
-  <script src="js/ui.js?v=2"></script>
+  <script src="js/ui.js?v=3"></script>
 </body>
 </html>

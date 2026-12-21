@@ -233,6 +233,31 @@
   if (reduce) film.controls = true;
   else if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .3 }); vids.forEach((v) => io.observe(v)); }
 
+  // ---------- inauguration gallery: any photo or the film opens full screen ----------
+  const gal = $('#gal'), stage = $('#galStage'), tiles = $$('.tile'); let g = 0, wasOn = false;
+  const cap = (t) => t.dataset.cap || $('img', t).alt;
+  $('#galThumbs').innerHTML = tiles.map((t, i) => `<button data-i="${i}" aria-label="${cap(t)}" style="background-image:url('${t.dataset.full}')"></button>`).join('');
+  const show = (i, dir) => {
+    g = (i + tiles.length) % tiles.length; const t = tiles[g];
+    stage.innerHTML = t.dataset.video ? `<video src="${t.dataset.video}" poster="${t.dataset.full}" controls playsinline loop></video>` : `<img src="${t.dataset.full}" alt="${cap(t)}" draggable="false">`;
+    const el = stage.firstChild; $('#galCap').textContent = cap(t);
+    if (t.dataset.video) el.play().catch(() => {}); // the visitor tapped, so it may start with sound
+    $$('#galThumbs button').forEach((b, j) => { b.setAttribute('aria-current', j === g); if (j === g) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+    if (!reduce && el.animate) {
+      const r = t.getBoundingClientRect(), from = dir ? `translateX(${dir * 70}px)` : `translate(${r.left + r.width / 2 - innerWidth / 2}px, ${r.top + r.height / 2 - innerHeight / 2}px) scale(.35)`;
+      el.animate([{ transform: from, opacity: dir ? 0 : .3 }, { transform: 'none', opacity: 1 }], { duration: dir ? 320 : 460, easing: 'cubic-bezier(.22,.8,.2,1)' });
+    }
+  };
+  tiles.forEach((t, i) => { t.onclick = () => { wasOn = !film.paused; film.pause(); document.documentElement.classList.add('lock'); gal.showModal(); show(i); $('#galX').focus({ preventScroll: true }); }; });
+  gal.addEventListener('close', () => { if (gal.open) return; /* opened again before this event arrived */ stage.innerHTML = ''; document.documentElement.classList.remove('lock'); if (wasOn) film.play().catch(() => {}); tiles[g].focus({ preventScroll: true }); });
+  $('#galX').onclick = () => gal.close();
+  $$('[data-gal]').forEach((b) => { b.onclick = () => show(g + +b.dataset.gal, +b.dataset.gal); });
+  $('#galThumbs').onclick = (e) => { const b = e.target.closest('button'); if (b && +b.dataset.i !== g) show(+b.dataset.i, +b.dataset.i > g ? 1 : -1); };
+  gal.addEventListener('keydown', (e) => { if (e.target.tagName !== 'VIDEO' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const d = e.key === 'ArrowRight' ? 1 : -1; show(g + d, d); } });
+  const isImg = () => stage.firstChild && stage.firstChild.tagName === 'IMG';
+  drag(stage, { start: () => {}, move: (d) => { if (isImg()) stage.firstChild.style.transform = `translateX(${d}px)`; }, end: (d) => { if (!isImg()) return; if (Math.abs(d) > 50) show(g - Math.sign(d), -Math.sign(d)); else stage.firstChild.style.transform = ''; } });
+  stage.addEventListener('click', (e) => { if (e.target === stage) gal.close(); });
+
   // ---------- the two scroll moments: arches rise, posters fan out ----------
   if (gsap && ST) {
     gsap.registerPlugin(ST);
