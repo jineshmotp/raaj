@@ -2,506 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Raaj Fancy | Fancy Ornaments, Rental Jewellery, Cosmetics, Gifts & Toys — Kothakurssi</title>
-  <meta name="description" content="Raaj Fancy, Peak Vista Tower, Kothakurssi: fancy ornaments, bridal rental jewellery, gold covering, cosmetics, gifts and toys. Order on WhatsApp 88481 10535." />
-  <meta name="theme-color" content="#021b1f" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Raaj Fancy — Style Your Life" />
-  <meta property="og:description" content="Fancy ornaments, bridal rental jewellery, gold covering, cosmetics, gifts & toys in Kothakurssi. Order on WhatsApp." />
-  <meta property="og:image" content="assets/og.jpg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Raaj Fancy | Fancy ornaments, bridal sets on rent, cosmetics, gifts and toys in Kothakurssi</title>
+  <meta name="description" content="Raaj Fancy, Peak Vista Tower, Kothakurssi: fancy ornaments, bridal jewellery on rent, cosmetics, gifts and toys. Ask on WhatsApp or call 88481 10535." />
+  <meta name="robots" content="noindex" /><!-- local preview only: remove if this design goes live -->
+  <meta name="theme-color" content="#00302f" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261221-4" />
-  <link rel="stylesheet" href="css/redesign.css?v=20261221-4" />
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"JewelryStore","name":"Raaj Fancy","image":"assets/og.jpg",
-   "telephone":"+91 88481 10535","email":"raajfancy22@gmail.com",
-   "address":{"@type":"PostalAddress","streetAddress":"Peak Vista Tower, Near Bus Stop","addressLocality":"Kothakurssi, Panamanna","addressRegion":"Kerala","postalCode":"679501","addressCountry":"IN"},
-   "openingHours":["Mo-Sa 09:00-21:00","Su 10:00-19:00"],"sameAs":["https://www.instagram.com/raaj.fancy/","https://www.facebook.com/profile.php?id=61592427685760"]}
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Khand:wght@700&family=Rozha+One&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/ui/store-2x.webp" />
+  <link rel="stylesheet" href="css/ui.css?v=1" />
+  <script>/* silk colour from the first paint, until the curtain is ready (4 s at most) */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) { document.documentElement.classList.add('veil'); setTimeout(function () { document.documentElement.classList.remove('veil'); }, 4000); }</script>
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .29 .05 .27 .1 .26C.08 .2 .13 .155 .22 .15C.22 .1 .3 .07 .38 .08C.42 .05 .47 .04 .5 0C.53 .04 .58 .05 .62 .08C.7 .07 .78 .1 .78 .15C.87 .155 .92 .2 .9 .26C.95 .27 1 .29 1 .36V1Z"/></clipPath>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c.3 2 2.5 4.2 5 5l1.2-1.2 1.8.9-.4 1.8c-3.5.3-8.4-4.6-8.1-8.1l1.8-.4.9 1.8z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  </defs></svg>
 
-  <!-- Page loader: logo shine -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-logo"><img src="assets/logo.png" alt="" width="170" height="170" /></div>
-  </div>
+  <a class="skip" href="#moods">Skip to the collections</a>
 
-  <!-- Announcement marquee -->
-  <div class="announce" aria-label="Announcements">
-    <div class="announce-track">
-      <span>✦ Now Open · All 7 Days</span>
-      <span>✦ Bridal Jewellery on Rent</span>
-      <span>✦ Gold Covering Ornaments</span>
-      <span>✦ 100% Genuine Cosmetics</span>
-      <span>✦ Order on WhatsApp · 88481 10535</span>
-      <span>✦ Peak Vista Tower, Near Bus Stop, Kothakurssi</span>
-      <span aria-hidden="true">✦ Now Open · All 7 Days</span>
-      <span aria-hidden="true">✦ Bridal Jewellery on Rent</span>
-      <span aria-hidden="true">✦ Gold Covering Ornaments</span>
-      <span aria-hidden="true">✦ 100% Genuine Cosmetics</span>
-      <span aria-hidden="true">✦ Order on WhatsApp · 88481 10535</span>
-      <span aria-hidden="true">✦ Peak Vista Tower, Near Bus Stop, Kothakurssi</span>
-      <span aria-hidden="true">✦ Now Open · All 7 Days</span>
-      <span aria-hidden="true">✦ Bridal Jewellery on Rent</span>
-      <span aria-hidden="true">✦ Gold Covering Ornaments</span>
-      <span aria-hidden="true">✦ 100% Genuine Cosmetics</span>
-      <span aria-hidden="true">✦ Order on WhatsApp · 88481 10535</span>
-      <span aria-hidden="true">✦ Peak Vista Tower, Near Bus Stop, Kothakurssi</span>
-      <span aria-hidden="true">✦ Now Open · All 7 Days</span>
-      <span aria-hidden="true">✦ Bridal Jewellery on Rent</span>
-      <span aria-hidden="true">✦ Gold Covering Ornaments</span>
-      <span aria-hidden="true">✦ 100% Genuine Cosmetics</span>
-      <span aria-hidden="true">✦ Order on WhatsApp · 88481 10535</span>
-      <span aria-hidden="true">✦ Peak Vista Tower, Near Bus Stop, Kothakurssi</span>
-    </div>
-  </div>
-
-  <!-- Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#hero" class="brand">
-        <span class="brand-logo-wrap"><img src="assets/logo.png" alt="Raaj Fancy logo" class="brand-logo" width="48" height="48" /></span>
-        <span class="brand-text">
-          <span class="brand-title" data-store="storeName"></span>
-          <span class="brand-tagline" data-store="tagline"></span>
-        </span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="#hero">Home</a>
-        <a href="#categories">Collections</a>
-        <a href="#rental">Rental</a>
-        <a href="#opening" class="nav-opening">Inauguration</a>
-        <a href="#gallery">Reels</a>
-        <a href="#shop-info">Visit Us</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-btn cart-btn" id="cartBtn" hidden aria-label="Shopping bag">
-          <svg class="ic"><use href="#i-bag"/></svg>
-          <span class="cart-count" id="cartCount" hidden>0</span>
-        </button>
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg class="ic"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
+  <header class="nav" id="nav">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="38" height="38" />Raaj Fancy</a>
+    <nav id="menu" aria-label="Main">
+      <a href="#moods">Collections</a><a href="#look">Try the look</a><a href="#pick">Pick a set</a><a href="#display">On display</a><a href="#moments">Inauguration</a><a href="#reels">Reels</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="btn ruby sm" data-wa=""><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+    <button class="round menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero" id="hero">
-      <div class="wave wave-top" data-wave="top" aria-hidden="true"></div>
-      <div class="wave" data-wave="hero" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="pill reveal"><svg class="ic sm"><use href="#i-spark"/></svg><span data-store="slogan"></span></div>
-          <h1 class="hero-title reveal" style="--d:.08s">Your One Stop Destination for <span class="rotator" id="rotator" aria-label="Beauty and Style"><span class="rw on">Beauty &amp; Style</span><span class="rw">Fancy Jewellery</span><span class="rw">Bridal Rentals</span><span class="rw">Cosmetics</span><span class="rw">Gifts &amp; Toys</span></span></h1>
-          <p class="hero-desc reveal" style="--d:.16s">Fancy ornaments, bridal jewellery on rent, gold covering, genuine cosmetics, lovely gifts and toys — all under one roof at Peak Vista Tower, Kothakurssi. Step in and find everything you need.</p>
-          <div class="hero-cta reveal" style="--d:.24s">
-            <a href="#categories" class="btn btn-gold"><svg class="ic"><use href="#i-bag"/></svg>Our Collections</a>
-            <a href="#rental" class="btn btn-outline"><svg class="ic"><use href="#i-crown"/></svg>Bridal Rental</a>
-          </div>
-          <div class="hero-stats reveal" style="--d:.32s">
-            <div><svg class="ic stat-ic"><use href="#i-gem"/></svg><p><span class="stat-num" data-roll="5">5</span><span class="stat-label">Collections</span></p></div>
-            <div><svg class="ic stat-ic"><use href="#i-shield"/></svg><p><span class="stat-num" data-roll="100%">100%</span><span class="stat-label">Genuine Cosmetics</span></p></div>
-            <div><svg class="ic stat-ic"><use href="#i-cal"/></svg><p><span class="stat-num" data-roll="7/7">7/7</span><span class="stat-label">Days Open</span></p></div>
-          </div>
+    <section class="hero" id="top" aria-label="Inside the shop">
+      <div class="stage">
+        <img class="shot" id="shot" src="assets/ui/store-2x.webp" width="2400" height="1800" alt="Inside Raaj Fancy: necklace sets, cosmetics, gifts and soft toys on lit shelves" fetchpriority="high" />
+        <div class="shade"></div>
+        <div class="lines">
+          <div class="line on"><h1>Style your life at Raaj Fancy.</h1><p>Fancy ornaments, bridal sets on rent, cosmetics, gifts and toys, all in one shop at Kothakurssi.</p>
+            <p class="acts"><a class="btn ruby" href="#look">Try the look</a><a class="btn pearl" href="#display">See what is on display</a></p></div>
+          <div class="line"><h2>Bridal gold for the day you need it.</h2><p>Choose a set, wear it for the function, bring it back.</p></div>
+          <div class="line"><h2>Shades, scents and everyday sparkle.</h2><p>Genuine cosmetics, a few steps from the counter.</p></div>
+          <div class="line"><h2>And a little joy to carry home.</h2><p>Teddies, showpieces and gift boxes for every birthday.</p></div>
         </div>
-        <div class="hero-show reveal" style="--d:.2s" id="heroShow" aria-hidden="true">
-          <div class="show-glow"></div>
-          <div class="arch">
-            <img class="aslide on store-slide" src="assets/store.jpg" alt="" data-cap="Our Store" />
-            <img class="aslide" src="https://images.unsplash.com/photo-1762686130435-897de4b26aac?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Bridal Jewellery" />
-            <img class="aslide" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Fancy Ornaments" />
-            <img class="aslide" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Genuine Cosmetics" />
-            <img class="aslide" src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Gifts &amp; Wrapping" />
-            <img class="aslide" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=900&auto=format&fit=crop&q=80" alt="" data-cap="Toys for Kids" />
-            <div class="arch-shade"></div>
-            <div class="arch-cap"><strong id="archCap">Bridal Jewellery</strong></div>
-            <div class="arch-dots" id="archDots"></div>
-          </div>
-        </div>
+        <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
-    <!-- Categories -->
-    <section class="section" id="categories">
-      <div class="wave" data-wave="cats" aria-hidden="true"></div>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Shop by Category</span>
-          <h2 class="section-title">Everything You Love, In One Place</h2>
-        </div>
-        <div class="cat-grid" id="catGrid"></div>
+    <section class="moods wrap" id="moods">
+      <div class="head"><h2>Six moods. <span>One little shop.</span></h2><p>Tap an arch to see those pieces on the display.</p></div>
+      <div class="arches" id="arches"></div>
+    </section>
+
+    <section class="look" id="look">
+      <div class="wrap head"><h2>Try the look. <span>Rent it for the day.</span></h2><p>Tap a bride or a set to change the jewellery.</p></div>
+      <div class="look-grid wrap">
+        <div class="figures" id="figures" aria-hidden="true"></div>
+        <div class="sets" id="sets"></div>
       </div>
     </section>
 
-    <!-- Catalog -->
-    <section class="section catalog" id="catalog" hidden>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Our Collections</span>
-          <h2 class="section-title">Explore Our Store</h2>
-          <p class="section-sub">Add what you love to your bag and send the order to us on WhatsApp — we confirm availability and delivery there.</p>
-        </div>
-        <div class="catalog-tools reveal">
-          <div class="filters" id="filters" role="tablist" aria-label="Categories"></div>
-          <div class="tools-right">
-            <label class="search">
-              <svg class="ic"><use href="#i-search"/></svg>
-              <input type="search" id="search" placeholder="Search jhumka, teddy, lipstick…" aria-label="Search products" />
-            </label>
-            <label class="sort">
-              <span class="sr-only">Sort</span>
-              <select id="sort" aria-label="Sort products">
-                <option value="popular">Most popular</option>
-                <option value="new">New arrivals</option>
-                <option value="low">Price: low to high</option>
-                <option value="high">Price: high to low</option>
-              </select>
-            </label>
-          </div>
-        </div>
-        <div class="grid" id="grid"></div>
-        <p class="empty" id="empty" hidden>No products match your search. <a href="#" data-wa-link>Ask us on WhatsApp</a> — we may have it in store!</p>
+    <section class="pick" id="pick">
+      <div class="wrap head"><h2>Pick a set. <span>Ask us on WhatsApp.</span></h2><div class="arrows"><button class="round" data-pick="-1" aria-label="Previous poster"><svg class="ic"><use href="#i-prev"/></svg></button><button class="round" data-pick="1" aria-label="Next poster"><svg class="ic"><use href="#i-next"/></svg></button></div></div>
+      <div class="fan" id="fan" role="group" aria-label="Posters"></div>
+    </section>
+
+    <section class="display" id="display">
+      <div class="wrap head"><h2>On the display. <span>Slide the rail.</span></h2><div class="arrows"><button class="round" data-rail="-1" aria-label="Slide back"><svg class="ic"><use href="#i-prev"/></svg></button><button class="round" data-rail="1" aria-label="Slide forward"><svg class="ic"><use href="#i-next"/></svg></button></div></div>
+      <div class="wrap chips" id="chips" role="group" aria-label="Show"></div>
+      <div class="rail-box"><div class="rail" id="rail" tabindex="0" aria-label="Pieces on the rail"></div></div>
+      <div class="wrap"><div class="tag" id="tag" aria-live="polite"></div></div>
+    </section>
+
+    <section class="moments wrap" id="moments">
+      <div class="head"><h2>We opened our doors. <span>14 December 2026.</span></h2><p>The inauguration at Peak Vista Tower.</p></div>
+      <div class="film">
+        <img src="assets/opening/01.jpg" alt="The Raaj Fancy shop front at Peak Vista Tower" loading="lazy" /><img src="assets/opening/02.jpg" alt="The first sale at the counter" loading="lazy" />
+        <div class="film-main"><video id="film" src="assets/opening/06.mp4?v=2" poster="assets/opening/06.jpg" muted loop playsinline preload="none"></video><button class="btn pearl sm" id="sound" aria-pressed="false">Turn sound on</button></div>
+        <img src="assets/opening/03.jpg" alt="Handing over the first purchase" loading="lazy" /><img src="assets/opening/04.jpg?v=2" alt="Family and guests inside the shop" loading="lazy" /><img src="assets/opening/05.jpg" alt="Children at the counter beside the lit lamp" loading="lazy" />
       </div>
     </section>
 
-    <!-- Bridal rental -->
-    <section class="section rental" id="rental">
-      <div class="container rental-grid">
-        <div class="rental-collage reveal">
-          <img class="c1" src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?w=700&auto=format&fit=crop&q=80" alt="Bride wearing traditional gold jewellery" loading="lazy" />
-          <img class="c2" src="https://images.unsplash.com/photo-1748332505463-b2fd1ce28e07?w=500&auto=format&fit=crop&q=80" alt="Bridal necklace set on a display stand" loading="lazy" />
-          <img class="c3" src="https://images.unsplash.com/photo-1742627032795-1dfb552448ce?w=500&auto=format&fit=crop&q=80" alt="Necklace and earrings set" loading="lazy" />
-          <div class="rental-tag"><svg class="ic"><use href="#i-crown"/></svg>Bridal Collection</div>
-        </div>
-        <div class="rental-text">
-          <span class="eyebrow reveal">Rental Jewellery</span>
-          <h2 class="section-title left reveal">Look Like a Queen,<br /><span class="shine-text">Rent for the Day</span></h2>
-          <p class="muted reveal">Wedding, engagement, reception or a family function — wear grand bridal jewellery without the cost of buying. Choose a set, book your date and return it after the function.</p>
-          <ol class="steps">
-            <li><span class="step-n"><svg class="ic"><use href="#i-hanger"/></svg></span><div><h4>Choose your set</h4><p>See our bridal sets in the shop, or ask us for photos on WhatsApp.</p></div></li>
-            <li><span class="step-n"><svg class="ic"><use href="#i-cal"/></svg></span><div><h4>Book on WhatsApp</h4><p>Send the set and your function date. We confirm availability.</p></div></li>
-            <li><span class="step-n"><svg class="ic"><use href="#i-gem"/></svg></span><div><h4>Try &amp; collect</h4><p>Try it in store and collect before your function.</p></div></li>
-            <li><span class="step-n"><svg class="ic"><use href="#i-return"/></svg></span><div><h4>Return after the event</h4><p>Bring it back on the agreed day. Simple and stress-free.</p></div></li>
-          </ol>
-          <div class="hero-cta left reveal">
-            <a class="btn btn-gold" id="rentalWa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Book a Rental on WhatsApp</a>
-          </div>
-        </div>
-      </div>
+    <section class="reels" id="reels">
+      <div class="wrap head"><h2>Gold, in motion. <span>On Instagram.</span></h2><p>Follow <a data-insta target="_blank" rel="noopener">@raaj.fancy</a> for new pieces.</p></div>
+      <div class="curve" id="curve"></div>
     </section>
 
-    <!-- Grand opening ceremony -->
-    <section class="opening" id="opening">
-      <div class="wave wave-top" data-wave="mid" aria-hidden="true"></div>
-      <div class="wave" data-wave="opening" aria-hidden="true"></div>
-      <div class="container op-wrap">
-        <div class="op-slider reveal" id="opSlider" hidden aria-roledescription="carousel" aria-label="Raaj Fancy grand opening photos">
-          <div class="ops-head">
-            <span class="eyebrow">Grand Opening <i>•</i> <b>14 December 2026</b></span>
-            <h2 class="ops-title shine-text">Inauguration Moments</h2>
-            <svg class="flourish" viewBox="0 0 400 28" aria-hidden="true"><path d="M8 14H148M392 14H252" /><path d="M150 14c10-9 22-9 30 0s18 9 20-2c2 11 12 11 20 2s20-9 30 0c-10 9-22 9-30 0s-18-9-20 2c-2-11-12-11-20-2s-20 9-30 0Z"/><path class="f" d="m200 3 4 5-4 5-4-5Z"/></svg>
-          </div>
-          <div class="ops-frame"><div class="ops-stage" id="opsStage" tabindex="0">
-            <span class="ops-corner tl"></span><span class="ops-corner tr"></span><span class="ops-corner bl"></span><span class="ops-corner br"></span>
-            <div class="ops-track" id="opsTrack"></div>
-            <button class="ops-nav prev" id="opsPrev" aria-label="Previous photo"><svg class="ic"><use href="#i-prev"/></svg></button>
-            <button class="ops-nav next" id="opsNext" aria-label="Next photo"><svg class="ic"><use href="#i-next"/></svg></button>
-            <button class="ops-sound" id="opsSound" hidden aria-label="Turn sound on" aria-pressed="false">
-              <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-              <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-            </button>
-            <p class="ops-cap" id="opsCap" aria-live="polite"></p>
-          </div></div>
-          <div class="ops-dots" id="opsDots" role="tablist" aria-label="Choose a photo"></div>
-        </div>
-        <div class="invite-card reveal">
-          <span class="inv-corner tl"></span><span class="inv-corner tr"></span><span class="inv-corner bl"></span><span class="inv-corner br"></span>
-          <div class="mandala" id="mandala" aria-hidden="true"></div>
-          <div class="op-grid">
-            <div class="op-main">
-              <p class="op-count-label">Until we welcome you</p>
-              <div class="countdown" id="countdown" aria-live="off">
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdDBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdD">00</span><small>Days</small></div>
-              </div>
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdHBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdH">00</span><small>Hours</small></div>
-              </div>
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdMBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdM">00</span><small>Minutes</small></div>
-              </div>
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdSBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdS">00</span><small>Seconds</small></div>
-              </div>
-              </div>
-              <div class="op-film" id="opFilm" hidden>
-                <video id="opFilmVid" muted playsinline preload="none" poster="assets/brand-film.jpg" aria-label="Raaj Fancy logo film" data-src="assets/brand-film.mp4"></video>
-              </div>
-              <div class="op-opened" id="opened" hidden>
-                <strong class="gold-text">We are open!</strong>
-                <span>Thank you for celebrating with us. Visit us today at Peak Vista Tower.</span>
-              </div>
-              <div class="inv-cta">
-                <a class="btn btn-gold" id="rsvpLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>RSVP on WhatsApp</a>
-                <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
-              </div>
-            </div>
-
-          </div>
-        </div>
+    <section class="visit" id="visit">
+      <div class="visit-top">
+        <h2>Come in and try it on.</h2>
+        <p class="acts"><a class="btn pearl" data-wa=""><svg class="ic"><use href="#i-wa"/></svg>Chat on WhatsApp</a><a class="btn ghost" data-tel><svg class="ic"><use href="#i-phone"/></svg>Call the shop</a></p>
       </div>
-    </section>
-
-    <!-- Instagram gallery -->
-    <section class="insta" id="gallery">
-      <div class="wave" data-wave="reels" aria-hidden="true"></div>
-      <div class="container">
-        <div class="reel-wrap" role="group" aria-label="Latest reels from @raaj.fancy">
-          <button class="round-nav" id="reelPrev" aria-label="Previous reel"><svg class="ic"><use href="#i-prev"/></svg></button>
-          <div class="reel-stage" id="reels"></div>
-          <button class="round-nav" id="reelNext" aria-label="Next reel"><svg class="ic"><use href="#i-next"/></svg></button>
-        </div>
-        <div class="reel-dots" id="reelDots"></div>
-        <p class="reels-note">See more of our latest <a data-social="instagramUrl" target="_blank" rel="noopener">collections</a> on Instagram</p>
+      <div class="visit-grid">
+        <a class="map" data-map target="_blank" rel="noopener" aria-label="Open Raaj Fancy in Google Maps"><iframe id="map" title="Map" loading="lazy" tabindex="-1"></iframe><span class="mpin"><svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51C16 41 3 32 3 19a17 17 0 0 1 34 0c0 13-13 22-17 32Z"/><circle cx="20" cy="19" r="7"/></svg><b>Raaj Fancy</b></span></a>
+        <dl id="facts"></dl>
       </div>
-    </section>
-
-
-
-    <!-- Visit shop -->
-    <section class="section shop" id="shop-info">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Visit Us</span>
-          <h2 class="section-title">Come See Us at Kothakurssi</h2>
-        </div>
-        <div class="shop-grid">
-          <div class="shop-media reveal">
-            <img class="store-photo" src="assets/store.jpg" alt="Inside Raaj Fancy, Kothakurssi: bridal and fancy jewellery, cosmetics, perfumes, gifts and toys" loading="lazy" />
-            <div class="map-box"><iframe title="Raaj Fancy on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="mapFrame" tabindex="-1"></iframe>
-              <!-- Our gold pin sits over Google's own marker, which the dark map filter fades. The map is centred on STORE.geo and cannot be dragged, which keeps the pin right. -->
-              <a class="map-link" data-directions target="_blank" rel="noopener" aria-label="Open Raaj Fancy in Google Maps">
-                <span class="map-pin"><svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51C16 41 3 32 3 19a17 17 0 0 1 34 0c0 13-13 22-17 32Z"/><circle cx="20" cy="19" r="7"/></svg><b>Raaj Fancy</b></span>
-              </a></div>
-          </div>
-          <div class="shop-card reveal" id="contact" style="--d:.1s">
-            <div class="shop-card-head">
-              <h3 data-store="storeName"></h3>
-              <span class="status" id="status"><span class="dot"></span><span id="statusText">Open Now</span></span>
-            </div>
-            <p class="muted">Experience the full collection in person — fancy ornaments, bridal rental sets, cosmetics, gifts and toys, with friendly staff to help you choose.</p>
-            <ul class="info-rows">
-              <li><span class="info-ic"><svg class="ic"><use href="#i-pin"/></svg></span><div><h4>Address</h4><p data-store="address"></p></div></li>
-              <li><span class="info-ic"><svg class="ic"><use href="#i-clock"/></svg></span><div><h4>Opening Hours</h4><p data-store="weekdayHours"></p><p data-store="sundayHours"></p></div></li>
-              <li><span class="info-ic"><svg class="ic"><use href="#i-phone"/></svg></span><div><h4>Phone / WhatsApp</h4><p><a data-tel="primaryPhone"></a> · <a data-tel="secondaryPhone"></a></p></div></li>
-              <li><span class="info-ic"><svg class="ic"><use href="#i-mail"/></svg></span><div><h4>Email</h4><p><a data-mail></a></p></div></li>
-            </ul>
-            <div class="shop-actions">
-              <a class="btn btn-gold" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Get Directions</a>
-              <a class="btn btn-wa" data-wa-link href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <footer><a class="brand" href="#top"><img src="assets/logo.png" alt="" width="38" height="38" loading="lazy" />Raaj Fancy</a><span>© 2026 Raaj Fancy</span><a data-insta target="_blank" rel="noopener">Instagram</a><a data-fb target="_blank" rel="noopener">Facebook</a></footer>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-glow"></div>
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <a href="#hero" class="brand">
-          <span class="brand-logo-wrap"><img src="assets/logo.png" alt="" class="brand-logo" width="48" height="48" /></span>
-          <span class="brand-text"><span class="brand-title" data-store="storeName"></span><span class="brand-tagline" data-store="tagline"></span></span>
-        </a>
-        <p class="muted">Fancy ornaments, rental jewellery, gold covering, cosmetics, gifts and toys. <br />Visit us at Kothakurssi.</p>
-        <div class="socials">
-          <a data-wa-link href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
-          <a data-social="instagramUrl" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a>
-          <a data-social="facebookUrl" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
-          <a data-social="youtubeUrl" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <a href="#hero">Home</a><a href="#categories">Collections</a><a href="#rental">Bridal Rental</a><a href="#opening" class="nav-opening">Inauguration</a><a href="#gallery">Reels</a><a href="#shop-info">Visit Us</a>
-      </div>
-      <div class="footer-col">
-        <h4>Categories</h4>
-        <div id="footerCats"></div>
-      </div>
-      <div class="footer-col">
-        <h4>Get in Touch</h4>
-        <p data-store="address"></p>
-        <p><a data-tel="primaryPhone"></a></p>
-        <p><a data-tel="secondaryPhone"></a></p>
-        <p><a data-mail></a></p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> <span data-store="storeName"></span>. All rights reserved.</span>
-      <span>A Premium Fancy &amp; Cosmetic Store</span>
-    </div>
-  </footer>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+  <div class="bar"><a data-tel><svg class="ic"><use href="#i-phone"/></svg>Call</a><a class="hot" data-wa=""><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a><a data-map target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a></div>
 
-  <a class="wa-float" data-wa-link href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-wa"/></svg><span class="wa-tip">Chat with us</span></a>
-  <!-- Grand opening popup (shown once per visit) -->
-  <div class="promo" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promoTitle">
-    <div class="promo-backdrop" data-promo-close></div>
-    <div class="promo-card">
-      <button class="promo-x" data-promo-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
-      <div class="promo-stage" id="promoStage" aria-hidden="true">
-        <div class="rays"></div>
-        <div class="p-burst" id="pBurst"></div>
-        <img class="p-logo" src="assets/logo-full.png" alt="" />
-        <div class="p-ribbon"><span class="half l"></span><span class="half r"></span><span class="p-bow"></span></div>
-        <div class="p-scissors">✂</div>
-        <div class="p-word">GRAND OPENING</div>
-      </div>
-      <div class="promo-body">
-        <span class="op-badge"><span class="pulse-dot"></span>You're invited</span>
-        <h3 id="promoTitle">Grand Opening Ceremony</h3>
-        <ul class="promo-facts">
-          <li><svg class="ic"><use href="#i-cal"/></svg><span><small>Date</small>Monday, 14 December 2026</span></li>
-          <li><svg class="ic"><use href="#i-clock"/></svg><span><small>Time</small>10:00 AM onwards</span></li>
-          <li><svg class="ic"><use href="#i-pin"/></svg><span><small>Venue</small>Peak Vista Tower, Near Bus Stop, Kothakurssi</span></li>
-        </ul>
-        <div class="promo-cd" id="promoCd">
-          <div><b id="pD">00</b><small>Days</small></div><div><b id="pH">00</b><small>Hrs</small></div>
-          <div><b id="pM">00</b><small>Min</small></div><div><b id="pS">00</b><small>Sec</small></div>
-        </div>
-        <div class="promo-cta">
-          <a class="btn btn-gold" id="promoCal" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Add to Calendar</a>
-          <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
-        </div>
-        <button class="promo-skip" data-promo-close>Explore the website →</button>
-      </div>
-    </div>
-  </div>
-  <nav class="mbar" aria-label="Quick actions">
-    <a data-tel="primaryPhone" class="mbar-tel" href="#"><svg class="ic"><use href="#i-phone"/></svg><span>Call</span></a>
-    <a data-wa-link href="#"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-    <a data-directions href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg><span>Directions</span></a>
-    <a data-social="instagramUrl" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg><span>Instagram</span></a>
-  </nav>
-  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Grand opening poster">
-    <div class="viewer-stage" id="viewerStage"><img id="viewerImg" src="" alt="Raaj Fancy Grand Opening poster — 14 December 2026, 10:00 AM, Peak Vista Tower, Kothakurssi" draggable="false" /></div>
-    <div class="viewer-bar">
-      <button class="icon-btn" id="vzOut" aria-label="Zoom out"><svg class="ic"><use href="#i-minus"/></svg></button>
-      <button class="icon-btn" id="vzReset" aria-label="Fit to screen">Fit</button>
-      <button class="icon-btn" id="vzIn" aria-label="Zoom in"><svg class="ic"><use href="#i-plus"/></svg></button>
-    </div>
-    <button class="icon-btn viewer-x" id="viewerX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
-    <p class="viewer-tip">Pinch, scroll or double-tap to zoom &middot; drag to move</p>
-  </div>
-  <button class="to-top" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
-
-  <!-- Product modal -->
-  <div class="modal" id="modal" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-      <button class="icon-btn modal-close" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
-      <div class="modal-img"><img id="mImg" alt="" /></div>
-      <div class="modal-body">
-        <span class="eyebrow" id="mCat"></span>
-        <h3 id="mTitle"></h3>
-        <div class="rating" id="mRating"></div>
-        <p class="price" id="mPrice"></p>
-        <p class="rent-note" id="mRent" hidden></p>
-        <p class="muted" id="mDesc"></p>
-        <button class="btn btn-gold btn-block" id="mAdd"><svg class="ic"><use href="#i-bag"/></svg><span>Add to Bag</span></button>
-        <a class="btn btn-outline btn-block" id="mAsk" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Ask about this on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bag drawer -->
-  <div class="drawer" id="drawer" hidden>
-    <div class="modal-backdrop" data-close-cart></div>
-    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Your bag">
-      <div class="drawer-head">
-        <h3>Your Bag</h3>
-        <button class="icon-btn" data-close-cart aria-label="Close bag"><svg class="ic"><use href="#i-x"/></svg></button>
-      </div>
-      <div class="drawer-items" id="cartItems"></div>
-      <div class="drawer-foot" id="cartFoot">
-        <div class="total-row"><span>Estimated total</span><strong id="cartTotal">₹0</strong></div>
-        <form id="checkout" class="checkout" novalidate>
-          <input name="name" placeholder="Your name" required autocomplete="name" />
-          <input name="phone" placeholder="Phone number" required inputmode="tel" autocomplete="tel" />
-          <textarea name="address" rows="2" placeholder="Delivery address / or 'Pick up from shop'" required autocomplete="street-address"></textarea>
-          <input name="date" id="rentDate" type="text" placeholder="Function date (for rental)" hidden />
-          <textarea name="note" rows="2" placeholder="Note (optional) — e.g. gift wrap, colour"></textarea>
-          <p class="form-error" id="formError" hidden>Please fill your name, phone and address.</p>
-          <button type="submit" class="btn btn-wa btn-block"><svg class="ic"><use href="#i-wa"/></svg>Send Order on WhatsApp</button>
-          <p class="note">Your order opens in WhatsApp. We confirm availability, final price and delivery there.</p>
-        </form>
-      </div>
-    </aside>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Icons (inline, Lucide-style) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-      <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
-      <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.6 3.3a.5.5 0 0 1 .8 0l2.9 5.6a1 1 0 0 0 1.5.3l4.3-3.7a.5.5 0 0 1 .8.5l-2.8 10.3a1 1 0 0 1-1 .7H5.9a1 1 0 0 1-1-.7L2.1 6a.5.5 0 0 1 .8-.5l4.3 3.7a1 1 0 0 0 1.5-.3z"/><path d="M5 21h14"/></symbol>
-      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
-      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
-      <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-      <symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
-      <symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><path d="M17.5 6.5h.01"/></symbol>
-      <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-      <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
-      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c.3 2 2.5 4.2 5 5l1.2-1.2 1.8.9-.4 1.8c-3.5.3-8.4-4.6-8.1-8.1l1.8-.4.9 1.8z"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
-      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
-      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
-      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 5v6.5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V5Z"/><path d="m8.5 11.8 2.5 2.5 4.5-4.6"/></symbol>
-      <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M9.6 6.4A2.4 2.4 0 1 1 12 8.8v2.4"/><path d="m12 11.2 9 5.4c1 .6.6 2.4-.7 2.4H3.7c-1.3 0-1.7-1.8-.7-2.4Z"/></symbol>
-      <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
-      <symbol id="i-necklace" viewBox="0 0 24 24"><path d="M4 3c0 7 3 12 8 12s8-5 8-12"/><path d="m12 15 2.4 3L12 22l-2.4-4Z"/><path d="M6.3 10.5 4.8 12M8.6 13.6l-1 1.8M17.7 10.5l1.5 1.5M15.4 13.6l1 1.8"/></symbol>
-      <symbol id="i-lipstick" viewBox="0 0 24 24"><path d="M9 11V6l5-3.5V11"/><path d="M7.5 11h8v4h-8zM6 15h11v6.5H6z"/></symbol>
-      <symbol id="i-train" viewBox="0 0 24 24"><path d="M3 17V8h7v9M10 11h6V7h3v4a2 2 0 0 1 2 2v4H3"/><path d="M2 5h9"/><circle cx="7" cy="19" r="2"/><circle cx="16.5" cy="19" r="2"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    </defs>
-  </svg>
-
-  <script src="js/data.js?v=20261221-4"></script>
-  <script src="js/app.js?v=20261221-4"></script>
-  <!-- GSAP adds the scroll motion; if the CDN is blocked the page still works and everything stays visible -->
+  <script src="js/data.js?v=ui"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
-  <script src="js/redesign.js?v=20261221-4"></script>
+  <script src="js/ui.js?v=1"></script>
 </body>
 </html>
