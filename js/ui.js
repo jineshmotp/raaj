@@ -22,9 +22,20 @@
   $$('[data-insta]').forEach((a) => { a.href = S.instagramUrl; });
   $$('[data-fb]').forEach((a) => { a.href = S.facebookUrl; });
   $('#map').src = `https://maps.google.com/maps?q=${encodeURIComponent(S.geo)}&z=17&output=embed`;
-  $('#facts').innerHTML = [['Address', S.address], ['Open', `${S.weekdayHours}<br>${S.sundayHours}`],
-    ['Phone and WhatsApp', `<a href="${tel}">${S.primaryPhone}</a><br><a href="tel:${S.secondaryPhone.replace(/\s/g, '')}">${S.secondaryPhone}</a>`],
-    ['Email', `<a href="mailto:${S.email}">${S.email}</a>`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  // opening hours: read from the two lines in data.js, so the table and "open now" always agree with them
+  const span = (t) => t.match(/\d+:\d+ [AP]M/g).map((x) => { const [, h, m, z] = x.match(/(\d+):(\d+) (.)/); return (h % 12 + (z === 'P' ? 12 : 0)) * 60 + +m; });
+  const nice = (m) => `${(m / 60 | 0) % 12 || 12}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${m < 720 ? 'AM' : 'PM'}`;
+  const WEEK = span(S.weekdayHours), SUN = span(S.sundayHours);
+  const hours = () => {
+    const d = new Date(Date.now() + 330 * 60000), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(); // Indian time, wherever the visitor is
+    const [from, to] = day ? WEEK : SUN, open = m >= from && m < to, n = $('#now');
+    n.textContent = open ? `Open now, until ${nice(to)}` : m < from ? `Closed now, opens today at ${nice(from)}` : `Closed now, opens tomorrow at ${nice(((day + 1) % 7 ? WEEK : SUN)[0])}`;
+    n.classList.toggle('open', open); $$('#facts li').forEach((l, i) => l.classList.toggle('today', i === (day ? 0 : 1)));
+  };
+  $('#facts').innerHTML = `<div><h3>${ic('pin')}Address</h3><p>${S.address}</p></div>
+    <div><h3>${ic('clock')}Opening hours</h3><ul><li><span>Monday to Saturday</span><span>${WEEK.map(nice).join(' – ')}</span></li><li><span>Sunday</span><span>${SUN.map(nice).join(' – ')}</span></li></ul></div>
+    <div><h3>${ic('phone')}Call or WhatsApp</h3>${[S.primaryPhone, S.secondaryPhone].map((n) => `<a class="num" href="tel:${n.replace(/\s/g, '')}">${n}</a>`).join('')}<a class="mail" href="mailto:${S.email}">${S.email}</a></div>`;
+  hours(); setInterval(hours, 60000);
   const news = ['Open all 7 days', 'Bridal jewellery on rent', 'Gold covering ornaments', 'Genuine cosmetics', 'Gifts and toys', `WhatsApp ${S.primaryPhone}`, S.shortAddress];
   $('#tick').innerHTML = [...news, ...news, ...news, ...news].map((t) => `<span>${t}</span>`).join('');
 
