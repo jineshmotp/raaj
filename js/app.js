@@ -20,21 +20,12 @@
   };
   setTimeout(hideLoader, 900); // short brand intro; never waits for slow images or the map
 
-  // ---------- Until the day after the grand opening, the opening section leads the page. After that it goes
-  // away, unless inauguration photos were added: then the photo slider stays (in its normal place, after the hero)
-  (function orderSections() {
-    const after = new Date(S.grandOpening).getTime() + 864e5, op = $('#opening'), hero = $('#hero');
-    if (!op || !hero) return;
-    // with inauguration photos the photo slider always opens the page (owner's choice, 14 Dec 2026)
-    if (Date.now() < after || (window.OPENING_GALLERY || []).length) {
-      hero.parentNode.insertBefore(op, hero);
-      op.classList.add('lead');
-      const cue = $('.scroll-cue'); if (cue) cue.setAttribute('href', '#categories');
-    } else if (!(window.OPENING_GALLERY || []).length) {
-      op.hidden = true;
-      $$('.nav-opening, .hero-opening').forEach((el) => { el.hidden = true; });
-    }
-  })();
+  // ---------- Inauguration section: sits after the rental section (owner's choice, 21 Dec 2026: Home leads).
+  // Without inauguration photos it goes away, together with its links ----------
+  if (!(window.OPENING_GALLERY || []).length) {
+    $('#opening').hidden = true;
+    $$('.nav-opening').forEach((el) => { el.hidden = true; });
+  }
 
   // ---------- Missing photos fall back to the logo ----------
   document.addEventListener('error', (e) => {
@@ -429,7 +420,7 @@
       syncVideo(true);
     };
     // the video on the current slide plays (from the start) while the slider is on screen; every other one pauses
-    let inView = true;
+    let inView = !('IntersectionObserver' in window); // the video waits until the slider is scrolled into view
     const vidOf = (i) => figs[i] && figs[i].querySelector('video');
     // tap-to-hear speaker: only on a video slide whose file has a sound track ({ ..., sound: true } in data.js).
     // Videos always start muted (browsers block autoplay with sound); leaving the slide mutes again.
@@ -447,7 +438,7 @@
       const v = vidOf(cur); if (!v || reduceMotion) return;
       if (!inView || document.hidden) { v.pause(); return; }
       if (restart) { try { v.currentTime = 0; } catch (e) { /* not loaded yet */ } v.muted = true; }
-      v.play().catch(() => { if (vidOf(cur) === v) { clearInterval(timer); timer = setInterval(() => show(cur + 1, 'next'), 5000); } });
+      v.play().catch((e) => { if (e.name !== 'AbortError' && vidOf(cur) === v) { clearInterval(timer); timer = setInterval(() => show(cur + 1, 'next'), 5000); } });
     }
     // photos change every 5 s; a video slide stays until the video ends
     const play = () => {
@@ -501,7 +492,7 @@
   }
 
   // ---------- Scroll spy + reveal ----------
-  const sections = ['hero', 'opening', 'categories', 'rental', 'shop-info'].map((id) => document.getElementById(id));
+  const sections = ['hero', 'categories', 'rental', 'opening', 'gallery', 'shop-info'].map((id) => document.getElementById(id));
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (en.isIntersecting) $$('a', links).forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));

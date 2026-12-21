@@ -17,7 +17,7 @@
       [[[-20, 262], [40, 178], [120, 126], [200, 76], [262, 18]], [[0, .5], [.25, 1], [.6, .7], [1, 0]]],
       [[[1165, 190], [1270, 168], [1352, 108], [1460, 20]], [[0, 0], [.55, .5], [.9, 1], [1, 1]]]],
       mesh: [[[1130, 190], [1290, 130], [1460, -10]], [[1180, 60], [1310, 40], [1460, -70]], 9] },
-    opening: { h: 190, fill: '#00191c', edge: [[0, 92], [190, 62], [420, 96], [740, 146], [1000, 104], [1220, 72], [1440, -8]],
+    opening: { h: 190, fill: '#001d20', edge: [[0, 92], [190, 62], [420, 96], [740, 146], [1000, 104], [1220, 72], [1440, -8]],
       gold: [[[[640, 142], [740, 146], [1000, 104], [1220, 72], [1440, -8]], [[0, 0], [.3, .65], [.65, .35], [1, 1]]]],
       mesh: [[[0, 92], [190, 62], [420, 96], [740, 146]], [[0, -30], [170, 20], [400, 78], [740, 146]], 12] },
     hero: { h: 190, fill: '#003134', edge: [[0, 150], [180, 116], [360, 112], [700, 96], [1040, 108], [1240, 62], [1440, 20]],
@@ -31,6 +31,7 @@
         [[[860, 150], [1130, 158], [1310, 96], [1440, -10]], [[0, 0], [.5, .55], [.85, 1], [1, 1]]]],
       mesh: [[[0, 40], [150, 130], [380, 172]], [[0, -60], [130, 80], [380, 172]], 11] }
   };
+  WAVES.mid = WAVES.top; // the same corner curves again, around the inauguration heading
   const curve = (p) => p.reduce((d, pt, i) => {
     if (!i) return `M${pt}`;
     const a = p[i - 2] || p[i - 1], b = p[i - 1], n = p[i + 1] || pt, k = 1 / 6, r = (v) => v.toFixed(1);
@@ -39,7 +40,7 @@
   const open = (h) => `<svg viewBox="0 0 ${W} ${h}" preserveAspectRatio="none">`;
   $$('.wave').forEach((el) => {
     const id = el.dataset.wave, w = WAVES[id]; if (!w) return;
-    const small = () => el.style.setProperty('--wh', `${Math.round(w.h * (innerWidth < 769 ? (id === 'top' ? 0.3 : 0.55) : 1))}px`);
+    const small = () => el.style.setProperty('--wh', `${Math.round(w.h * (innerWidth < 769 ? (id === 'top' || id === 'mid' ? 0.3 : 0.55) : 1))}px`);
     small(); window.addEventListener('resize', small);
     let base = open(w.h) + `<defs><linearGradient id="rim-${id}"><stop offset="0" stop-color="#2aa39b" stop-opacity=".25"/><stop offset=".5" stop-color="#1f8f88" stop-opacity=".3"/><stop offset="1" stop-color="#58d6cc" stop-opacity=".8"/></linearGradient></defs>`;
     if (w.edge) base += `<path d="${curve(w.edge)}V${w.h}H0Z" fill="${w.fill}"/><path class="rim" d="${curve(w.edge)}" stroke="url(#rim-${id})"/>`;
@@ -80,7 +81,7 @@
       const from = { '--p': `${+t.dataset.from * 100}%` }, to = { '--p': `${+t.dataset.to * 100 + 16}%` };
       t.classList.add('drawn');
       if (lead) gsap.fromTo(t, from, { ...to, duration: 1.8, ease: 'power2.inOut', delay: 0.5 });
-      else if (el.dataset.wave === 'opening') gsap.fromTo(t, from, { ...to, duration: 2, ease: 'power2.inOut', scrollTrigger: { trigger: el, start: 'top 98%', once: true }, delay: 1 }); // often on the first screen
+      else if (el.dataset.wave === 'hero') gsap.fromTo(t, from, { ...to, duration: 2, ease: 'power2.inOut', scrollTrigger: { trigger: el, start: 'top 98%', once: true }, delay: 1 }); // often on the first screen
       else gsap.fromTo(t, from, { ...to, ease: 'none', scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 48%', scrub: 0.8 } });
       gsap.fromTo(t, { y: lead ? 0 : 16 }, { y: lead ? 60 : -8, ease: 'none', scrollTrigger: { trigger: el, start: lead ? 'top top' : 'top bottom', end: 'bottom top', scrub: 0.6 } });
     });

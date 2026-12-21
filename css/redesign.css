@@ -29,6 +29,8 @@ body { background: var(--ink); }
 .wave-top { bottom: auto; top: 0; }
 .wave svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
 .wave path { vector-effect: non-scaling-stroke; }
+/* beside the photo the hero text sits on the left, so the left corner thread would cross it */
+@media (min-width: 961px) { .hero .wave-top .thread:first-of-type { display: none; } }
 .wave .mesh path { fill: none; stroke: #35a39b; stroke-width: .7; }
 .wave .rim { fill: none; stroke-width: 1.3; }
 .wave .thread { position: absolute; inset: -70px 0; will-change: transform; }
@@ -67,7 +69,7 @@ body { background: var(--ink); }
 
 /* ---------- inauguration slider ---------- */
 .opening, .opening.lead { border: 0; min-height: 0; display: block; padding: 48px 0 150px; overflow: clip;
-  background: radial-gradient(60% 62% at 50% 46%, #015250 0%, rgba(1,82,80,0) 72%), linear-gradient(180deg, #00262a, #00383a 62%, #004b4a); }
+  background: radial-gradient(60% 62% at 50% 46%, #015250 0%, rgba(1,82,80,0) 72%), linear-gradient(180deg, #001d20, #00383a 62%, #004b4a); }
 .op-slider { max-width: 1110px; }
 .ops-title { font-size: clamp(30px, 4.1vw, 56px); line-height: 1.2; margin: 2px 0 4px; }
 .flourish { display: block; width: min(420px, 80%); height: 28px; margin: 0 auto; fill: none; stroke: var(--gold); stroke-width: 1.4; }

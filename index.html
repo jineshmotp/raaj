@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://images.unsplash.com" />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261221-3" />
-  <link rel="stylesheet" href="css/redesign.css?v=20261221-3" />
+  <link rel="stylesheet" href="css/style.css?v=20261221-4" />
+  <link rel="stylesheet" href="css/redesign.css?v=20261221-4" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"JewelryStore","name":"Raaj Fancy","image":"assets/og.jpg",
    "telephone":"+91 88481 10535","email":"raajfancy22@gmail.com",
@@ -75,9 +75,10 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#hero">Home</a>
-        <a href="#opening" class="nav-opening">Grand Opening</a>
         <a href="#categories">Collections</a>
         <a href="#rental">Rental</a>
+        <a href="#opening" class="nav-opening">Inauguration</a>
+        <a href="#gallery">Reels</a>
         <a href="#shop-info">Visit Us</a>
       </nav>
       <div class="nav-actions">
@@ -95,6 +96,7 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="hero">
+      <div class="wave wave-top" data-wave="top" aria-hidden="true"></div>
       <div class="wave" data-wave="hero" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content">
@@ -123,72 +125,6 @@
             <div class="arch-shade"></div>
             <div class="arch-cap"><strong id="archCap">Bridal Jewellery</strong></div>
             <div class="arch-dots" id="archDots"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Grand opening ceremony -->
-    <section class="opening" id="opening">
-      <div class="wave wave-top" data-wave="top" aria-hidden="true"></div>
-      <div class="wave" data-wave="opening" aria-hidden="true"></div>
-      <div class="container op-wrap">
-        <div class="op-slider reveal" id="opSlider" hidden aria-roledescription="carousel" aria-label="Raaj Fancy grand opening photos">
-          <div class="ops-head">
-            <span class="eyebrow">Grand Opening <i>•</i> <b>14 December 2026</b></span>
-            <h2 class="ops-title shine-text">Inauguration Moments</h2>
-            <svg class="flourish" viewBox="0 0 400 28" aria-hidden="true"><path d="M8 14H148M392 14H252" /><path d="M150 14c10-9 22-9 30 0s18 9 20-2c2 11 12 11 20 2s20-9 30 0c-10 9-22 9-30 0s-18-9-20 2c-2-11-12-11-20-2s-20 9-30 0Z"/><path class="f" d="m200 3 4 5-4 5-4-5Z"/></svg>
-          </div>
-          <div class="ops-frame"><div class="ops-stage" id="opsStage" tabindex="0">
-            <span class="ops-corner tl"></span><span class="ops-corner tr"></span><span class="ops-corner bl"></span><span class="ops-corner br"></span>
-            <div class="ops-track" id="opsTrack"></div>
-            <button class="ops-nav prev" id="opsPrev" aria-label="Previous photo"><svg class="ic"><use href="#i-prev"/></svg></button>
-            <button class="ops-nav next" id="opsNext" aria-label="Next photo"><svg class="ic"><use href="#i-next"/></svg></button>
-            <button class="ops-sound" id="opsSound" hidden aria-label="Turn sound on" aria-pressed="false">
-              <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-              <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-            </button>
-            <p class="ops-cap" id="opsCap" aria-live="polite"></p>
-          </div></div>
-          <div class="ops-dots" id="opsDots" role="tablist" aria-label="Choose a photo"></div>
-        </div>
-        <div class="invite-card reveal">
-          <span class="inv-corner tl"></span><span class="inv-corner tr"></span><span class="inv-corner bl"></span><span class="inv-corner br"></span>
-          <div class="mandala" id="mandala" aria-hidden="true"></div>
-          <div class="op-grid">
-            <div class="op-main">
-              <p class="op-count-label">Until we welcome you</p>
-              <div class="countdown" id="countdown" aria-live="off">
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdDBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdD">00</span><small>Days</small></div>
-              </div>
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdHBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdH">00</span><small>Hours</small></div>
-              </div>
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdMBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdM">00</span><small>Minutes</small></div>
-              </div>
-              <div class="cd-unit">
-                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdSBar" cx="60" cy="60" r="52"/></svg>
-                <div class="cd-val"><span id="cdS">00</span><small>Seconds</small></div>
-              </div>
-              </div>
-              <div class="op-film" id="opFilm" hidden>
-                <video id="opFilmVid" muted playsinline preload="none" poster="assets/brand-film.jpg" aria-label="Raaj Fancy logo film" data-src="assets/brand-film.mp4"></video>
-              </div>
-              <div class="op-opened" id="opened" hidden>
-                <strong class="gold-text">We are open!</strong>
-                <span>Thank you for celebrating with us. Visit us today at Peak Vista Tower.</span>
-              </div>
-              <div class="inv-cta">
-                <a class="btn btn-gold" id="rsvpLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>RSVP on WhatsApp</a>
-                <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
-              </div>
-            </div>
-
           </div>
         </div>
       </div>
@@ -258,6 +194,72 @@
           </ol>
           <div class="hero-cta left reveal">
             <a class="btn btn-gold" id="rentalWa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Book a Rental on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grand opening ceremony -->
+    <section class="opening" id="opening">
+      <div class="wave wave-top" data-wave="mid" aria-hidden="true"></div>
+      <div class="wave" data-wave="opening" aria-hidden="true"></div>
+      <div class="container op-wrap">
+        <div class="op-slider reveal" id="opSlider" hidden aria-roledescription="carousel" aria-label="Raaj Fancy grand opening photos">
+          <div class="ops-head">
+            <span class="eyebrow">Grand Opening <i>•</i> <b>14 December 2026</b></span>
+            <h2 class="ops-title shine-text">Inauguration Moments</h2>
+            <svg class="flourish" viewBox="0 0 400 28" aria-hidden="true"><path d="M8 14H148M392 14H252" /><path d="M150 14c10-9 22-9 30 0s18 9 20-2c2 11 12 11 20 2s20-9 30 0c-10 9-22 9-30 0s-18-9-20 2c-2-11-12-11-20-2s-20 9-30 0Z"/><path class="f" d="m200 3 4 5-4 5-4-5Z"/></svg>
+          </div>
+          <div class="ops-frame"><div class="ops-stage" id="opsStage" tabindex="0">
+            <span class="ops-corner tl"></span><span class="ops-corner tr"></span><span class="ops-corner bl"></span><span class="ops-corner br"></span>
+            <div class="ops-track" id="opsTrack"></div>
+            <button class="ops-nav prev" id="opsPrev" aria-label="Previous photo"><svg class="ic"><use href="#i-prev"/></svg></button>
+            <button class="ops-nav next" id="opsNext" aria-label="Next photo"><svg class="ic"><use href="#i-next"/></svg></button>
+            <button class="ops-sound" id="opsSound" hidden aria-label="Turn sound on" aria-pressed="false">
+              <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+              <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            </button>
+            <p class="ops-cap" id="opsCap" aria-live="polite"></p>
+          </div></div>
+          <div class="ops-dots" id="opsDots" role="tablist" aria-label="Choose a photo"></div>
+        </div>
+        <div class="invite-card reveal">
+          <span class="inv-corner tl"></span><span class="inv-corner tr"></span><span class="inv-corner bl"></span><span class="inv-corner br"></span>
+          <div class="mandala" id="mandala" aria-hidden="true"></div>
+          <div class="op-grid">
+            <div class="op-main">
+              <p class="op-count-label">Until we welcome you</p>
+              <div class="countdown" id="countdown" aria-live="off">
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdDBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdD">00</span><small>Days</small></div>
+              </div>
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdHBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdH">00</span><small>Hours</small></div>
+              </div>
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdMBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdM">00</span><small>Minutes</small></div>
+              </div>
+              <div class="cd-unit">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-bar" id="cdSBar" cx="60" cy="60" r="52"/></svg>
+                <div class="cd-val"><span id="cdS">00</span><small>Seconds</small></div>
+              </div>
+              </div>
+              <div class="op-film" id="opFilm" hidden>
+                <video id="opFilmVid" muted playsinline preload="none" poster="assets/brand-film.jpg" aria-label="Raaj Fancy logo film" data-src="assets/brand-film.mp4"></video>
+              </div>
+              <div class="op-opened" id="opened" hidden>
+                <strong class="gold-text">We are open!</strong>
+                <span>Thank you for celebrating with us. Visit us today at Peak Vista Tower.</span>
+              </div>
+              <div class="inv-cta">
+                <a class="btn btn-gold" id="rsvpLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>RSVP on WhatsApp</a>
+                <a class="btn btn-outline" data-directions target="_blank" rel="noopener"><svg class="ic"><use href="#i-nav"/></svg>Directions</a>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -336,7 +338,7 @@
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
-        <a href="#hero">Home</a><a href="#categories">Collections</a><a href="#rental">Bridal Rental</a><a href="#shop-info">Visit Us</a>
+        <a href="#hero">Home</a><a href="#categories">Collections</a><a href="#rental">Bridal Rental</a><a href="#opening" class="nav-opening">Inauguration</a><a href="#gallery">Reels</a><a href="#shop-info">Visit Us</a>
       </div>
       <div class="footer-col">
         <h4>Categories</h4>
@@ -495,11 +497,11 @@
     </defs>
   </svg>
 
-  <script src="js/data.js?v=20261221-3"></script>
-  <script src="js/app.js?v=20261221-3"></script>
+  <script src="js/data.js?v=20261221-4"></script>
+  <script src="js/app.js?v=20261221-4"></script>
   <!-- GSAP adds the scroll motion; if the CDN is blocked the page still works and everything stays visible -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
-  <script src="js/redesign.js?v=20261221-3"></script>
+  <script src="js/redesign.js?v=20261221-4"></script>
 </body>
 </html>
