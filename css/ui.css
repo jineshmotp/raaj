@@ -1,4 +1,4 @@
-/* Raaj Fancy, new look (preview). Pearl base; teal from the shop walls; ruby silk; gold only on metal and edges. */
+/* Raaj Fancy, new look (preview). Pearl base; teal from the shop walls, also on the silk curtain; gold only on metal and edges. */
 :root { --pearl: #f7faf7; --teal: #00302f; --teal-2: #0a5450; --ink: #0c2b2a; --soft: #4b6462; --ruby: #a00f38; --ruby-2: #6d0826; --gold: #cf9a2e; --gold-hi: #f6d98a;
   --display: 'Rozha One', 'Playfair Display', Georgia, serif; --poster: 'Khand', 'Arial Narrow', sans-serif; --body: 'Hind', system-ui, sans-serif; --ease: cubic-bezier(.22,.8,.2,1); --gut: clamp(16px, 5vw, 80px); }
 * { box-sizing: border-box; margin: 0; }
@@ -27,10 +27,10 @@ h2 > span { color: var(--ruby); display: inline-block; }
 .arrows { display: flex; gap: 10px; }
 
 /* ---------- silk curtain ---------- */
-.veil body::before { content: ''; position: fixed; inset: 0; z-index: 59; background: repeating-linear-gradient(90deg, #7d0a28 0, #b8123f 45px, #7d0a28 90px); }
+.veil body::before { content: ''; position: fixed; inset: 0; z-index: 59; background: repeating-linear-gradient(90deg, #04403f 0, #0c7d7a 45px, #04403f 90px); }
 .curtain { position: fixed; inset: 0; z-index: 60; cursor: pointer; }
 .curtain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.curtain img { background: #14090c; position: absolute; left: 50%; top: 50%; width: clamp(130px, 14vw, 190px); height: auto; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 3px var(--gold), 0 18px 50px rgba(40,0,10,.6); transition: opacity .45s, transform .6s; }
+.curtain img { background: #06201f; position: absolute; left: 50%; top: 50%; width: clamp(130px, 14vw, 190px); height: auto; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 3px var(--gold), 0 18px 50px rgba(0,20,24,.6); transition: opacity .45s, transform .6s; }
 .curtain.go img { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
 
 /* ---------- nav ---------- */

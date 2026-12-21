@@ -78,27 +78,27 @@
     const el = document.createElement('div'); el.className = 'curtain'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<canvas></canvas><img src="assets/logo.png" alt="">'; document.body.append(el);
     const cv = $('canvas', el), g = cv.getContext('2d'), T = document.createElement('canvas'), q = T.getContext('2d'), TW = 640, TH = 1000; T.width = TW * 2; T.height = TH * 2; q.scale(2, 2);
-    const bg = q.createLinearGradient(0, 0, 0, TH); bg.addColorStop(0, '#8d0a2e'); bg.addColorStop(.5, '#b8123f'); bg.addColorStop(1, '#8a0a2d'); q.fillStyle = bg; q.fillRect(0, 0, TW, TH);
+    const bg = q.createLinearGradient(0, 0, 0, TH); bg.addColorStop(0, '#065250'); bg.addColorStop(.5, '#0c7d7a'); bg.addColorStop(1, '#065250'); q.fillStyle = bg; q.fillRect(0, 0, TW, TH);
     const zari = (a, b) => { const l = q.createLinearGradient(...a, ...b); [['0', '#b9791c'], ['.3', '#f8dc8c'], ['.55', '#d39a34'], ['.8', '#fbe6a6'], ['1', '#a96c14']].forEach(([o, c]) => l.addColorStop(+o, c)); return l; };
     // small mango motifs over the body
-    q.fillStyle = '#e9b850'; for (let r = 0; r < 14; r++) for (let c = 0; c < 8; c++) { q.save(); q.translate(40 + c * 78 + (r % 2) * 39, 50 + r * 60); q.rotate(c % 2 ? .3 : -.3); q.beginPath(); q.moveTo(0, -13); q.bezierCurveTo(12, -6, 11, 11, 0, 12); q.bezierCurveTo(-11, 11, -9, -2, 0, -13); q.fill(); q.fillStyle = '#a00f38'; q.beginPath(); q.arc(0, 4, 3.4, 0, 7); q.fill(); q.fillStyle = '#e9b850'; q.restore(); }
+    q.fillStyle = '#e9b850'; for (let r = 0; r < 14; r++) for (let c = 0; c < 8; c++) { q.save(); q.translate(40 + c * 78 + (r % 2) * 39, 50 + r * 60); q.rotate(c % 2 ? .3 : -.3); q.beginPath(); q.moveTo(0, -13); q.bezierCurveTo(12, -6, 11, 11, 0, 12); q.bezierCurveTo(-11, 11, -9, -2, 0, -13); q.fill(); q.fillStyle = '#075a58'; q.beginPath(); q.arc(0, 4, 3.4, 0, 7); q.fill(); q.fillStyle = '#e9b850'; q.restore(); }
     // zari borders: the hem and the edge where the two halves meet
-    q.fillStyle = zari([0, TH - 150], [0, TH]); q.fillRect(0, TH - 150, TW, 150); q.fillStyle = '#7b0a29'; q.fillRect(0, TH - 118, TW, 8); q.fillRect(0, TH - 30, TW, 7);
-    for (let x = 0; x < TW; x += 40) { q.beginPath(); q.moveTo(x, TH - 150); q.lineTo(x + 20, TH - 206); q.lineTo(x + 40, TH - 150); q.fillStyle = '#e4b14a'; q.fill(); q.beginPath(); q.arc(x + 20, TH - 72, 12, 0, 7); q.fillStyle = '#8d0a2e'; q.fill(); q.beginPath(); q.arc(x + 20, TH - 72, 5, 0, 7); q.fillStyle = '#f8dc8c'; q.fill(); }
-    q.fillStyle = zari([TW - 58, 0], [TW, 0]); q.fillRect(TW - 58, 0, 58, TH); q.fillStyle = '#7b0a29'; q.fillRect(TW - 48, 0, 4, TH); q.fillRect(TW - 12, 0, 4, TH);
-    for (let y = 14; y < TH; y += 34) { q.beginPath(); q.moveTo(TW - 28, y); q.lineTo(TW - 17, y + 13); q.lineTo(TW - 28, y + 26); q.lineTo(TW - 39, y + 13); q.fillStyle = '#8d0a2e'; q.fill(); }
+    q.fillStyle = zari([0, TH - 150], [0, TH]); q.fillRect(0, TH - 150, TW, 150); q.fillStyle = '#04403f'; q.fillRect(0, TH - 118, TW, 8); q.fillRect(0, TH - 30, TW, 7);
+    for (let x = 0; x < TW; x += 40) { q.beginPath(); q.moveTo(x, TH - 150); q.lineTo(x + 20, TH - 206); q.lineTo(x + 40, TH - 150); q.fillStyle = '#e4b14a'; q.fill(); q.beginPath(); q.arc(x + 20, TH - 72, 12, 0, 7); q.fillStyle = '#065250'; q.fill(); q.beginPath(); q.arc(x + 20, TH - 72, 5, 0, 7); q.fillStyle = '#f8dc8c'; q.fill(); }
+    q.fillStyle = zari([TW - 58, 0], [TW, 0]); q.fillRect(TW - 58, 0, 58, TH); q.fillStyle = '#04403f'; q.fillRect(TW - 48, 0, 4, TH); q.fillRect(TW - 12, 0, 4, TH);
+    for (let y = 14; y < TH; y += 34) { q.beginPath(); q.moveTo(TW - 28, y); q.lineTo(TW - 17, y + 13); q.lineTo(TW - 28, y + 26); q.lineTo(TW - 39, y + 13); q.fillStyle = '#065250'; q.fill(); }
     let W, H, R; const size = () => { R = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * R; cv.height = H * R; }; size(); addEventListener('resize', size);
     const half = (dir, open, lag, t) => {
       const N = 260, F = W < 700 ? 5 : 8, full = W / 2 + 6, w = full * (1 - open * 1.02), A = mix(.32, .92, Math.min(1, open * 1.6));
       const X = (u) => w * (u + A * Math.sin(u * F * 6.283 + t) / (F * 6.283));
       // solid cloth behind the strips, so nothing shows through where they get very thin
-      g.setTransform(R * dir, 0, 0, R, dir > 0 ? 0 : W * R, 0); g.fillStyle = '#7d0a28'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.max(0, w - 1), 0); g.lineTo(Math.max(0, w - 1 + lag), H); g.lineTo(0, H); g.fill();
+      g.setTransform(R * dir, 0, 0, R, dir > 0 ? 0 : W * R, 0); g.fillStyle = '#04403f'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.max(0, w - 1), 0); g.lineTo(Math.max(0, w - 1 + lag), H); g.lineTo(0, H); g.fill();
       for (let i = 0; i < N; i++) {
         const u = i / N, a = X(u), b = X((i + 1) / N), ph = Math.cos(u * F * 6.283 + t), sh = lag * u;
         g.setTransform(R * dir, 0, R * dir * sh / H, R, dir > 0 ? 0 : W * R, 0);
         const bw = b - a + .8, bh = H + 16 + ph * 9; if (bw <= 0) continue;
         g.drawImage(T, u * TW * 2, 0, TW * 2 / N, TH * 2, a, -6, bw, bh);
-        const d = -ph * (.22 + open * .34); g.fillStyle = d > 0 ? `rgba(38,0,12,${d})` : `rgba(255,190,170,${-d * .42})`; g.fillRect(a, -6, bw, bh);
+        const d = -ph * (.22 + open * .34); g.fillStyle = d > 0 ? `rgba(0,20,26,${d})` : `rgba(150,245,230,${-d * .42})`; g.fillRect(a, -6, bw, bh);
       }
     };
     let t0 = performance.now(), start = 0; const HOLD = 1300, DUR = 2300;
