@@ -8,10 +8,11 @@ A plain static site (HTML, CSS and JavaScript, no build step), hosted on GitHub 
 
 ## Files
 - `index.html`: the page
-- `css/style.css`: design (peacock teal and gold)
+- `css/ui.css`: design
 - `js/data.js`: shop details, opening date, Instagram reels
-- `js/app.js`: invitation intro, countdown, reels, poster viewer, music and other interactions
-- `assets/`: logo, poster, store photo, reels and music
+- `js/ui.js`: all sections and interactions
+- `css/style.css`, `css/redesign.css`, `js/app.js`: the earlier design, no longer loaded
+- `assets/`: logo, store photos, reels; `assets/shop/` holds the shop's own product photos
 
 ## Preview locally
 ```bash

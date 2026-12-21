@@ -8,7 +8,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
   const wa = (t) => `https://wa.me/${S.whatsappNumber}?text=${encodeURIComponent(t || 'Hello Raaj Fancy, I have a question.')}`;
   const tel = 'tel:' + S.primaryPhone.replace(/\s/g, '');
-  const ask = (p) => (p.category === 'rental jewellery'
+  const ask = (p) => (p.rent ? `Hello Raaj Fancy, I like "${p.name}". Is it available, to buy or on rent? My function date is: ` : p.category === 'rental jewellery'
     ? `Hello Raaj Fancy, I would like to book "${p.name}" on rent. My function date is: `
     : `Hello Raaj Fancy, is "${p.name}" available in the shop?`);
   const ic = (n) => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -124,39 +124,14 @@
   $('#arches').addEventListener('click', (e) => { const a = e.target.closest('.arch'); if (a && a.dataset.cat[0] !== '#') filter(a.dataset.cat); });
 
   // ---------- try the look ----------
-  // An illustrated bride (no real person) wearing real necklace photos. pos: x, y, width, height in the drawing.
+  // One model, four sarees. model-*.webp is the same photo with the silk recoloured; jewel-*.webp is that
+  // set's necklace photo, sized to her neck. Both have clear backgrounds and line up exactly.
   const LOOKS = [
-    { p: P.r2, thumb: 'neck-kundan', worn: 'wear-kundan', pos: [115, 150, 172, 241], c: ['#b3123f', '#6f0726', '#0d5a48'] },
-    { p: P.r4, thumb: 'neck-haram', worn: 'neck-haram', pos: [139, 206, 122, 224], c: ['#f4ead2', '#d8c49a', '#0b5a57'] },
-    { p: P.r1, thumb: 'neck-royal', worn: 'wear-royal', pos: [107, 164, 184, 203], c: ['#0b6a5c', '#04403a', '#a3174d'] },
-    { p: P.r3, thumb: 'neck-stone', worn: 'neck-stone', pos: [118, 204, 152, 145], c: ['#5a2391', '#33105c', '#33105c'] }];
-  const bride = (l, i) => { const [a, b, c] = l.c, G = (n) => `url(#${n}${i})`; return `<svg viewBox="0 0 400 600"><defs>
-    <linearGradient id="s${i}" x1="0" x2="1" y2=".6"><stop offset="0" stop-color="${b}"/><stop offset=".45" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
-    <linearGradient id="k${i}" x1="0" x2="1"><stop offset="0" stop-color="#8d5433"/><stop offset=".42" stop-color="#c68a5c"/><stop offset="1" stop-color="#96593a"/></linearGradient>
-    <linearGradient id="z${i}" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#a86f17"/><stop offset=".35" stop-color="#f7dc8f"/><stop offset=".6" stop-color="#cf9630"/><stop offset="1" stop-color="#f3d27a"/></linearGradient>
-    <radialGradient id="h${i}" cx=".45" cy=".2"><stop offset="0" stop-color="#4a322b"/><stop offset="1" stop-color="#150d0d"/></radialGradient></defs>
-    <path d="M200 34c-58 0-78 44-76 98 2 44 14 76 30 96h92c16-20 28-52 30-96 2-54-18-98-76-98Z" fill="${G('h')}"/>
-    <path d="M118 262c-34 12-50 34-56 78-8 62-12 130-8 200h54l22-190Z" fill="${G('k')}"/><path d="M282 262c34 12 50 34 56 78 8 62 12 130 8 200h-54l-22-190Z" fill="${G('k')}"/>
-    <path d="M168 160v52c-2 22-34 34-62 48-22 12-16 90 94 98s116-86 94-98c-28-14-60-26-62-48v-52Z" fill="${G('k')}"/>
-    <path d="M168 190c14 22 50 22 64 0v20c-14 18-50 18-64 0Z" fill="#7d4729" opacity=".55"/>
-    <path d="M200 54c-39 0-53 34-51 72 2 40 26 76 51 76s49-36 51-76c2-38-12-72-51-72Z" fill="${G('k')}"/>
-    <path d="M200 46c-46 0-62 36-56 88 6-34 26-54 56-72 30 18 50 38 56 72 6-52-10-88-56-88Z" fill="${G('h')}"/>
-    <path d="M200 44v30" stroke="${G('z')}" stroke-width="4"/><path d="M198 60c-22 12-40 28-50 54M202 60c22 12 40 28 50 54" fill="none" stroke="${G('z')}" stroke-width="3" stroke-dasharray="2 3"/>
-    <circle cx="200" cy="82" r="9" fill="${G('z')}"/><circle cx="200" cy="82" r="4" fill="#a00f38"/><circle cx="200" cy="104" r="4" fill="#a00f38"/>
-    <path d="M70 268c14-14 34-22 52-26 2 60 30 108 78 112 48-4 76-52 78-112 18 4 38 12 52 26 14 22 14 56 12 82l-46 8-4 250H108l-4-250-46-8c-2-26-2-60 12-82Z" fill="${c}"/>
-    <path d="M58 338l47 8v13l-47-9ZM342 338l-47 8v13l47-9Z" fill="${G('z')}"/>
-    <path d="M122 242c2 60 30 108 78 112 48-4 76-52 78-112" fill="none" stroke="${G('z')}" stroke-width="5"/>
-    <path d="M250 240c26 2 58 12 78 28 10 30 4 62-10 92-30 62-92 122-196 180l-18 60H84c0-60 10-104 24-140 92-34 146-108 142-220Z" fill="${G('s')}"/>
-    <path d="M92 520c70-20 160-80 226-160 10 60 8 160 4 240H84c0-30 2-56 8-80Z" fill="${G('s')}"/>
-    <g fill="none" stroke="${b}" stroke-opacity=".55" stroke-width="2.4"><path d="M266 242c8 112-54 190-160 236M284 246c6 112-62 196-180 248M302 254c2 108-74 200-200 258M150 600c30-60 90-130 160-190M200 600c24-50 60-110 116-160M250 600c14-40 34-80 70-120"/></g>
-    <path d="M250 240c4 112-50 186-142 220" fill="none" stroke="${G('z')}" stroke-width="13"/><path d="M328 268c10 30 4 62-10 92-30 62-92 122-196 180" fill="none" stroke="${G('z')}" stroke-width="9"/>
-    <g fill="${G('z')}">${[[270, 300], [292, 330], [246, 372], [268, 400], [214, 424], [230, 452], [176, 462], [130, 500], [286, 470], [240, 510], [190, 550], [296, 540], [130, 566], [250, 572]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6"/>`).join('')}</g>
-    <g class="jewel"><image href="assets/ui/${l.worn}.webp" x="${l.pos[0]}" y="${l.pos[1]}" width="${l.pos[2]}" height="${l.pos[3]}"/></g>
-    ${[[147, 1], [253, -1]].map(([x]) => `<circle cx="${x}" cy="146" r="6" fill="${G('z')}"/><path d="M${x - 11} 172c0-14 5-20 11-20s11 6 11 20Z" fill="${G('z')}"/><circle cx="${x - 7}" cy="176" r="2.6" fill="#fff6df"/><circle cx="${x}" cy="177" r="2.6" fill="#fff6df"/><circle cx="${x + 7}" cy="176" r="2.6" fill="#fff6df"/>`).join('')}
-    <g fill="#fffdf4" stroke="#dfe3cf" stroke-width=".8">${Array.from({ length: 15 }, (_, n) => { const y = 70 + n * 13, k = Math.sin(n / 14 * 2.6) * 20; return [[124 - k + 6, y], [276 + k - 6, y]].map(([x, q]) => `<circle cx="${x + (n % 2) * 5 - 2}" cy="${q}" r="7"/>`).join(''); }).join('')}</g></svg>`; };
-  $('#figures').innerHTML = LOOKS.map((l, i) => `<div class="fig" data-i="${i}">${bride(l, i)}</div>`).join('');
-  $('#sets').innerHTML = LOOKS.map((l, i) => `<div class="set" data-i="${i}"><button aria-expanded="false"><span class="chip" style="--c:${l.c[2]};background-image:url(assets/ui/${l.thumb}.webp)"></span>${l.p.name}</button><div class="more"><div><p>${l.p.description}</p><p class="acts">${waBtn(l.p, 'Book this set')}<a class="btn sm ghost" href="${tel}">${ic('phone')}Call</a></p></div></div></div>`).join('')
-    + '<p class="note">The bride is a drawing and the sets are examples. We will send photos of the sets that are free on your date.</p>';
+    { p: P.r2, id: 'kundan', chip: '#0d5a48' }, { p: P.r4, id: 'haram', chip: '#0b5a57' },
+    { p: P.r1, id: 'royal', chip: '#a3174d' }, { p: P.r3, id: 'stone', chip: '#33105c' }];
+  $('#figures').innerHTML = LOOKS.map((l, i) => `<div class="fig" data-i="${i}"><img src="assets/ui/model-${l.id}.webp?v=3" alt="" draggable="false"><img class="jewel" src="assets/ui/jewel-${l.id}.webp?v=3" alt="" draggable="false"></div>`).join('');
+  $('#sets').innerHTML = LOOKS.map((l, i) => `<div class="set" data-i="${i}"><button aria-expanded="false"><span class="chip" style="--c:${l.chip};background-image:url(assets/ui/neck-${l.id}.webp)"></span>${l.p.name}</button><div class="more"><div><p>${l.p.description}</p><p class="acts">${waBtn(l.p, 'Book this set')}<a class="btn sm ghost" href="${tel}">${ic('phone')}Call</a></p></div></div></div>`).join('')
+    + '<p class="note">The model and sets are examples. We will send photos of the sets that are free on your date.</p>';
   const figs = $$('.fig'), sets = $$('.set');
   const wear = (n) => {
     figs.forEach((f, i) => {
@@ -172,11 +147,41 @@
   wear(0);
 
   // ---------- posters ----------
-  const POSTERS = [
-    ['Kundan choker', P.r2, '#0a6b50', 'ui/neck-kundan'], ['Glass bangles', P.f7, '#c2185b', '', 'photo'], ['Royal bridal', P.r1, '#a50f39', 'ui/neck-royal'], ['Drop earrings', P.f6, '#f2a71b', '', 'white'],
-    ['Beaded haram', P.r4, '#43208a', 'ui/neck-haram'], ['Kada pair', P.f2, '#d2401b', '', 'photo'], ['Stone studded', P.r3, '#1452b8', 'ui/neck-stone'], ['Temple bead', P.r6, '#00302f', '', 'photo']];
+  // Real pieces from the shop shelves (owner's photos, 21 Dec 2026), assets/shop/<id>.webp. No prices anywhere;
+  // photos are cropped so that price tags do not show.
+  const F = 'fancy ornaments', G = 'gift accessories', T = 'toys', C = 'cosmetics';
+  [['strands', 'Five Strand Ball Chain Haram', F, 'Five rows of gold-tone beads between two filigree side pieces. Wear it alone or with a short necklace.'],
+    ['palakka', 'Green Palakka Necklace', F, 'Kerala-style palakka necklace with green leaves, small ruby-red flowers and a round green pendant.'],
+    ['mint-haram', 'Mint Stone Haram', F, 'Mint green drops set in sparkling white stones, with a round pendant.'],
+    ['mango', 'Mango Haram with Jhumkas', F, 'Long mango-pattern haram with a round pendant, shown with shorter necklaces and jhumka earrings.'],
+    ['bridal-long', 'Bridal Long Haram Set', F, 'Broad layered haram with a beaded fall, shown with shorter necklaces and matching earrings.'],
+    ['blue-set', 'Royal Blue Stone Set', F, 'Deep blue stones and pearl drops on an antique gold-tone finish.'],
+    ['bangles', 'Heart Cut Bangles', F, 'Matte gold-tone bangles with small heart cut-outs and flower work.'],
+    ['ruby-earring', 'Ruby Drop Earrings', F, 'Open filigree earrings with ruby-red stones and a small drop.'],
+    ['bangles-wide', 'Broad Bangle Set', F, 'Broad gold-tone bangles with fine dot and leaf work.'],
+    ['ruby-pendant', 'Ruby Pendant Necklace', F, 'Filigree pendant with ruby-red stones on a flower chain.'],
+    ['blue-stone', 'Blue Stone Set with Earrings', F, 'Round deep blue stones ringed in white, with earrings to match.'],
+    ['mint-choker', 'Mint Stone Choker', F, 'Close-fitting choker with pale mint stones and gold-tone beads, with earrings.'],
+    ['ruby-flower', 'Ruby Flower Necklace', F, 'A row of small flowers in ruby and green tones, with jhumka earrings.'],
+    ['heart-haram', 'Heart Pendant Haram Set', F, 'Long haram worn with a heart pendant chain and a short necklace, with matching earrings.'],
+    ['stone-bangles', 'Colour Stone Bangles', F, 'Slim stone bangles in many colours, to match your saree or churidar.'],
+    ['clutches', 'Beaded Clutch', F, 'Hard-case clutches covered in white and gold-tone beads, for weddings and parties.', 1, 1],
+    ['nail-polish', 'Nail Polish', C, 'Many shades on the shelf. Send us a photo of the colour you want.', 1],
+    ['beauty-shelf', 'Makeup and Skin Care', C, 'Foundation, creams, face wash and more. Tell us what you use and we will check the shelf.'],
+    ['foundation', 'Maybelline Fit Me Foundation', C, 'Matte and poreless foundation tube. Tell us your shade number and we will check the shelf. Insight make-up is here too.'],
+    ['bb-cream', 'Blue Heaven BB Cream', C, 'BB cream for an instant make-up glow, with Vitamin C and niacinamide.'],
+    ['creams', 'Creams and Lotions', C, 'Creams, gels and lotions for daily care.', 1],
+    ['teddies', 'Friends Forever Teddies', G, 'Soft teddies holding a heart, in red and pink.', 1], ['iris-pot', 'Iris Flower Pot', G, 'Artificial iris in a white pot, for a table or shelf.'],
+    ['daisy-pot', 'Pink Daisy Pot', G, 'Artificial pink daisies in a small white pot.'],
+    ['plush', 'Birthday Plush Toys', T, 'Soft teddies and an elephant, ready for a birthday.', 1], ['vintage-car', 'Vintage Model Car', T, 'Old-style model car in deep maroon.', 1],
+    ['green-jeep', 'Green Off-road Model', T, 'Model off-roader with a roof rack and spare wheel.', 1], ['grey-car', 'Grey Model Car', T, 'Model car with fine detail, one of many colours on the shelf.', 1],
+    ['police-bike', 'Police Bike', T, 'Large toy police motorbike.', 1],
+  ].forEach(([id, name, category, description, wide, saleOnly]) => { P[id] = { id, name, category, description, wide, rent: category === F && !saleOnly, // the owner sells and rents all of this jewellery
+     shop: `assets/shop/${id}.webp` }; });
+  const POSTERS = [['Layered haram', 'strands', '#00403d'], ['Green palakka', 'palakka', '#0a6b50'], ['Bridal haram', 'bridal-long', '#a50f39'], ['Blue stone set', 'blue-set', '#1b2f8f'],
+    ['Gold bangles', 'bangles', '#c2185b'], ['Mint stone haram', 'mint-haram', '#1f7a74'], ['Ruby earrings', 'ruby-earring', '#d2401b'], ['Mango haram', 'mango', '#43208a']];
   const fan = $('#fan');
-  fan.innerHTML = POSTERS.map(([t, p, c, a, k]) => `<article class="poster ${k || ''}" style="--c:${c}"><div class="art" style="background-image:url('${a ? `assets/${a}.webp` : img(p, 800)}')"></div><h3>${t}</h3><div class="go">${waBtn(p, 'Ask', '')}<a class="round" href="${tel}" aria-label="Call about ${p.name}">${ic('phone')}</a></div></article>`).join('');
+  fan.innerHTML = POSTERS.map(([t, id, c]) => `<article class="poster" style="--c:${c}"><div class="art" style="background-image:url('${P[id].shop}')"></div><h3>${t}</h3><div class="go">${waBtn(P[id], 'Ask', '')}<a class="round" href="${tel}" aria-label="Call about ${P[id].name}">${ic('phone')}</a></div></article>`).join('');
   const cards = $$('.poster'), fanState = { at: 0, open: gsap ? 0 : 1 };
   const layFan = () => {
     const w = cards[0].offsetWidth, n = cards.length;
@@ -199,22 +204,24 @@
   let f0 = 0; drag(fan, { start: () => { f0 = fanState.at; if (fanTween) fanTween.kill(); }, move: (d) => { fanState.at = f0 - d / (cards[0].offsetWidth * .95); layFan(); }, end: (d) => fanTo(Math.abs(d) > 40 && Math.round(fanState.at) === Math.round(f0) ? Math.round(f0) - Math.sign(d) : Math.round(fanState.at)) });
 
   // ---------- the rail ----------
-  const RAIL = [['r1', 'ui/neck-royal'], ['f2'], ['r2', 'ui/neck-kundan'], ['t1'], ['f6'], ['c1'], ['r4', 'ui/neck-haram'], ['f7'], ['g1'], ['t6'], ['r3', 'ui/neck-stone'], ['f8'], ['r6'], ['t2'], ['f9'], ['g2'], ['t9'], ['t8']];
+  // [piece, cut-out]. Every piece here is the shop's own photo.
+  const RAIL = [['palakka'], ['bangles'], ['teddies'], ['blue-stone'], ['beauty-shelf'], ['vintage-car'], ['mint-choker'], ['iris-pot'], ['foundation'], ['strands'], ['ruby-earring'], ['clutches'], ['plush'], ['ruby-flower'], ['nail-polish'], ['blue-set'],
+    ['green-jeep'], ['bangles-wide'], ['heart-haram'], ['mint-haram'], ['bb-cream'], ['daisy-pot'], ['bridal-long'], ['creams'], ['stone-bangles'], ['police-bike'], ['ruby-pendant'], ['mango'], ['grey-car']];
   const CHIPS = [['', 'Everything'], ['rental jewellery', 'Bridal on rent'], ['fancy ornaments', 'Fancy ornaments'], ['cosmetics', 'Cosmetics'], ['gift accessories', 'Gifts'], ['toys', 'Toys']];
   const rail = $('#rail'), tag = $('#tag');
   $('#chips').innerHTML = CHIPS.map(([v, n], i) => `<button data-v="${v}" aria-pressed="${!i}">${n}</button>`).join('');
-  rail.innerHTML = RAIL.map(([id, a]) => `<button class="piece" data-id="${id}" data-cat="${P[id].category}"><span class="pic"><i class="${a ? 'cut' : ''}" style="background-image:url('${a ? `assets/${a}.webp` : img(P[id], 500)}')${id === 'c1' ? ';background-size:380%;background-position:78% 92%' : ''}"></i></span>${P[id].name}</button>`).join('');
+  rail.innerHTML = RAIL.map(([id, a]) => `<button class="piece${P[id].wide ? ' wide' : ''}" data-id="${id}" data-cat="${P[id].category}"><span class="pic"><i class="${a ? 'cut' : ''}" style="background-image:url('${a ? `assets/${a}.webp` : P[id].shop || img(P[id], 500)}')${id === 'c1' ? ';background-size:380%;background-position:78% 92%' : ''}"></i></span>${P[id].name}</button>`).join('');
   const pieces = $$('.piece');
   const pick = (id) => {
     const on = id && !(rail.classList.contains('picked') && $('.piece.on')?.dataset.id === id); rail.classList.toggle('picked', !!on);
     pieces.forEach((b) => { b.classList.toggle('on', on && b.dataset.id === id); b.setAttribute('aria-pressed', on && b.dataset.id === id); });
     const p = P[id];
-    tag.innerHTML = on ? `<div><h3>${p.name}</h3><p>${p.description}</p></div><p class="acts">${waBtn(p, p.category === 'rental jewellery' ? 'Book on WhatsApp' : 'Ask on WhatsApp')}<a class="btn sm ghost" href="${tel}">${ic('phone')}Call</a></p>`
+    tag.innerHTML = on ? `<div><h3>${p.name}</h3><p>${p.description}${p.rent ? ' To buy or on rent.' : ''}</p></div><p class="acts">${waBtn(p, p.category === 'rental jewellery' ? 'Book on WhatsApp' : 'Ask on WhatsApp')}<a class="btn sm ghost" href="${tel}">${ic('phone')}Call</a></p>`
       : `<div><h3>Tap a piece to ask about it</h3><p>Looking for something else? Send us a photo and we will check the shelves.</p></div><p class="acts"><a class="btn sm ruby" href="${wa('Hello Raaj Fancy, I am looking for something like this: ')}" target="_blank" rel="noopener">${ic('wa')}Send a photo</a></p>`;
   };
   function filter(v) {
     $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); pick(''); rail.scrollLeft = 0;
-    const show = pieces.filter((b) => { const s = !v || b.dataset.cat === v; b.hidden = !s; b.style.display = s ? '' : 'none'; return s; });
+    const show = pieces.filter((b) => { const s = !v || b.dataset.cat === v || (v === 'rental jewellery' && P[b.dataset.id].rent); b.hidden = !s; b.style.display = s ? '' : 'none'; return s; });
     if (gsap) gsap.fromTo(show, { x: 260, rotation: -9 }, { x: 0, rotation: 0, duration: 1.1, stagger: .05, ease: 'elastic.out(1,.62)', overwrite: true });
   }
   $('#chips').onclick = (e) => { const b = e.target.closest('button'); if (b) filter(b.dataset.v); };
