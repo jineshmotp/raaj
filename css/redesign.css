@@ -38,6 +38,7 @@ body { background: var(--ink); }
 .wave .core { fill: none; stroke-width: 1.7; }
 
 /* ---------- header ---------- */
+.announce-track { animation-duration: 72s; } /* four copies of the text, so half the track is two sets */
 .announce { background: linear-gradient(90deg, #002225, #004a4a 50%, #002225); color: #eef5f2; border-bottom: 1px solid rgba(74,150,142,.35); }
 .navbar { background: rgba(0, 24, 27, .82); border-bottom-color: rgba(74,150,142,.22); }
 .navbar.scrolled { background: rgba(0, 20, 23, .94); border-bottom-color: var(--gold-line); box-shadow: 0 10px 40px rgba(0,12,14,.6); }
