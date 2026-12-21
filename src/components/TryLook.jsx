@@ -6,6 +6,7 @@ import { Call, WhatsApp } from './Links.jsx';
 
 // One model, four sarees. model-*.webp is the same photo with the silk recoloured; jewel-*.webp is that
 // set's necklace photo, sized to her neck. Both have clear backgrounds and line up exactly.
+// smile.webp: her own face in 12 steps from calm to a small smile, laid over the photo (see .smile in ui.css).
 const N = SETS.length;
 const EVERY = 4000, REST = 8000; // ms: the look changes by itself; it waits longer after the visitor chose or swiped
 const shift = (d) => `translateX(${[0, 74, 130][Math.abs(d)] * Math.sign(d)}%) scale(${d ? .74 : 1})`;
@@ -54,6 +55,13 @@ export default function TryLook() {
     return () => c.abort();
   }, []);
 
+  // She smiles only when the visitor can see her.
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const el = row.current, io = new IntersectionObserver((es) => el.classList.toggle('seen', es[es.length - 1].isIntersecting), { threshold: .5 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+
   // The next look comes by itself while the model is on the screen. It waits while the visitor points at the sets,
   // holds the model, or moves through the buttons with the keyboard.
   useEffect(() => {
@@ -77,8 +85,8 @@ export default function TryLook() {
       <div className="look-grid wrap" ref={grid}>
         <div className="figures" id="figures" aria-hidden="true" ref={row}>
           {SETS.map((s, i) => (
-            <div key={s.id} className="fig" ref={(f) => { figs.current[i] = f; }} style={FIRST[i]} onClick={() => { if (!dragged.current) wear(i); }}>
-              <img src={`assets/ui/model-${s.id}.webp?v=3`} alt="" draggable="false" /><img className="jewel" src={`assets/ui/jewel-${s.id}.webp?v=3`} alt="" draggable="false" />
+            <div key={s.id} className={'fig' + (i === look.n ? ' worn' : '')} ref={(f) => { figs.current[i] = f; }} style={FIRST[i]} onClick={() => { if (!dragged.current) wear(i); }}>
+              <img src={`assets/ui/model-${s.id}.webp?v=3`} alt="" draggable="false" /><i className="smile" /><img className="jewel" src={`assets/ui/jewel-${s.id}.webp?v=3`} alt="" draggable="false" />
             </div>
           ))}
         </div>

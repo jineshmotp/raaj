@@ -74,6 +74,10 @@ section { position: relative; }
 /* she melts into the page at the bottom instead of ending in a straight cut */
 .fig { -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%); }
 .fig img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+/* smile.webp holds 12 pictures side by side, played like a film strip */
+.smile { position: absolute; left: 33.467%; top: 19.942%; width: 22.378%; height: 17.041%; background: url("/assets/ui/smile.webp") 0 0 / 1200% 100% no-repeat; opacity: 0; transition: background-position .4s steps(11), opacity 0s .4s; }
+.seen .worn .smile { opacity: 1; background-position: 100% 0; transition: background-position .75s steps(11) .9s, opacity 0s .9s; }
+@media (prefers-reduced-motion: reduce) { .smile { display: none; } }
 .sets { position: relative; z-index: 4; display: grid; gap: 10px; }
 .set { border-radius: 20px; background: #fff; border: 1.5px solid #d5e2de; overflow: hidden; transition: border-color .3s; }
 .set.on { border-color: var(--gold); }
