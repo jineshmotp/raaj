@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { SETS } from '../data/pieces.js';
 import { gsap } from '../lib/gsap.js';
-import { reduce } from '../lib/util.js';
+import { life, portrait, smileAt } from '../lib/alive.js';
+import { clamp, ease, reduce } from '../lib/util.js';
 import { Call, WhatsApp } from './Links.jsx';
 
 // One model, four sarees. model-*.webp is the same photo with the silk recoloured; jewel-*.webp is that
 // set's necklace photo, sized to her neck. Both have clear backgrounds and line up exactly.
-// smile.webp: her own face in 12 steps from calm to a small smile, laid over the photo (see .smile in ui.css).
 const N = SETS.length;
 const EVERY = 4000, REST = 8000; // ms: the look changes by itself; it waits longer after the visitor chose or swiped
 const shift = (d) => `translateX(${[0, 74, 130][Math.abs(d)] * Math.sign(d)}%) scale(${d ? .74 : 1})`;
@@ -55,11 +55,35 @@ export default function TryLook() {
     return () => c.abort();
   }, []);
 
-  // She smiles only when the visitor can see her.
+  // She lives only while the visitor can see her: the figure in the middle blinks, breathes, moves her head and smiles
+  // (lib/alive.js). The canvas covers her photo; the necklace is a picture of its own and rises with the breath.
+  const worn = useRef(0); worn.current = look.n;
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return undefined;
-    const el = row.current, io = new IntersectionObserver((es) => el.classList.toggle('seen', es[es.length - 1].isIntersecting), { threshold: .5 });
-    io.observe(el); return () => io.disconnect();
+    if (reduce || !('IntersectionObserver' in window)) return undefined;
+    const next = life(), people = figs.current.map((el) => ({ el, body: el.querySelector('.body'), jewels: el.querySelector('.jewels'), canvas: el.querySelector('canvas'), art: null, tried: false, on: 0, since: 0 }));
+    let raf = 0, last = 0, seen = false, gone = false, making = false, sharp = 1, slow = 0;
+    const make = async (p) => { making = p.tried = true; try { p.art = await portrait(p.canvas, p.body); } catch { /* the still picture stays */ } making = false; };
+    const rest = (p) => { p.on = 0; p.el.classList.remove('live'); p.jewels.style.transform = ''; };
+    const frame = (t) => {
+      const dt = Math.min(100, t - (last || t)), pose = next(t); last = t;
+      // a slow phone gets a smaller canvas
+      slow = clamp(slow + (dt > 28 ? 1 : -.5), 0, 40); if (slow === 40 && sharp === 1) { sharp = .6; slow = 0; }
+      people.forEach((p, i) => {
+        const mid = i === worn.current; if (!p.art) return;
+        if (p.art.lost) { rest(p); p.art = null; return; }
+        if (mid && !p.on) p.since = t;
+        p.on = clamp(p.on + (mid ? dt / 700 : -dt / 450), 0, 1); if (!p.on) { if (p.el.classList.contains('live')) rest(p); return; }
+        const k = ease(p.on), smile = smileAt(t - p.since) * k;
+        p.art.draw({ tilt: pose.tilt * k, yaw: pose.yaw * k, nod: pose.nod * k, breath: pose.breath * k, swing: pose.swing * k, shut: k > .5 ? pose.shut : 0, smile }, sharp);
+        p.jewels.style.transform = `translateY(${(-pose.breath * k / 13.79).toFixed(4)}%)`; p.el.classList.add('live');
+      });
+      // the picture in the middle first, then the others, one at a time
+      if (!making) { const p = people[worn.current].tried ? people.find((x) => !x.tried) : people[worn.current]; if (p) make(p); }
+      if (seen && !gone) raf = requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver((es) => { const now = es[es.length - 1].isIntersecting; if (now === seen) return; seen = now; last = 0; cancelAnimationFrame(raf); if (now) raf = requestAnimationFrame(frame); }, { threshold: .15 });
+    io.observe(row.current);
+    return () => { gone = true; cancelAnimationFrame(raf); io.disconnect(); people.forEach(rest); };
   }, []);
 
   // The next look comes by itself while the model is on the screen. It waits while the visitor points at the sets,
@@ -85,8 +109,8 @@ export default function TryLook() {
       <div className="look-grid wrap" ref={grid}>
         <div className="figures" id="figures" aria-hidden="true" ref={row}>
           {SETS.map((s, i) => (
-            <div key={s.id} className={'fig' + (i === look.n ? ' worn' : '')} ref={(f) => { figs.current[i] = f; }} style={FIRST[i]} onClick={() => { if (!dragged.current) wear(i); }}>
-              <img src={`assets/ui/model-${s.id}.webp?v=3`} alt="" draggable="false" /><i className="smile" /><img className="jewel" src={`assets/ui/jewel-${s.id}.webp?v=3`} alt="" draggable="false" />
+            <div key={s.id} className="fig" ref={(f) => { figs.current[i] = f; }} style={FIRST[i]} onClick={() => { if (!dragged.current) wear(i); }}>
+              <img className="body" src={`assets/ui/model-${s.id}.webp?v=3`} alt="" draggable="false" /><canvas /><span className="jewels"><img className="jewel" src={`assets/ui/jewel-${s.id}.webp?v=3`} alt="" draggable="false" /></span>
             </div>
           ))}
         </div>
