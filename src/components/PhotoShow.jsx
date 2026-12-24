@@ -50,7 +50,7 @@ export default function PhotoShow({ photos, at, onGo, busy, onOpen, open }) {
     <div className={'show' + (paused ? ' waits' : '')} id="photos" role="group" aria-roledescription="slideshow" aria-label="Inauguration photos" ref={frame}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') hold('over', true); }} onPointerLeave={() => hold('over', false)} onPointerDown={() => hold('held', true)}
       onFocus={(e) => hold('focus', e.target.matches(':focus-visible'))} onBlur={() => hold('focus', false)}>
-      <button className="tile show-photo" ref={open} aria-label={`Open the photo: ${photo.cap}`} onClick={() => onOpen(photo.i)}>
+      <button className="tile show-photo" ref={open} aria-label={`Open the photo: ${photo.cap}`} onClick={onOpen}>
         {shown.was >= 0 && <Layer key={shown.was} photo={photos[shown.was]} name="old" />}
         <Layer key={shown.now} photo={photos[shown.now]} name={shown.was < 0 ? 'first' : 'new'} />
       </button>
