@@ -8,7 +8,7 @@ import Icon from './Icon.jsx';
 const N = MOMENTS.length;
 
 // Any inauguration photo, or the film, on the full screen. dir: 0 opens out of its tile, 1 and -1 slide in from a side.
-export default function Gallery({ start, tiles, onClosed }) {
+export default function Gallery({ start, tileOf, onClosed }) {
   const [at, setAt] = useState({ g: start, dir: 0 }), { g, dir } = at, item = MOMENTS[g];
   const box = useRef(null), stage = useRef(null), media = useRef(null), x = useRef(null), thumbs = useRef([]);
   const step = (d) => setAt((a) => ({ g: (a.g + d + N) % N, dir: d }));
@@ -23,7 +23,7 @@ export default function Gallery({ start, tiles, onClosed }) {
     if (item.video) el.play().catch(() => {}); // the visitor tapped, so it may start with sound
     thumbs.current[g].scrollIntoView({ block: 'nearest', inline: 'center' });
     if (reduce || !el.animate) return;
-    const r = tiles.current[g].getBoundingClientRect(), from = dir ? `translateX(${dir * 70}px)` : `translate(${r.left + r.width / 2 - innerWidth / 2}px, ${r.top + r.height / 2 - innerHeight / 2}px) scale(.35)`;
+    const r = tileOf(g).getBoundingClientRect(), from = dir ? `translateX(${dir * 70}px)` : `translate(${r.left + r.width / 2 - innerWidth / 2}px, ${r.top + r.height / 2 - innerHeight / 2}px) scale(.35)`;
     el.animate([{ transform: from, opacity: dir ? 0 : .3 }, { transform: 'none', opacity: 1 }], { duration: dir ? 320 : 460, easing: 'cubic-bezier(.22,.8,.2,1)' });
   }, [at]); // eslint-disable-line
   useDrag(stage, {

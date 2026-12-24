@@ -125,10 +125,12 @@ section { position: relative; }
 
 /* ---------- inauguration ---------- */
 .moments { padding-block: clamp(60px, 8vw, 110px); }
-.film { display: grid; grid-template-columns: 1.25fr .55fr .55fr 1.25fr; grid-template-rows: repeat(6, clamp(80px, 8.4vw, 122px)); grid-auto-rows: clamp(260px, 28vw, 410px); gap: 14px; }
-.film > * { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; overflow: hidden; }
-.film > :nth-child(1) { grid-area: 1/1/4/2; } .film > :nth-child(2) { grid-area: 4/1/7/2; } .film-main { grid-area: 1/2/7/4; position: relative; background: var(--teal); }
-.film > :nth-child(4) { grid-area: 1/4/3/5; } .film > :nth-child(5) { grid-area: 3/4/5/5; } .film > :nth-child(5) img { object-position: 50% 40%; } .film > :nth-child(6) { grid-area: 5/4/7/5; } .film > :nth-child(6) img { object-position: 50% 62%; } .film > :nth-child(7) { grid-area: 7/1/8/3; } .film > :nth-child(8) { grid-area: 7/3/8/5; }
+.head .side { display: flex; align-items: end; gap: 28px; }
+/* --h: the height of the film and of the photos, however many there are */
+.film { --h: min(41vw, 640px); display: flex; gap: 14px; }
+.film-main { position: relative; flex: none; height: var(--h); aspect-ratio: 9/16; border-radius: 18px; overflow: hidden; background: var(--teal); }
+.photos { position: relative; flex: 1; min-width: 0; display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; border-radius: 18px; scrollbar-width: none; user-select: none; } .photos::-webkit-scrollbar { display: none; }
+.photos .tile { flex: none; height: var(--h); aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; } .photos .tall { aspect-ratio: 3/4; } .photos .tile:focus-visible { outline-offset: -5px; }
 .tile { display: block; cursor: zoom-in; } .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); } .tile:hover img { transform: scale(1.05); }
 .film-open { position: absolute; inset: 0; width: 100%; height: 100%; } .film-open:focus-visible { outline-offset: -5px; border-radius: 18px; }
 /* full-screen gallery */
@@ -214,9 +216,10 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; ma
   .hero { height: 380vh; }
   .arch { flex-basis: 44vw; font-size: 21px; }
   .look { --fh: 118vw; }
-  .pick .arrows, .display .arrows { display: none; }
+  .pick .arrows, .display .arrows, .moments .arrows { display: none; }
   .fan { height: 400px; } .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .chips button { flex: none; }
-  .film { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: auto; } .film > * { grid-area: auto !important; aspect-ratio: 4/3; height: auto; } .film > .film-main { grid-column: 1/-1 !important; order: -1; aspect-ratio: 4/5; } .film > :last-child { grid-column: 1/-1 !important; aspect-ratio: 4/3; }
+  .film { --h: 60vw; flex-direction: column; } .film-main { width: 100%; height: auto; aspect-ratio: 4/5; }
+  .photos { flex: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); border-radius: 0; }
   .gal-stage { padding: 76px 10px 8px; } .gal-p, .gal-n { top: auto; bottom: 92px; } .gal-foot p { padding-inline: 56px; min-height: 52px; display: grid; place-items: center; } .gal-thumbs button { width: 50px; height: 44px; } .gal-thumbs { gap: 7px; }
   .tag .btn { flex: 1; } .tag .acts { width: 100%; }
   .visit .btn { flex: 1 1 100%; } .visit .acts { width: 100%; } .map { height: 280px; } .facts { grid-template-columns: 1fr; } .facts .num, .facts .mail { padding-block: 7px 5px; } footer span { margin-left: 0; } footer { justify-content: space-between; }
