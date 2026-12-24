@@ -52,11 +52,12 @@ export function useRoll(ref, speed = .04) {
 }
 
 // A silent video that plays only while it is on the screen.
-export function usePlayInView(ref) {
+export function usePlayInView(ref, on = true) {
   useEffect(() => {
     const v = ref.current; v.muted = true;
-    if (reduce || !('IntersectionObserver' in window)) return undefined;
+    if (!on) v.pause();
+    if (!on || reduce || !('IntersectionObserver' in window)) return undefined;
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .3 });
     io.observe(v); return () => io.disconnect();
-  }, [ref]);
+  }, [ref, on]);
 }

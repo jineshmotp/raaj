@@ -172,6 +172,7 @@ html.lock { overflow: hidden; }
 @keyframes reel-light { 0%, 70% { translate: -110% 0; } 92%, 100% { translate: 110% 0; } }
 .reel:hover, .reel:focus-visible { transform: translateZ(60px); box-shadow: 0 0 0 3px var(--gold-hi), 0 18px 40px rgba(120,80,10,.35); }
 .reel video { width: 100%; height: 100%; object-fit: cover; }
+.dots { display: none; }
 
 /* ---------- visit ---------- */
 .visit { margin: 0 clamp(10px, 2.4vw, 36px) 26px; padding: clamp(26px, 3.6vw, 56px) clamp(20px, 4vw, 64px) 22px; border-radius: clamp(24px, 3vw, 44px); background: radial-gradient(70% 90% at 14% 40%, #0d625c, transparent 70%), var(--teal); color: #fff; }
@@ -216,8 +217,14 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; ma
 @media (max-width: 1240px) { .facts { grid-template-columns: 1.15fr 1fr; } .facts > :first-child { grid-column: 1/-1; } }
 @media (max-width: 900px) {
   .look-grid { grid-template-columns: minmax(0, 1fr); } .visit-grid { grid-template-columns: minmax(0, 1fr); } .front .frame { flex: none; width: min(74%, 340px); aspect-ratio: 3/3.9; margin-inline: auto; } .visit-top { justify-content: flex-start; }
-  .curve { justify-content: flex-start; overflow-x: auto; padding: 12px var(--gut); scroll-snap-type: x mandatory; scrollbar-width: none; perspective: none; } .curve::-webkit-scrollbar { display: none; }
-  .reel { width: 230px; scroll-snap-align: center; transform: translateX(calc((1 - var(--open)) * (var(--d) + 2) * -170px)) rotate(calc((1 - var(--open)) * 6deg)); }
+  /* one reel in the middle, faded ones at its sides: the places of the model in TryLook.jsx */
+  .curve { --w: min(62vw, 300px); display: block; position: relative; height: calc(var(--w) * 1.6667); margin-top: 12px; perspective: none; touch-action: pan-y; user-select: none; }
+  .curve .reel { --x: 0; --s: 1; position: absolute; left: 50%; bottom: 0; width: var(--w); margin-left: calc(var(--w) / -2); z-index: 1; transform-origin: 50% 100%; transform: translateX(calc(var(--x) * var(--open) * 1%)) scale(var(--s)) rotate(calc((1 - var(--open)) * 6deg)); transition: transform .9s var(--ease), filter .7s, opacity .55s; -webkit-touch-callout: none; }
+  .curve [data-place="0"] { z-index: 3; box-shadow: 0 18px 40px rgba(0,40,40,.22); }
+  .curve [data-place="1"] { --x: 74; } .curve [data-place="-1"] { --x: -74; } .curve [data-place="2"] { --x: 130; } .curve [data-place="-2"] { --x: -130; }
+  .curve .reel:not([data-place="0"]) { --s: .74; opacity: .55; filter: blur(2.5px) saturate(.8); } .curve [data-place="2"], .curve [data-place="-2"] { opacity: 0 !important; pointer-events: none; }
+  .curve.opening .reel { transition: none; }
+  .dots { display: flex; justify-content: center; margin-top: 22px; } .dots button { width: 26px; height: 28px; display: grid; place-items: center; } .dots button::before { content: ''; width: 8px; height: 8px; border-radius: 8px; background: #b9cbc6; transition: width .4s var(--ease), background .3s; } .dots [aria-current=true]::before { width: 20px; background: var(--gold); }
 }
 @media (max-width: 700px) {
   body { padding-bottom: 66px; font-size: 16px; } .ticker { display: none; }
