@@ -18,7 +18,7 @@ export const NEWS = ['Open all 7 days', 'Bridal jewellery on rent', 'Gold coveri
 // Short silent clips of real @raaj.fancy reels. A tap opens the Instagram profile.
 export const REELS = [1, 2, 3, 4, 5].map((n) => ({ video: `assets/reels/reel${n}.mp4`, poster: `assets/reels/reel${n}.jpg` }));
 
-// The inauguration, in the order of the gallery. The film stands beside the row of photos. tall: a portrait photo.
+// The inauguration, in the order of the gallery. The film stands beside the photos. tall: a portrait photo.
 export const MOMENTS = [
   { full: 'assets/opening/01.jpg', cap: 'The Raaj Fancy shop front at Peak Vista Tower' },
   { full: 'assets/opening/02.jpg', cap: 'The first sale at the counter' },

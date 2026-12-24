@@ -21,7 +21,6 @@ export function useDrag(ref, handlers, enabled = () => true) {
 
 // A row that scrolls by itself without an end. Its children come in equal copies, marked data-copy="0", "1", "2"...
 // It waits while a visitor drags, scrolls or tabs through it. speed: px in a millisecond.
-// Returns step(1 or -1), to the next or previous child, and show(child), which brings a child of copy 1 to the start of the row.
 export function useRoll(ref, speed = .04) {
   const m = useRef({ pos: 0, loop: 0, hold: 0, held: false, from: 0 }).current;
   useEffect(() => {
@@ -43,25 +42,13 @@ export function useRoll(ref, speed = .04) {
     };
     const watch = (on) => { if (on === seen) return; seen = on; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(roll); };
     let io; if ('IntersectionObserver' in window) { io = new IntersectionObserver((es) => watch(es[es.length - 1].isIntersecting)); io.observe(r); } else watch(true);
-    r.addEventListener('scroll', () => { if (Math.abs(r.scrollLeft - m.pos) > 2) { m.pos = r.scrollLeft; m.hold = Math.max(m.hold, performance.now() + 1200); } }, o);
+    r.addEventListener('scroll', () => { if (Math.abs(r.scrollLeft - m.pos) > 2) { m.pos = r.scrollLeft; m.hold = performance.now() + 1200; } }, o);
     r.addEventListener('pointerdown', () => { m.held = true; }, o);
     ['pointerup', 'pointercancel'].forEach((e) => addEventListener(e, (x) => { if (x.pointerType !== 'touch') m.held = false; }, o));
     ['touchend', 'touchcancel'].forEach((e) => addEventListener(e, () => { if (m.held) { m.held = false; m.hold = performance.now() + 600; } }, o));
     return () => { c.abort(); io?.disconnect(); cancelAnimationFrame(raf); };
   }, [ref, m, speed]);
   useDrag(ref, { start: () => { m.from = ref.current.scrollLeft; }, move: (d) => { ref.current.scrollLeft = m.from - d; } }, () => matchMedia('(pointer: fine)').matches);
-  return useRef({
-    step(d) {
-      const r = ref.current, inset = r.firstElementChild.offsetLeft, at = m.loop + ((r.scrollLeft - m.loop) % m.loop + m.loop) % m.loop;
-      r.scrollLeft = m.pos = at; m.hold = performance.now() + 3000;
-      const stops = [...r.children].map((k) => k.offsetLeft - inset), to = d > 0 ? stops.find((x) => x > at + 8) : stops.findLast((x) => x < at - 8);
-      r.scrollTo({ left: to, behavior: reduce ? 'auto' : 'smooth' });
-    },
-    show(child) {
-      const r = ref.current; m.hold = performance.now() + 3000;
-      r.scrollLeft = m.pos = child.offsetLeft - r.firstElementChild.offsetLeft;
-    },
-  }).current;
 }
 
 // A silent video that plays only while it is on the screen.
