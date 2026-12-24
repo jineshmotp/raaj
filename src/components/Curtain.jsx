@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { clamp, mix, reduce } from '../lib/util.js';
+import { life, portrait, smileAt } from '../lib/alive.js';
+import { clamp, ease, mix, reduce } from '../lib/util.js';
 
-const HOLD = 1300, DUR = 2300;
+const HOLD = 1300, ALIVE = 2700, DUR = 2300; // ms: wait with a still model, or with a living one; the opening
 
 // Plain peacock silk: one colour, only folds and shade. Each half is drawn as narrow strips that bunch into folds as the cloth gathers.
 function draw(cv) {
@@ -26,37 +27,47 @@ function draw(cv) {
   return { size, both: (o, v, n) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); half(1, o, v * W * .16, n / 900); half(-1, o, v * W * .16, n / 900 + 1); } };
 }
 
-// The curtain opens once, when the page is entered at the top. The model stands in front of it, so the opening never cuts
+// The curtain opens once, when the page is entered at the top. First the model blinks, turns her head a little and
+// smiles (lib/alive.js); then it opens. A touch or a key opens it at once. She stands in front of it, so the opening never cuts
 // her face: she fades first, then the silk parts. Same two files as in TryLook, so nothing extra is loaded.
 export default function Curtain({ camera }) {
-  const [shown, setShown] = useState(false), [going, setGoing] = useState(false), [ready, setReady] = useState(false), canvas = useRef(null), her = useRef(null);
+  const [shown, setShown] = useState(false), [going, setGoing] = useState(false), [ready, setReady] = useState(false), canvas = useRef(null), her = useRef(null), live = useRef(null), jewel = useRef(null);
   const unveil = () => document.documentElement.classList.remove('veil');
 
   useEffect(() => { if (!reduce && scrollY < 40 && !location.hash) setShown(true); else unveil(); }, []);
   useEffect(() => {
     if (!shown) return undefined;
     const cam = camera.current, cloth = draw(canvas.current), c = new AbortController();
-    let raf = 0, start = 0; const t0 = performance.now();
+    const move = life(); let raf = 0, start = 0, gone = false, art = null, born = 0, still = false; const t0 = performance.now(); // born: when she came alive
+    portrait(live.current, her.current).then((a) => { if (gone) return; art = a; still = !a; }, () => { still = true; });
+    const act = (n) => {
+      if (art.lost) { art = null; still = true; live.current.style.visibility = ''; her.current.style.visibility = ''; jewel.current.style.transform = ''; return; }
+      born ||= n; const t = n - born, k = ease(clamp(t / 700, 0, 1)), m = move(t + 8600); // from here her head turns the most
+      art.draw({ tilt: m.tilt * k, yaw: m.yaw * k, nod: m.nod * k, breath: m.breath * k, swing: m.swing * k, shut: m.shut, smile: smileAt(t - 450) });
+      jewel.current.style.transform = `translateY(${(-m.breath * k / 13.79).toFixed(4)}%)`; live.current.style.visibility = 'visible'; her.current.style.visibility = 'hidden';
+    };
     cam.push = 1; cam.view(); addEventListener('resize', cloth.size, { signal: c.signal });
     const go = () => { if (!start) { start = performance.now(); setGoing(true); } };
     ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach((e) => addEventListener(e, go, { once: true, passive: true, signal: c.signal }));
     const frame = (n) => {
-      // it waits for the shop photo, and a little for the model
-      if (!start && ((n - t0 > HOLD && cam.shot.complete && (her.current?.complete || n - t0 > 2500)) || n - t0 > 5000)) go();
+      if (art && (!start || n - start < 500)) act(n);
+      // it waits for the shop photo and for her smile; on a slow line it does not wait for the model
+      const w = n - t0, done = born && !still ? n - born > ALIVE : w > HOLD && (still || w > 2500);
+      if (!start && ((done && cam.shot.complete) || w > (born ? 7000 : 5000))) go();
       const p = start ? clamp((n - start) / DUR, 0, 1) : 0, o = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       cloth.both(o, Math.sin(p * Math.PI), n); unveil();
       cam.push = 1 - o; if (!cam.moving) cam.view();
       if (p < 1) raf = requestAnimationFrame(frame); else setShown(false);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); c.abort(); cam.push = 0; };
+    return () => { gone = true; cancelAnimationFrame(raf); c.abort(); cam.push = 0; };
   }, [shown, camera]);
 
   if (!shown) return null;
   return (
     <div className={'curtain' + (going ? ' go' : '')} aria-hidden="true" style={going ? { pointerEvents: 'none' } : undefined}>
       <canvas ref={canvas} />
-      <div className={'her' + (ready ? ' in' : '')}><img ref={her} src="assets/ui/model-haram.webp?v=3" alt="" onLoad={() => setReady(true)} /><img src="assets/ui/jewel-haram.webp?v=3" alt="" /></div>
+      <div className={'her' + (ready ? ' in' : '')}><img ref={her} src="assets/ui/model-haram.webp?v=3" alt="" onLoad={() => setReady(true)} /><canvas ref={live} /><img ref={jewel} src="assets/ui/jewel-haram.webp?v=3" alt="" /></div>
       <i className="seal" />
     </div>
   );
