@@ -3,8 +3,8 @@ import { clamp, ease, mix, reduce } from '../lib/util.js';
 
 // One camera walk through the shop photo, driven by the scroll.
 // Each stop: the point of the photo to look at (x, y) and the zoom.
-const WIDE = [[.52, .5, 1.02], [.17, .5, 2], [.68, .47, 1.75], [.9, .33, 2.05]];
-const TALL = [[.46, .5, 1], [.16, .5, 1.45], [.72, .47, 1.3], [.91, .32, 1.45]];
+const WIDE = [[.52, .5, 1.02], [.54, .5, 1.9], [.76, .56, 1.8], [.17, .3, 1.75]];
+const TALL = [[.5, .5, 1], [.54, .5, 1.5], [.75, .56, 1.35], [.18, .32, 1.35]];
 
 export default function Hero({ camera }) {
   const hero = useRef(null), shot = useRef(null), [step, setStep] = useState(0);
@@ -35,7 +35,7 @@ export default function Hero({ camera }) {
   return (
     <section className="hero" id="top" aria-label="Inside the shop" ref={hero}>
       <div className="stage">
-        <img className="shot" id="shot" ref={shot} src="assets/ui/store-2x.webp" width="2400" height="1800" alt="Inside Raaj Fancy: necklace sets, cosmetics, gifts and soft toys on lit shelves" fetchPriority="high" />
+        <img className="shot" id="shot" ref={shot} src="assets/ui/shop-inside.webp" width="2400" height="1800" alt="Inside Raaj Fancy: necklace sets on the back wall, bangles, cosmetics, toys and gifts on green shelves" fetchPriority="high" />
         <div className="shade" />
         <div className="lines">
           <div className={line(0)}><h1>Style your life at Raaj Fancy.</h1><p>Fancy ornaments, bridal sets on rent, cosmetics, gifts and toys, all in one shop at Kothakurssi.</p>

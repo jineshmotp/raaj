@@ -26,6 +26,8 @@ export const MOMENTS = [
   { full: 'assets/opening/03.jpg', cap: 'Handing over the first purchase' },
   { full: 'assets/opening/04.jpg?v=2', cap: 'Family and guests inside the shop' },
   { full: 'assets/opening/05.jpg', cap: 'Children at the counter beside the lit lamp' },
+  { full: 'assets/opening/07.jpg', cap: 'The shop front, with toys, gifts and flowers in the windows' },
+  { full: 'assets/opening/08.jpg', cap: 'Inside the shop, with necklace sets on the back wall' },
 ];
 
 const photo = (id, w = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&auto=format&fit=crop&q=80`;

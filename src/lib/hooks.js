@@ -14,9 +14,41 @@ export function useDrag(ref, handlers, enabled = () => true) {
     on(window, 'pointermove', (e) => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 6) moved = true; if (moved) h.current.move?.(dx); });
     const up = () => { if (x0 === null) return; x0 = null; if (moved) h.current.end?.(dx); };
     on(window, 'pointerup', up); on(window, 'pointercancel', up);
-    on(el, 'click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, { capture: true });
+    on(el, 'click', (e) => { if (moved) { moved = false; e.preventDefault(); e.stopPropagation(); } }, { capture: true });
     return () => c.abort();
   }, []); // eslint-disable-line
+}
+
+// A row that scrolls by itself without an end. Its children come in equal copies, marked data-copy="0", "1", "2"...
+// It waits while a visitor drags, scrolls or tabs through it. speed: px in a millisecond.
+export function useRoll(ref, speed = .04) {
+  const m = useRef({ pos: 0, loop: 0, hold: 0, held: false, from: 0 }).current;
+  useEffect(() => {
+    const r = ref.current, c = new AbortController(), o = { signal: c.signal, passive: true };
+    let raf = 0, last = 0, seen = false, wide = innerWidth;
+    const measure = () => {
+      const at = (k) => r.querySelector(`[data-copy="${k}"]`).offsetLeft, was = m.loop ? (m.pos - m.loop) / m.loop : 0;
+      m.loop = at(2) - at(1); m.pos = m.loop * (1 + was); r.scrollLeft = m.pos;
+    };
+    measure(); addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; measure(); } }, o);
+    const roll = (t) => {
+      const dt = Math.min(60, t - (last || t)); last = t;
+      if (!m.held && t > m.hold) {
+        if (!reduce && !document.hidden && !r.querySelector(':focus-visible')) m.pos += dt * speed;
+        m.pos = m.loop + ((m.pos - m.loop) % m.loop + m.loop) % m.loop;
+        if (Math.abs(r.scrollLeft - m.pos) > .4) r.scrollLeft = m.pos;
+      }
+      raf = requestAnimationFrame(roll);
+    };
+    const watch = (on) => { if (on === seen) return; seen = on; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(roll); };
+    let io; if ('IntersectionObserver' in window) { io = new IntersectionObserver((es) => watch(es[es.length - 1].isIntersecting)); io.observe(r); } else watch(true);
+    r.addEventListener('scroll', () => { if (Math.abs(r.scrollLeft - m.pos) > 2) { m.pos = r.scrollLeft; m.hold = performance.now() + 1200; } }, o);
+    r.addEventListener('pointerdown', () => { m.held = true; }, o);
+    ['pointerup', 'pointercancel'].forEach((e) => addEventListener(e, (x) => { if (x.pointerType !== 'touch') m.held = false; }, o));
+    ['touchend', 'touchcancel'].forEach((e) => addEventListener(e, () => { if (m.held) { m.held = false; m.hold = performance.now() + 600; } }, o));
+    return () => { c.abort(); io?.disconnect(); cancelAnimationFrame(raf); };
+  }, [ref, m, speed]);
+  useDrag(ref, { start: () => { m.from = ref.current.scrollLeft; }, move: (d) => { ref.current.scrollLeft = m.from - d; } }, () => matchMedia('(pointer: fine)').matches);
 }
 
 // A silent video that plays only while it is on the screen.
