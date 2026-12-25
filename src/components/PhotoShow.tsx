@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { useDrag } from '../lib/hooks.js';
-import { clamp, reduce } from '../lib/util.js';
-import { Arrows } from './Links.jsx';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import type { Moment } from '../data/shop.ts';
+import { useDrag } from '../lib/hooks.ts';
+import { clamp, reduce } from '../lib/util.ts';
+import { Arrows } from './Links.tsx';
 
-function Layer({ photo, name }) {
+function Layer({ photo, name }: { photo: Moment; name: 'first' | 'old' | 'new' }) {
   return (
     <span className={'layer ' + name + (photo.tall ? ' tall' : '')}>
       {/* a portrait photo stays whole, and a soft copy of it fills the sides */}
@@ -12,19 +13,23 @@ function Layer({ photo, name }) {
   );
 }
 
+// Why the slideshow waits.
+type Why = 'away' | 'hidden' | 'held' | 'over' | 'focus';
+type Props = { photos: Moment[]; at: number; onGo: (i: number) => void; busy: boolean; onOpen: () => void; open: RefObject<HTMLButtonElement | null> };
+
 // One photo stands still in the frame; after a few seconds the next one comes, without an end. The gold line under the
 // small photo of the current one is the clock (see .marks in ui.css): when it is full, the next photo comes.
 // at: the photo shown; onGo(i): asks for another; busy: the gallery is open; open: the button that opens it.
-export default function PhotoShow({ photos, at, onGo, busy, onOpen, open }) {
-  const N = photos.length, frame = useRef(null), marks = useRef(null), want = useRef(0);
+export default function PhotoShow({ photos, at, onGo, busy, onOpen, open }: Props) {
+  const N = photos.length, frame = useRef<HTMLDivElement>(null), marks = useRef<HTMLDivElement>(null), want = useRef(0);
   const [shown, setShown] = useState({ now: at, was: -1 }); // two layers: the new photo fades in over the last one
-  const [auto, setAuto] = useState(false), [wait, setWait] = useState({ away: true });
-  const hold = (why, on) => setWait((w) => (!!w[why] === on ? w : { ...w, [why]: on }));
+  const [auto, setAuto] = useState(false), [wait, setWait] = useState<Partial<Record<Why, boolean>>>({ away: true });
+  const hold = (why: Why, on: boolean) => setWait((w) => (!!w[why] === on ? w : { ...w, [why]: on }));
   const paused = busy || Object.values(wait).some(Boolean);
   if (shown.now !== at) setShown({ now: at, was: shown.now });
 
   // The next photo is loaded first, so the frame is never empty.
-  const go = (i) => {
+  const go = (i: number) => {
     const to = (i + N) % N, turn = ++want.current, im = new Image();
     im.src = photos[to].full; im.decode().catch(() => {}).then(() => { if (turn === want.current) onGo(to); });
   };
@@ -36,14 +41,14 @@ export default function PhotoShow({ photos, at, onGo, busy, onOpen, open }) {
     document.addEventListener('visibilitychange', () => hold('hidden', document.hidden), o);
     ['pointerup', 'pointercancel'].forEach((e) => addEventListener(e, () => hold('held', false), o));
     if (!('IntersectionObserver' in window)) { hold('away', false); return () => c.abort(); }
-    const io = new IntersectionObserver((es) => hold('away', !es[es.length - 1].isIntersecting), { threshold: .4 }); io.observe(frame.current);
+    const io = new IntersectionObserver((es) => hold('away', !es[es.length - 1].isIntersecting), { threshold: .4 }); io.observe(frame.current!);
     return () => { c.abort(); io.disconnect(); };
   }, []);
   useEffect(() => { // keep the current small photo in sight, without moving the page
-    const m = marks.current, b = m.children[at]; m.scrollTo({ left: b.offsetLeft - (m.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    const m = marks.current!, b = m.children[at] as HTMLElement; m.scrollTo({ left: b.offsetLeft - (m.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   }, [at]);
 
-  const pull = (d) => frame.current.style.setProperty('--pull', `${clamp(d * .35, -60, 60)}px`);
+  const pull = (d: number) => frame.current!.style.setProperty('--pull', `${clamp(d * .35, -60, 60)}px`);
   useDrag(open, { move: pull, end: (d) => { pull(0); if (Math.abs(d) > 40) go(at - Math.sign(d)); } });
 
   return (

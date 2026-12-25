@@ -1,3 +1,5 @@
+import type { Category } from './pieces.ts';
+
 // Shop details. Change them here; the whole page follows.
 export const SHOP = {
   address: 'Peak Vista Tower, Near Bus Stop, Kothakurssi, Panamanna, Kerala - 679501',
@@ -15,11 +17,15 @@ export const SHOP = {
 
 export const NEWS = ['Open all 7 days', 'Bridal jewellery on rent', 'Gold covering ornaments', 'Genuine cosmetics', 'Gifts and toys', `WhatsApp ${SHOP.primaryPhone}`, SHOP.shortAddress];
 
+export type Reel = { video: string; poster: string };
+export type Moment = { full: string; cap: string; video?: string; tall?: boolean };
+export type Mood = { name: string; note: string; image: string; at?: string; size?: string; href?: string; cat?: Category };
+
 // Short silent clips of real @raaj.fancy reels. A tap opens the Instagram profile.
-export const REELS = [1, 2, 3, 4, 5].map((n) => ({ video: `assets/reels/reel${n}.mp4`, poster: `assets/reels/reel${n}.jpg` }));
+export const REELS: Reel[] = [1, 2, 3, 4, 5].map((n) => ({ video: `assets/reels/reel${n}.mp4`, poster: `assets/reels/reel${n}.jpg` }));
 
 // The inauguration, in the order they are shown: outside from far, the shop front, inside, people, then purchases. The film stands beside the photos and opens alone. tall: a portrait photo.
-export const MOMENTS = [
+export const MOMENTS: Moment[] = [
   { full: 'assets/opening/06.jpg', video: 'assets/opening/06.mp4?v=2', cap: 'The inauguration film' },
   { full: 'assets/opening/01.jpg', cap: 'The Raaj Fancy shop front at Peak Vista Tower' },
   { full: 'assets/opening/07.jpg', cap: 'The shop front, with toys, gifts and flowers in the windows' },
@@ -30,9 +36,9 @@ export const MOMENTS = [
   { full: 'assets/opening/03.jpg', cap: 'Handing over the first purchase' },
 ];
 
-const photo = (id, w = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&auto=format&fit=crop&q=80`;
+const photo = (id: string, w = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&auto=format&fit=crop&q=80`;
 // href: a section to open. cat: the pieces to show on the rail.
-export const MOODS = [
+export const MOODS: Mood[] = [
   { name: 'Bridal', note: 'Sets on rent', image: photo('1600685890506-593fdf55949b', 500), href: '#look' },
   { name: 'Temple', note: 'Classic gold tones', image: photo('1601121141461-9d6647bca1ed'), at: '22% 50%', cat: 'rental jewellery' },
   { name: 'Fancy ornaments', note: 'Bangles, jhumkas, clips', image: photo('1690175867343-2af70ea57537'), at: '62% 50%', cat: 'fancy ornaments' },

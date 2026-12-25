@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
-import { MOODS } from '../data/shop.js';
-import { gsap } from '../lib/gsap.js';
-import { useRoll } from '../lib/hooks.js';
-import { reduce } from '../lib/util.js';
+import type { Category } from '../data/pieces.ts';
+import { MOODS } from '../data/shop.ts';
+import { gsap } from '../lib/gsap.ts';
+import { useRoll } from '../lib/hooks.ts';
+import { reduce } from '../lib/util.ts';
 
-export default function Moods({ onChoose }) {
-  const box = useRef(null);
+export default function Moods({ onChoose }: { onChoose: (cat: Category) => void }) {
+  const box = useRef<HTMLDivElement>(null);
   useRoll(box);
 
   useLayoutEffect(() => { // the arches rise as they come into view

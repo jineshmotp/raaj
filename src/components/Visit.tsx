@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import { SHOP } from '../data/shop.js';
-import { HOURS, openNow } from '../lib/hours.js';
-import { maps, telOf } from '../lib/util.js';
-import Icon from './Icon.jsx';
-import { Call, Directions, WhatsApp } from './Links.jsx';
+import { SHOP } from '../data/shop.ts';
+import { HOURS, openNow } from '../lib/hours.ts';
+import { maps, telOf } from '../lib/util.ts';
+import Icon from './Icon.tsx';
+import { Call, Directions, WhatsApp } from './Links.tsx';
 
 const out = { target: '_blank', rel: 'noopener' };
 
 export default function Visit() {
-  const [now, setNow] = useState(null); // known only in the visitor's browser
+  const [now, setNow] = useState<ReturnType<typeof openNow> | null>(null); // known only in the visitor's browser
   useEffect(() => { const read = () => setNow(openNow()); read(); const t = setInterval(read, 60000); return () => clearInterval(t); }, []);
 
   return (

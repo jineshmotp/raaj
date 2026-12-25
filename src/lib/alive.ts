@@ -1,4 +1,4 @@
-import { clamp, ease, mix } from './util.js';
+import { clamp, ease, mix } from './util.ts';
 
 // Makes the still model picture live: blinking, small head movements, breathing and a smile. Her own picture is bent
 // on the graphics chip, nothing is downloaded. All places are in pixels of model-*.webp (1001 x 1379); the four sarees share them.
@@ -71,15 +71,17 @@ void main() {
   o = at(q);
 }`;
 
-const NAMES = ['tilt', 'yaw', 'nod', 'breath', 'smile', 'shut', 'swing'];
+const NAMES = ['tilt', 'yaw', 'nod', 'breath', 'smile', 'shut', 'swing'] as const;
+export type Pose = Record<typeof NAMES[number], number>;
+export type Portrait = { readonly lost: boolean; draw: (pose: Pose, sharp?: number) => void };
 
 // A drawing of one picture on a canvas. draw(pose) bends it; without WebGL 2 it is null and the still picture stays.
-export async function portrait(canvas, img) {
+export async function portrait(canvas: HTMLCanvasElement, img: HTMLImageElement): Promise<Portrait | null> {
   await img.decode();
   const map = await createImageBitmap(img, { premultiplyAlpha: 'premultiply' });
   const g = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power' }); if (!g) return null;
   const s = g.createProgram();
-  [[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, FRAG]].forEach(([k, text]) => { const x = g.createShader(k); g.shaderSource(x, text); g.compileShader(x); g.attachShader(s, x); });
+  ([[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, FRAG]] as const).forEach(([k, text]) => { const x = g.createShader(k)!; g.shaderSource(x, text); g.compileShader(x); g.attachShader(s, x); });
   g.linkProgram(s); if (!g.getProgramParameter(s, g.LINK_STATUS)) return null;
   g.useProgram(s);
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
@@ -103,8 +105,8 @@ export async function portrait(canvas, img) {
 // How she moves: one life for all four sarees, so a change of look does not start it again. next(t) gives the pose at t ms.
 export function life() {
   let blink = 0, twice = false, last = 0, hang = 0, speed = 0;
-  const lids = (d) => (d < 0 ? 0 : d < 80 ? ease(d / 80) : d < 115 ? 1 : d < 290 ? 1 - ease((d - 115) / 175) : 0);
-  return function next(t) {
+  const lids = (d: number) => (d < 0 ? 0 : d < 80 ? ease(d / 80) : d < 115 ? 1 : d < 290 ? 1 - ease((d - 115) / 175) : 0);
+  return function next(t: number): Omit<Pose, 'smile'> {
     if (!last || t - last > 1000) { blink = t + 1200; twice = false; } // she has just come into view
     const s = t / 1000, dt = Math.min(.05, (t - last) / 1000); last = t;
     if (t > blink + 290) { twice = !twice && Math.random() < .16; blink = t + (twice ? 90 : 2900 + Math.random() * 3000); }
@@ -121,4 +123,4 @@ export function life() {
 }
 
 // The smile grows a second after she comes to the middle, then breathes between a smaller and a fuller one. t: ms since then.
-export const smileAt = (t) => ease(clamp((t - 800) / 1100, 0, 1)) * mix(1.05, .7, .5 - .5 * Math.cos(Math.max(0, t - 3500) / 2100));
+export const smileAt = (t: number) => ease(clamp((t - 800) / 1100, 0, 1)) * mix(1.05, .7, .5 - .5 * Math.cos(Math.max(0, t - 3500) / 2100));

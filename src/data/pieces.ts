@@ -1,7 +1,14 @@
+export type Category = 'fancy ornaments' | 'cosmetics' | 'gift accessories' | 'toys' | 'rental jewellery';
+export type Choice = Category | ''; // '' is everything
+// What a WhatsApp message needs to know about a piece or a set.
+export type Askable = { name: string; category: Category; rent?: boolean };
+export type Piece = Askable & { id: string; description: string; image: string; wide?: boolean };
+export type BridalSet = Askable & { id: string; description: string; chip: string };
+
 // The shop's own pieces (owner's photos, 21 Dec 2026): public/assets/shop/<id>.webp. No prices anywhere;
 // photos are cropped so that price tags do not show.
 // wide: a landscape photo. rent: the owner sells this piece and also rents it out.
-export const PIECES = [
+export const PIECES = ([
   { id: "strands", name: "Five Strand Ball Chain Haram", category: "fancy ornaments", rent: true,
     description: "Five rows of gold-tone beads between two filigree side pieces. Wear it alone or with a short necklace." },
   { id: "palakka", name: "Green Palakka Necklace", category: "fancy ornaments", rent: true,
@@ -60,10 +67,11 @@ export const PIECES = [
     description: "Model car with fine detail, one of many colours on the shelf." },
   { id: "police-bike", name: "Police Bike", category: "toys", wide: true,
     description: "Large toy police motorbike." },
-].map((p) => ({ ...p, image: `assets/shop/${p.id}.webp` }));
+] as const satisfies readonly Omit<Piece, 'image'>[]).map((p) => ({ ...p, image: `assets/shop/${p.id}.webp` }));
+export type PieceId = typeof PIECES[number]['id']; // a wrong id in POSTERS or RAIL stops the build
 
 // Example bridal sets shown on the model in "Try the look".
-export const SETS = [
+export const SETS: BridalSet[] = [
   { id: "kundan", name: "Kundan Choker & Earrings", category: 'rental jewellery', chip: "#0d5a48",
     description: "Statement kundan-style choker with drop earrings. Perfect for engagement and reception looks." },
   { id: "haram", name: "Traditional Beaded Haram", category: 'rental jewellery', chip: "#0b5a57",
@@ -74,14 +82,14 @@ export const SETS = [
     description: "Sparkling stone-studded necklace and earring set for receptions and parties. Rent for the day, return after the function." },
 ];
 
-export const byId = Object.fromEntries(PIECES.map((p) => [p.id, p]));
+export const byId = Object.fromEntries(PIECES.map((p) => [p.id, p])) as Record<PieceId, Piece>;
 
 // "Pick a set": title on the card, piece, card colour.
-export const POSTERS = [['Layered haram', 'strands', '#00403d'], ['Green palakka', 'palakka', '#0a6b50'], ['Bridal haram', 'bridal-long', '#a50f39'], ['Blue stone set', 'blue-set', '#1b2f8f'],
+export const POSTERS: [title: string, id: PieceId, colour: string][] = [['Layered haram', 'strands', '#00403d'], ['Green palakka', 'palakka', '#0a6b50'], ['Bridal haram', 'bridal-long', '#a50f39'], ['Blue stone set', 'blue-set', '#1b2f8f'],
   ['Gold bangles', 'bangles', '#c2185b'], ['Mint stone haram', 'mint-haram', '#1f7a74'], ['Ruby earrings', 'ruby-earring', '#d2401b'], ['Mango haram', 'mango', '#43208a']];
 
 // "On the display": the order on the rail.
-export const RAIL = ['palakka', 'bangles', 'teddies', 'blue-stone', 'beauty-shelf', 'vintage-car', 'mint-choker', 'iris-pot', 'foundation', 'strands', 'ruby-earring', 'clutches', 'plush', 'ruby-flower', 'nail-polish', 'blue-set',
-  'green-jeep', 'bangles-wide', 'heart-haram', 'mint-haram', 'bb-cream', 'daisy-pot', 'bridal-long', 'creams', 'stone-bangles', 'police-bike', 'ruby-pendant', 'mango', 'grey-car'].map((id) => byId[id]);
+export const RAIL = (['palakka', 'bangles', 'teddies', 'blue-stone', 'beauty-shelf', 'vintage-car', 'mint-choker', 'iris-pot', 'foundation', 'strands', 'ruby-earring', 'clutches', 'plush', 'ruby-flower', 'nail-polish', 'blue-set',
+  'green-jeep', 'bangles-wide', 'heart-haram', 'mint-haram', 'bb-cream', 'daisy-pot', 'bridal-long', 'creams', 'stone-bangles', 'police-bike', 'ruby-pendant', 'mango', 'grey-car'] satisfies PieceId[]).map((id) => byId[id]);
 
-export const CHIPS = [['', 'Everything'], ['rental jewellery', 'Bridal on rent'], ['fancy ornaments', 'Fancy ornaments'], ['cosmetics', 'Cosmetics'], ['gift accessories', 'Gifts'], ['toys', 'Toys']];
+export const CHIPS: [choice: Choice, name: string][] = [['', 'Everything'], ['rental jewellery', 'Bridal on rent'], ['fancy ornaments', 'Fancy ornaments'], ['cosmetics', 'Cosmetics'], ['gift accessories', 'Gifts'], ['toys', 'Toys']];
